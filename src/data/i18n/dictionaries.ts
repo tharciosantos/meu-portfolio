@@ -43,11 +43,6 @@ const pt = {
         label: 'Publicados com demo e código aberto',
         sr: 'Projetos publicados',
       },
-      {
-        value: '600 Testes',
-        label: 'Vitest no ManutFlow e HelpFlow',
-        sr: 'Testes automatizados',
-      },
     ],
   },
   projects: {
@@ -258,11 +253,6 @@ const en: typeof pt = {
         value: '5 Projects',
         label: 'Published with demos and open source',
         sr: 'Published projects',
-      },
-      {
-        value: '600 Tests',
-        label: 'Vitest across ManutFlow and HelpFlow',
-        sr: 'Automated tests',
       },
     ],
   },
