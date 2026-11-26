@@ -22,11 +22,9 @@ const pt = {
   hero: {
     eyebrowLocation: 'Brasil · Caeté, MG',
     eyebrowStatus: 'Disponível para estágio ou júnior',
-    showcasePrimaryAlt: 'Página inicial do ManutFlow com simulador interativo de ordens de serviço',
-    showcasePrimaryLabel: 'ManutFlow · Em produção',
-    showcaseSecondaryAlt: 'Painel de atendimento do HelpFlow com tickets e resumo geral',
-    showcaseSecondaryLabel: 'HelpFlow · Em produção',
-    headline: 'Desenvolvo sistemas completos, da interface aos dados.',
+    headlineStart: 'Desenvolvo sistemas completos, da ',
+    headlineEm: 'interface aos dados',
+    headlineEnd: '.',
     subtitle:
       'Com projetos publicados e experiência técnica autônoma, construo aplicações web focadas em usabilidade, controle de acesso seguro e cobertura consistente de testes.',
     ctaProjects: 'Explorar projetos',
@@ -46,7 +44,7 @@ const pt = {
         sr: 'Projetos publicados',
       },
       {
-        value: '383 Testes',
+        value: '600 Testes',
         label: 'Vitest no ManutFlow e HelpFlow',
         sr: 'Testes automatizados',
       },
@@ -240,11 +238,9 @@ const en: typeof pt = {
   hero: {
     eyebrowLocation: 'Brazil · Caeté, MG',
     eyebrowStatus: 'Open to internship or junior roles',
-    showcasePrimaryAlt: 'ManutFlow landing page with an interactive service order simulator',
-    showcasePrimaryLabel: 'ManutFlow · In production',
-    showcaseSecondaryAlt: 'HelpFlow support panel with tickets and overview',
-    showcaseSecondaryLabel: 'HelpFlow · In production',
-    headline: 'I build complete systems, from interface to data.',
+    headlineStart: 'I build complete systems, from ',
+    headlineEm: 'interface to data',
+    headlineEnd: '.',
     subtitle:
       'With published projects and self-driven technical experience, I build web applications focused on usability, secure access control, and consistent test coverage.',
     ctaProjects: 'Explore projects',
@@ -264,7 +260,7 @@ const en: typeof pt = {
         sr: 'Published projects',
       },
       {
-        value: '383 Tests',
+        value: '600 Tests',
         label: 'Vitest across ManutFlow and HelpFlow',
         sr: 'Automated tests',
       },

@@ -9,7 +9,7 @@ module.exports = {
     extend: {
       fontFamily: {
         sans: ['var(--font-geist-sans)', 'sans-serif'],
-        heading: ['var(--font-geist-sans)', 'sans-serif'],
+        heading: ['var(--font-inter-tight)', 'sans-serif'],
         mono: [
           'var(--font-geist-mono)',
           'ui-monospace',
@@ -25,9 +25,10 @@ module.exports = {
       /* Escala tipográfica de 5 níveis com peso leve-médio (500) e tracking apertado */
       fontSize: {
         hero: [
-          'clamp(2.25rem, 4.6vw, 3.25rem)',
-          { lineHeight: '1.08', letterSpacing: '-0.035em', fontWeight: '500' },
+          'clamp(2.5rem, 5.2vw, 4rem)',
+          { lineHeight: '1.02', letterSpacing: '-0.045em', fontWeight: '500' },
         ],
+        metric: ['2.125rem', { lineHeight: '1', letterSpacing: '-0.04em', fontWeight: '500' }],
         'section-title': [
           'clamp(1.625rem, 3vw, 2.25rem)',
           { lineHeight: '1.16', letterSpacing: '-0.025em', fontWeight: '500' },
@@ -45,9 +46,9 @@ module.exports = {
         'prose-wide': '680px',
       },
       borderRadius: {
-        card: '8px',
-        control: '6px',
-        tag: '4px',
+        card: '4px',
+        control: '4px',
+        tag: '2px',
       },
       boxShadow: {
         card: 'var(--shadow-card)',

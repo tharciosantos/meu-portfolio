@@ -6,10 +6,12 @@ import { getCompetenciasAplicadas, getExperiencias } from '../experience';
 
 describe('i18n (pt/en)', () => {
   it('retorna o dicionário correto por idioma', () => {
-    expect(getDictionary('pt').hero.headline).toBe(
+    const ptHero = getDictionary('pt').hero;
+    expect(`${ptHero.headlineStart}${ptHero.headlineEm}${ptHero.headlineEnd}`).toBe(
       'Desenvolvo sistemas completos, da interface aos dados.'
     );
-    expect(getDictionary('en').hero.headline).toBe(
+    const enHero = getDictionary('en').hero;
+    expect(`${enHero.headlineStart}${enHero.headlineEm}${enHero.headlineEnd}`).toBe(
       'I build complete systems, from interface to data.'
     );
   });
