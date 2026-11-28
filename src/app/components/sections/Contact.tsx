@@ -46,7 +46,7 @@ const Contact = () => {
   return (
     <Section id="contato" spacing="editorial" surface="muted">
       <div className="mx-auto max-w-container">
-        <SectionHeader index="05" title={t.contact.title} subtitle={t.contact.subtitle} />
+        <SectionHeader index="05" title={t.contact.title} />
 
         <div className="lg:pl-[96px]">
           {/* Status profissional — faixa única, sem card */}

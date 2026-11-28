@@ -49,7 +49,7 @@ describe('i18n (pt/en)', () => {
     expect(en.languagesLabel).toBe('Languages');
     expect(en.languageEnglishShort).toContain('Basic');
 
-    expect(pt.languageEnglishLevel).not.toBe(en.languageEnglishLevel);
+    expect(pt.languageEnglishShort).not.toBe(en.languageEnglishShort);
   });
 
   it('seleciona projetos em inglês quando solicitado', () => {
