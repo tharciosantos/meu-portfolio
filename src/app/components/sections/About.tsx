@@ -33,7 +33,7 @@ function FactsGroup({
             <dt className="font-mono text-metadata text-text-secondary">{item.term}</dt>
             <dd
               className={cn(
-                'min-w-0 text-sm leading-snug text-balance',
+                'min-w-0 text-body leading-snug text-balance',
                 item.emphasis ? 'text-text-primary' : 'text-text-secondary'
               )}
             >
@@ -56,10 +56,10 @@ function ExperienceEntry({ item }: { item: ExperienciaAnterior }) {
       <span className="font-mono text-metadata text-text-secondary sm:pt-0.5">{item.period}</span>
 
       <div className="min-w-0">
-        <h4 className="font-heading text-sm font-medium leading-snug text-balance text-text-primary">
+        <h4 className="font-heading text-body font-medium leading-snug text-balance text-text-primary">
           {item.role} · {item.org}
         </h4>
-        <p className="mt-1.5 max-w-[60ch] text-sm leading-relaxed text-text-secondary">
+        <p className="mt-1.5 max-w-[60ch] text-body leading-relaxed text-text-secondary">
           {item.summary}
         </p>
       </div>
@@ -103,13 +103,13 @@ const About = () => {
               <h3 className="font-heading text-subsection leading-tight text-text-primary">
                 Tharcio Santos
               </h3>
-              <p className="mt-1 text-sm leading-snug text-text-primary">{t.about.role}</p>
+              <p className="mt-1 text-body leading-snug text-text-primary">{t.about.role}</p>
               <p className="mt-0.5 font-mono text-metadata text-text-secondary">
                 {t.about.location}
               </p>
 
               {/* Disponibilidade — sinal de status, contido e legível */}
-              <p className="mt-3 flex items-start gap-2 border-t border-border-default pt-3 text-sm leading-snug text-text-secondary">
+              <p className="mt-3 flex items-start gap-2 border-t border-border-default pt-3 text-body leading-snug text-text-secondary">
                 <span
                   aria-hidden="true"
                   className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-accent"
@@ -174,10 +174,10 @@ const About = () => {
                     key={item.title}
                     className="grid grid-cols-1 gap-0.5 py-3 first:pt-0 last:pb-0 sm:grid-cols-[1fr_1.15fr] sm:gap-6"
                   >
-                    <dt className="font-heading text-sm font-medium leading-snug text-balance text-text-primary">
+                    <dt className="font-heading text-body font-medium leading-snug text-balance text-text-primary">
                       {item.title}
                     </dt>
-                    <dd className="text-sm leading-relaxed text-text-secondary">
+                    <dd className="text-body leading-relaxed text-text-secondary">
                       {item.description}
                     </dd>
                   </div>
