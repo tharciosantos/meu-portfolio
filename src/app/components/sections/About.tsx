@@ -70,16 +70,11 @@ const About = () => {
             </div>
 
             {/* Formação — único fato com bloco próprio */}
-            <dl className="mt-6 border-t border-border-default">
-              <div className="grid grid-cols-[88px_1fr] items-baseline gap-x-3 py-2.5">
-                <dt className="font-mono text-metadata text-text-secondary">{t.about.course}</dt>
-                <dd className="min-w-0 text-body leading-snug text-text-primary">
-                  <span className="block">{t.about.org}</span>
-                  <span className="block font-mono text-metadata text-text-secondary">
-                    {t.about.graduationLabel} · {t.about.graduationDate}
-                  </span>
-                </dd>
-              </div>
+            <dl className="mt-6 space-y-0.5 border-t border-border-default py-2.5">
+              <dt className="text-body leading-snug text-text-primary">{t.about.course}</dt>
+              <dd className="text-body leading-snug text-text-secondary">
+                {t.about.org} · {t.about.graduationDate}
+              </dd>
             </dl>
           </div>
 
