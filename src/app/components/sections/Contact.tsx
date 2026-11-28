@@ -9,25 +9,27 @@ import { ArrowRightIcon } from '../ui/Icons';
 import { useLanguage } from '@/app/hooks/useLanguage';
 
 /**
- * Linha de canal de contato: rótulo mono + conteúdo à esquerda, ação à direita.
- * Sem cards — o divisor de 1px faz o mesmo papel da trajetória no Sobre.
+ * Célula de canal de contato: rótulo mono e ação na primeira linha, valor abaixo.
+ * Sem cards — os divisores da grade 2x2 fazem o papel da trajetória no Sobre.
  */
-function ChannelRow({
+function ChannelCell({
   label,
-  children,
   action,
+  children,
 }: {
   label: string;
-  children: React.ReactNode;
   action: React.ReactNode;
+  children: React.ReactNode;
 }) {
   return (
-    <div className="grid grid-cols-1 items-center gap-x-6 gap-y-2 py-4 sm:grid-cols-[136px_minmax(0,1fr)_auto] sm:gap-y-0">
-      <span className="font-mono text-metadata uppercase tracking-wider text-text-secondary">
-        {label}
-      </span>
+    <div className="flex min-w-0 flex-col gap-1 py-4 sm:px-6 sm:first:pl-0 sm:last:pr-0">
+      <div className="flex items-center justify-between gap-3">
+        <span className="font-mono text-metadata uppercase tracking-wider text-text-secondary">
+          {label}
+        </span>
+        {action}
+      </div>
       <div className="min-w-0">{children}</div>
-      <div className="flex shrink-0 items-center justify-start sm:justify-end">{action}</div>
     </div>
   );
 }
@@ -40,8 +42,8 @@ const externalLinkProps = {
 const Contact = () => {
   const { t } = useLanguage();
 
-  const featuredAction =
-    'group inline-flex min-h-11 items-center gap-1.5 font-mono text-metadata font-medium text-accent transition-colors duration-150 hover:text-accent-hover';
+  const actionClass =
+    'group inline-flex min-h-11 items-center gap-1 font-mono text-metadata font-medium text-accent transition-colors duration-150 hover:text-accent-hover';
 
   return (
     <Section id="contato" spacing="editorial" surface="muted">
@@ -68,18 +70,18 @@ const Contact = () => {
             </ul>
           </div>
 
-          {/* Canais em linhas abertas */}
-          <ul className="divide-y divide-border-default border-b border-border-default">
+          {/* Canais em grade 2x2 — compacta a seção para uma tela curta */}
+          <ul className="grid grid-cols-1 divide-y divide-border-default border-b border-border-default sm:grid-cols-2">
             {/* WhatsApp — único canal com CTA preenchido */}
-            <li>
-              <ChannelRow
+            <li className="min-w-0">
+              <ChannelCell
                 label="WhatsApp"
                 action={
                   <a
                     href={WHATSAPP_URL}
                     {...externalLinkProps}
                     aria-label={t.contact.whatsappAria}
-                    className="group inline-flex min-h-11 items-center gap-1.5 rounded-control bg-btn-primary px-4 font-mono text-metadata font-medium text-btn-primary-fg transition-colors duration-150 hover:bg-btn-primary-hover"
+                    className="group inline-flex min-h-11 items-center gap-1.5 rounded-control bg-btn-primary px-3 font-mono text-metadata font-medium text-btn-primary-fg transition-colors duration-150 hover:bg-btn-primary-hover"
                   >
                     <span>{t.contact.whatsappCta}</span>
                     <ArrowRightIcon
@@ -95,18 +97,18 @@ const Contact = () => {
                 <span className="block font-mono text-metadata text-text-secondary">
                   {t.contact.whatsappNote.replace(/\s*·$/, '')}
                 </span>
-              </ChannelRow>
+              </ChannelCell>
             </li>
 
             {/* E-mail */}
-            <li>
-              <ChannelRow
+            <li className="min-w-0">
+              <ChannelCell
                 label={t.contact.email}
                 action={
-                  <div className="flex items-center gap-2">
+                  <span className="flex shrink-0 items-center gap-1">
                     <a
                       href={`mailto:${EMAIL}`}
-                      className={featuredAction}
+                      className={actionClass}
                       aria-label={`${t.contact.open} ${t.contact.email}`}
                     >
                       <span>{t.contact.open}</span>
@@ -116,32 +118,27 @@ const Contact = () => {
                       />
                     </a>
                     <CopyEmailButton />
-                  </div>
+                  </span>
                 }
               >
                 <span className="block break-all font-mono text-body font-medium text-text-primary">
                   {EMAIL}
                 </span>
-              </ChannelRow>
+              </ChannelCell>
             </li>
 
             {/* Redes */}
             {redesSociais.map((link) => (
-              <li key={link.label}>
-                <ChannelRow
+              <li key={link.label} className="min-w-0">
+                <ChannelCell
                   label={link.label}
                   action={
                     <a
                       href={link.href}
                       {...externalLinkProps}
                       aria-label={`${link.label} de Tharcio Santos`}
-                      className={featuredAction}
+                      className={actionClass}
                     >
-                      <span className="hidden sm:inline">
-                        {link.label === 'LinkedIn'
-                          ? t.contact.linkedinAction
-                          : t.contact.githubAction}
-                      </span>
                       <ArrowRightIcon
                         className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5"
                         aria-hidden="true"
@@ -150,26 +147,23 @@ const Contact = () => {
                   }
                 >
                   <span className="block text-body leading-snug text-text-secondary">
-                    {link.label === 'LinkedIn'
-                      ? t.contact.linkedinDescription
-                      : t.contact.githubDescription}
+                    {link.label === 'LinkedIn' ? t.contact.linkedinAction : t.contact.githubAction}
                   </span>
-                </ChannelRow>
+                </ChannelCell>
               </li>
             ))}
 
             {/* Currículo */}
-            <li>
-              <ChannelRow
+            <li className="min-w-0">
+              <ChannelCell
                 label={t.contact.resume}
                 action={
                   <a
                     href={RESUME_URL}
                     {...externalLinkProps}
                     aria-label={t.contact.resume}
-                    className={featuredAction}
+                    className={actionClass}
                   >
-                    <span className="hidden sm:inline">{t.contact.open}</span>
                     <ArrowRightIcon
                       className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5"
                       aria-hidden="true"
@@ -180,7 +174,7 @@ const Contact = () => {
                 <span className="block text-body leading-snug text-text-secondary">
                   {t.contact.resumeDesc}
                 </span>
-              </ChannelRow>
+              </ChannelCell>
             </li>
           </ul>
         </div>
