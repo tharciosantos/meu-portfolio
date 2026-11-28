@@ -42,8 +42,8 @@ const About = () => {
         <SectionHeader index="04" title={t.about.title} subtitle={t.about.subtitle} />
 
         {/* Composição:
-            - Mobile/Tablet (<1024px): identificação com foto ao lado e formação > narrativa > trajetória > idiomas e disponibilidade
-            - Desktop (>=1024px): coluna esquerda curta com foto e formação; direita com narrativa, trajetória e a faixa final */}
+            - Mobile/Tablet (<1024px): identificação com foto ao lado > formação e idiomas > narrativa > trajetória
+            - Desktop (>=1024px): coluna esquerda com foto, disponibilidade, formação e idiomas; direita com narrativa e trajetória */}
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-[300px_1fr] lg:items-start lg:gap-14 lg:pl-[96px]">
           <div className="min-w-0">
             <div className="grid grid-cols-[96px_1fr] items-start gap-5 sm:grid-cols-[160px_1fr] lg:grid-cols-1 lg:gap-5">
@@ -66,15 +66,33 @@ const About = () => {
                 <p className="mt-0.5 font-mono text-metadata text-text-secondary">
                   {t.about.location}
                 </p>
+                <p className="mt-2 flex items-start gap-2 text-metadata leading-snug text-text-secondary">
+                  <span
+                    aria-hidden="true"
+                    className="mt-[6px] h-1.5 w-1.5 shrink-0 rounded-full bg-accent"
+                  />
+                  <span className="min-w-0">{t.about.availability}</span>
+                </p>
               </div>
             </div>
 
-            {/* Formação — único fato com bloco próprio */}
-            <dl className="mt-6 space-y-0.5 border-t border-border-default py-2.5">
-              <dt className="text-body leading-snug text-text-primary">{t.about.course}</dt>
-              <dd className="text-body leading-snug text-text-secondary">
-                {t.about.org} · {t.about.graduationDate}
-              </dd>
+            {/* Formação e idiomas — fatos objetivos, sem rótulos extras */}
+            <dl className="mt-5 divide-y divide-border-default border-t border-border-default">
+              <div className="py-2.5">
+                <dt className="text-body leading-snug text-text-primary">{t.about.course}</dt>
+                <dd className="text-body leading-snug text-text-secondary">
+                  {t.about.org} · {t.about.graduationDate}
+                </dd>
+              </div>
+              <div className="py-2.5">
+                <dt className="font-mono text-metadata uppercase tracking-wider text-text-secondary">
+                  {t.about.languagesLabel}
+                </dt>
+                <dd className="mt-0.5 text-body leading-snug text-text-secondary">
+                  {t.about.languagePortuguese} ({t.about.languagePortugueseLevel.toLowerCase()}) ·{' '}
+                  {t.about.languageEnglish} — {t.about.languageEnglishLevel.toLowerCase()}
+                </dd>
+              </div>
             </dl>
           </div>
 
@@ -89,7 +107,7 @@ const About = () => {
             </div>
 
             {/* Trajetória */}
-            <div className="py-6">
+            <div className="pt-6">
               <h3 className="font-mono text-metadata uppercase tracking-wider text-text-secondary">
                 {t.about.experienceLabel}
               </h3>
@@ -98,25 +116,6 @@ const About = () => {
                   <ExperienceEntry key={`${item.role}-${item.org}`} item={item} />
                 ))}
               </div>
-            </div>
-
-            {/* Fatos restantes: idiomas e disponibilidade em uma faixa única */}
-            <div className="space-y-2 pt-5">
-              <p className="font-mono text-metadata text-text-secondary">
-                <span className="sr-only">{`${t.about.languagesLabel}: `}</span>
-                {t.about.languagePortuguese} {t.about.languagePortugueseLevel.toLowerCase()} ·{' '}
-                {t.about.languageEnglish} {t.about.languageEnglishLevel.toLowerCase()}
-              </p>
-              <p className="flex items-start gap-2 text-body leading-snug text-text-secondary">
-                <span
-                  aria-hidden="true"
-                  className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-accent"
-                />
-                <span className="min-w-0">
-                  <span className="sr-only">{`${t.about.availabilityLabel}: `}</span>
-                  {t.about.availability}
-                </span>
-              </p>
             </div>
           </div>
         </div>

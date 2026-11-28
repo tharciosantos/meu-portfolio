@@ -136,9 +136,10 @@ describe('conteúdo principal do redesign', () => {
   it('declara o nível de inglês alinhado ao currículo', () => {
     render(<About />);
 
-    expect(screen.getByText(/Português nativo/)).toBeInTheDocument();
+    expect(screen.getByText('Idiomas')).toBeInTheDocument();
+    expect(screen.getByText(/Português \(nativo\)/)).toBeInTheDocument();
     expect(
-      screen.getByText(/Inglês técnico — leitura de documentação e código/)
+      screen.getByText(/Inglês — técnico — leitura de documentação e código/)
     ).toBeInTheDocument();
   });
 
