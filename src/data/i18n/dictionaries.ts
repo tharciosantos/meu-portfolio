@@ -34,14 +34,14 @@ const pt = {
     ariaWhatsapp: 'Conversar com Tharcio Santos no WhatsApp',
     metrics: [
       {
+        value: '3 Camadas',
+        label: 'Proteção: proxy, API e RLS',
+        sr: 'Camadas de segurança',
+      },
+      {
         value: '2 Sistemas',
         label: 'ManutFlow e HelpFlow em produção',
         sr: 'Sistemas publicados',
-      },
-      {
-        value: '5 Projetos',
-        label: 'Publicados com demo e código aberto',
-        sr: 'Projetos publicados',
       },
     ],
   },
@@ -245,14 +245,14 @@ const en: typeof pt = {
     ariaWhatsapp: 'Chat with Tharcio Santos on WhatsApp',
     metrics: [
       {
+        value: '3 Layers',
+        label: 'Protection: proxy, API and RLS',
+        sr: 'Security layers',
+      },
+      {
         value: '2 Systems',
         label: 'ManutFlow and HelpFlow in production',
         sr: 'Published systems',
-      },
-      {
-        value: '5 Projects',
-        label: 'Published with demos and open source',
-        sr: 'Published projects',
       },
     ],
   },
