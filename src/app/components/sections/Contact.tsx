@@ -3,9 +3,10 @@
 import Section from '../ui/Section';
 import { SectionHeader } from '../ui/SectionHeader';
 import { Pill } from '../ui/Pill';
+import { buttonVariants } from '../ui/Button';
 import { EMAIL, redesSociais, RESUME_URL, WHATSAPP_DISPLAY, WHATSAPP_URL } from '@/data/constants';
 import { CopyEmailButton } from '../ui/CopyEmailButton';
-import { ArrowRightIcon } from '../ui/Icons';
+import { ArrowRightIcon, MailIcon } from '../ui/Icons';
 import { useLanguage } from '@/app/hooks/useLanguage';
 
 /**
@@ -16,10 +17,12 @@ import { useLanguage } from '@/app/hooks/useLanguage';
 function ChannelCell({
   label,
   action,
+  copy,
   children,
 }: {
   label: string;
   action: React.ReactNode;
+  copy?: React.ReactNode;
   children: React.ReactNode;
 }) {
   return (
@@ -28,8 +31,11 @@ function ChannelCell({
         <span className="block font-mono text-metadata uppercase tracking-wider text-text-secondary">
           {label}
         </span>
-        <span className="mt-0.5 block truncate text-body font-medium text-text-primary">
-          {children}
+        <span className="mt-0.5 flex min-w-0 items-center gap-2">
+          <span className="min-w-0 truncate text-body font-medium text-text-primary">
+            {children}
+          </span>
+          {copy}
         </span>
       </div>
       <div className="flex shrink-0 items-center justify-end">{action}</div>
@@ -84,7 +90,7 @@ const Contact = () => {
                     href={WHATSAPP_URL}
                     {...externalLinkProps}
                     aria-label={t.contact.whatsappAria}
-                    className="group inline-flex min-h-11 items-center gap-1.5 rounded-control bg-btn-primary px-3 font-mono text-metadata font-medium text-btn-primary-fg transition-colors duration-150 hover:bg-btn-primary-hover"
+                    className="group inline-flex min-h-11 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-control bg-btn-primary px-3 font-mono text-metadata font-medium text-btn-primary-fg transition-colors duration-150 hover:bg-btn-primary-hover"
                   >
                     <span>{t.contact.whatsappCta}</span>
                     <ArrowRightIcon
@@ -102,21 +108,16 @@ const Contact = () => {
             <li className="min-w-0">
               <ChannelCell
                 label={t.contact.email}
+                copy={<CopyEmailButton />}
                 action={
-                  <span className="flex shrink-0 items-center gap-1">
-                    <a
-                      href={`mailto:${EMAIL}`}
-                      className={actionClass}
-                      aria-label={`${t.contact.open} ${t.contact.email}`}
-                    >
-                      <span>{t.contact.open}</span>
-                      <ArrowRightIcon
-                        className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5"
-                        aria-hidden="true"
-                      />
-                    </a>
-                    <CopyEmailButton />
-                  </span>
+                  <a
+                    href={`mailto:${EMAIL}`}
+                    aria-label={`${t.contact.open} ${t.contact.email}`}
+                    className={buttonVariants({ variant: 'outline', size: 'sm' })}
+                  >
+                    <MailIcon className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>{t.contact.open}</span>
+                  </a>
                 }
               >
                 <span className="font-mono">{EMAIL}</span>
