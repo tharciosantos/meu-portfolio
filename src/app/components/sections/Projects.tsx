@@ -146,19 +146,21 @@ const Projects = () => {
 
           {/* Outros projetos em lista densa, continuando a numeração editorial */}
           {secondaryProjects.length > 0 && (
-            <div className="mt-14 w-full min-w-0">
+            <div className="mt-12 w-full min-w-0">
               <div className="max-w-prose-wide">
                 <h3 className="font-heading text-subsection text-text-primary">
                   {t.projects.othersTitle}
                 </h3>
-                <p className="mt-2 text-body text-text-secondary">{t.projects.othersSubtitle}</p>
+                <p className="mt-1.5 text-metadata text-text-secondary">
+                  {t.projects.othersSubtitle}
+                </p>
               </div>
 
-              <ul className="mt-6 divide-y divide-border-default border-t border-border-default">
+              <ul className="mt-4 divide-y divide-border-default border-t border-border-default">
                 {secondaryProjects.map((project, idx) => (
                   <li
                     key={project.slug}
-                    className="grid grid-cols-[auto_minmax(0,1fr)] items-baseline gap-x-6 gap-y-2 py-4 sm:grid-cols-[auto_minmax(0,1fr)_auto]"
+                    className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-5 gap-y-1 py-2.5 md:grid-cols-[auto_minmax(0,200px)_minmax(0,1fr)_auto]"
                   >
                     <span
                       aria-hidden="true"
@@ -166,28 +168,21 @@ const Projects = () => {
                     >
                       0{idx + 3}
                     </span>
-                    <div className="min-w-0">
-                      <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                        <h4 className="font-heading text-body font-medium text-text-primary">
-                          {project.shortTitle}
-                        </h4>
-                        {project.outcome && (
-                          <span className="font-mono text-metadata text-text-secondary">
-                            {project.outcome}
-                          </span>
-                        )}
-                      </div>
-                      <p className="mt-1 max-w-[60ch] text-body text-text-secondary">
-                        {project.description}
-                      </p>
-                    </div>
-                    <div className="col-span-2 flex flex-wrap items-center gap-x-4 gap-y-2 sm:col-span-1 sm:justify-end">
+                    <h4 className="min-w-0 font-heading text-body font-medium text-text-primary">
+                      {project.shortTitle}
+                    </h4>
+                    {project.outcome && (
+                      <span className="col-start-2 font-mono text-metadata text-text-secondary md:col-start-3">
+                        {project.outcome}
+                      </span>
+                    )}
+                    <div className="col-start-2 flex flex-wrap items-center gap-x-4 md:col-start-4 md:justify-end">
                       {project.demoUrl && (
                         <a
                           href={project.demoUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="group inline-flex min-h-11 items-center gap-1.5 font-mono text-metadata font-medium text-accent transition-colors duration-150 hover:text-accent-hover hover:underline"
+                          className="group -my-2 inline-flex min-h-11 items-center gap-1.5 py-2 font-mono font-medium text-metadata text-accent transition-colors duration-150 hover:text-accent-hover hover:underline"
                         >
                           <span>{project.demoLabel ?? t.projects.demoDefault}</span>
                           <ArrowRightIcon
@@ -201,7 +196,7 @@ const Projects = () => {
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label={t.projects.ariaViewCode.replace('{name}', project.shortTitle)}
-                        className="inline-flex min-h-11 items-center gap-1.5 font-mono text-metadata text-text-secondary transition-colors duration-150 hover:text-accent"
+                        className="-my-2 inline-flex min-h-11 items-center gap-1.5 py-2 font-mono text-metadata text-text-secondary transition-colors duration-150 hover:text-accent"
                       >
                         <GithubIcon className="h-3.5 w-3.5" aria-hidden="true" />
                         <span>{t.projects.viewCode}</span>
