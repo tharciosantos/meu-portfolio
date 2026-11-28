@@ -9,8 +9,9 @@ import { ArrowRightIcon } from '../ui/Icons';
 import { useLanguage } from '@/app/hooks/useLanguage';
 
 /**
- * Célula de canal de contato: rótulo mono e ação na primeira linha, valor abaixo.
- * Sem cards — os divisores da grade 2x2 fazem o papel da trajetória no Sobre.
+ * Célula de canal: rótulo mono e valor na primeira coluna, ação ancorada à direita.
+ * `min-h-14` iguala as duas linhas da grade 2x2, para que os divisores
+ * horizontais se alinhem entre as colunas.
  */
 function ChannelCell({
   label,
@@ -22,14 +23,16 @@ function ChannelCell({
   children: React.ReactNode;
 }) {
   return (
-    <div className="flex min-w-0 flex-col gap-1 py-4 sm:px-6 sm:first:pl-0 sm:last:pr-0">
-      <div className="flex items-center justify-between gap-3">
-        <span className="font-mono text-metadata uppercase tracking-wider text-text-secondary">
+    <div className="grid min-h-14 grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 py-3 sm:px-6 sm:first:pl-0 sm:last:pr-0">
+      <div className="min-w-0">
+        <span className="block font-mono text-metadata uppercase tracking-wider text-text-secondary">
           {label}
         </span>
-        {action}
+        <span className="mt-0.5 block truncate text-body font-medium text-text-primary">
+          {children}
+        </span>
       </div>
-      <div className="min-w-0">{children}</div>
+      <div className="flex shrink-0 items-center justify-end">{action}</div>
     </div>
   );
 }
@@ -71,7 +74,7 @@ const Contact = () => {
           </div>
 
           {/* Canais em grade 2x2 — compacta a seção para uma tela curta */}
-          <ul className="grid grid-cols-1 divide-y divide-border-default border-b border-border-default sm:grid-cols-2">
+          <ul className="grid grid-cols-1 divide-y divide-border-default border-b border-border-default sm:grid-cols-2 sm:divide-x">
             {/* WhatsApp — único canal com CTA preenchido */}
             <li className="min-w-0">
               <ChannelCell
@@ -91,12 +94,7 @@ const Contact = () => {
                   </a>
                 }
               >
-                <span className="block font-mono text-body font-medium text-text-primary">
-                  {WHATSAPP_DISPLAY}
-                </span>
-                <span className="block font-mono text-metadata text-text-secondary">
-                  {t.contact.whatsappNote.replace(/\s*·$/, '')}
-                </span>
+                <span className="font-mono">{WHATSAPP_DISPLAY}</span>
               </ChannelCell>
             </li>
 
@@ -121,9 +119,7 @@ const Contact = () => {
                   </span>
                 }
               >
-                <span className="block break-all font-mono text-body font-medium text-text-primary">
-                  {EMAIL}
-                </span>
+                <span className="font-mono">{EMAIL}</span>
               </ChannelCell>
             </li>
 
@@ -139,6 +135,11 @@ const Contact = () => {
                       aria-label={`${link.label} de Tharcio Santos`}
                       className={actionClass}
                     >
+                      <span className="hidden sm:inline">
+                        {link.label === 'LinkedIn'
+                          ? t.contact.linkedinAction
+                          : t.contact.githubAction}
+                      </span>
                       <ArrowRightIcon
                         className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5"
                         aria-hidden="true"
@@ -146,8 +147,8 @@ const Contact = () => {
                     </a>
                   }
                 >
-                  <span className="block text-body leading-snug text-text-secondary">
-                    {link.label === 'LinkedIn' ? t.contact.linkedinAction : t.contact.githubAction}
+                  <span className="font-mono">
+                    {link.label === 'LinkedIn' ? t.contact.linkedinHandle : t.contact.githubHandle}
                   </span>
                 </ChannelCell>
               </li>
@@ -164,6 +165,7 @@ const Contact = () => {
                     aria-label={t.contact.resume}
                     className={actionClass}
                   >
+                    <span className="hidden sm:inline">{t.contact.open}</span>
                     <ArrowRightIcon
                       className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5"
                       aria-hidden="true"
@@ -171,9 +173,7 @@ const Contact = () => {
                   </a>
                 }
               >
-                <span className="block text-body leading-snug text-text-secondary">
-                  {t.contact.resumeDesc}
-                </span>
+                <span className="font-mono">{t.contact.resumePdf}</span>
               </ChannelCell>
             </li>
           </ul>
