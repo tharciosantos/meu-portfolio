@@ -44,10 +44,10 @@ describe('i18n (pt/en)', () => {
     const en = getDictionary('en').about;
 
     expect(pt.languagesLabel).toBe('Idiomas');
-    expect(pt.languageEnglishLevel).toContain('documentação');
+    expect(pt.languageEnglishShort).toContain('Básico');
 
     expect(en.languagesLabel).toBe('Languages');
-    expect(en.languageEnglishLevel).toContain('Technical');
+    expect(en.languageEnglishShort).toContain('Basic');
 
     expect(pt.languageEnglishLevel).not.toBe(en.languageEnglishLevel);
   });

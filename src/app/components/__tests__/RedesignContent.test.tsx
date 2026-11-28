@@ -137,10 +137,10 @@ describe('conteúdo principal do redesign', () => {
     render(<About />);
 
     expect(screen.getByText('Idiomas')).toBeInTheDocument();
-    expect(screen.getByText(/Português \(nativo\)/)).toBeInTheDocument();
-    expect(
-      screen.getByText(/Inglês — técnico — leitura de documentação e código/)
-    ).toBeInTheDocument();
+    expect(screen.getByText('Português')).toBeInTheDocument();
+    expect(screen.getByText('Nativo')).toBeInTheDocument();
+    expect(screen.getByText('Inglês')).toBeInTheDocument();
+    expect(screen.getByText('Básico, em evolução')).toBeInTheDocument();
   });
 
   it('renderiza o Footer editorial e preserva os links profissionais', () => {

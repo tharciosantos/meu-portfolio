@@ -88,9 +88,23 @@ const About = () => {
                 <dt className="font-mono text-metadata uppercase tracking-wider text-text-secondary">
                   {t.about.languagesLabel}
                 </dt>
-                <dd className="mt-0.5 text-body leading-snug text-text-secondary">
-                  {t.about.languagePortuguese} ({t.about.languagePortugueseLevel.toLowerCase()}) ·{' '}
-                  {t.about.languageEnglish} — {t.about.languageEnglishLevel.toLowerCase()}
+                <dd className="mt-1.5 grid grid-cols-2 gap-x-4">
+                  <span className="min-w-0">
+                    <span className="block text-body leading-snug text-text-primary">
+                      {t.about.languagePortuguese}
+                    </span>
+                    <span className="block font-mono text-metadata text-text-secondary">
+                      {t.about.languagePortugueseShort}
+                    </span>
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block text-body leading-snug text-text-primary">
+                      {t.about.languageEnglish}
+                    </span>
+                    <span className="block font-mono text-metadata text-text-secondary">
+                      {t.about.languageEnglishShort}
+                    </span>
+                  </span>
                 </dd>
               </div>
             </dl>
