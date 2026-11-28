@@ -122,8 +122,6 @@ describe('conteúdo principal do redesign', () => {
     expect(
       screen.getByText(/Disponível para oportunidades remotas, presenciais ou híbridas/)
     ).toBeInTheDocument();
-    expect(screen.getByText('Investigação e resolução de problemas')).toBeInTheDocument();
-    expect(screen.getByText('Análise de causa raiz')).toBeInTheDocument();
     expect(
       screen.getByRole('heading', {
         level: 4,
@@ -139,11 +137,10 @@ describe('conteúdo principal do redesign', () => {
   it('declara o nível de inglês alinhado ao currículo', () => {
     render(<About />);
 
-    expect(screen.getByText(/Idiomas/)).toBeInTheDocument();
-    expect(screen.getByText('Português')).toBeInTheDocument();
-    expect(screen.getByText('Nativo')).toBeInTheDocument();
-    expect(screen.getByText('Inglês')).toBeInTheDocument();
-    expect(screen.getByText('Técnico — leitura de documentação e código')).toBeInTheDocument();
+    expect(screen.getByText(/Português nativo/)).toBeInTheDocument();
+    expect(
+      screen.getByText(/Inglês técnico — leitura de documentação e código/)
+    ).toBeInTheDocument();
   });
 
   it('renderiza o Footer editorial e preserva os links profissionais', () => {

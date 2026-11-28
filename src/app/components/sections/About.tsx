@@ -1,11 +1,7 @@
 'use client';
 
 import Image from 'next/image';
-import {
-  getCompetenciasAplicadas,
-  getExperiencias,
-  type ExperienciaAnterior,
-} from '@/data/experience';
+import { getExperiencias, type ExperienciaAnterior } from '@/data/experience';
 import Section from '../ui/Section';
 import { SectionHeader } from '../ui/SectionHeader';
 import { useLanguage } from '@/app/hooks/useLanguage';
@@ -16,14 +12,14 @@ import { useLanguage } from '@/app/hooks/useLanguage';
  */
 function ExperienceEntry({ item }: { item: ExperienciaAnterior }) {
   return (
-    <div className="grid grid-cols-1 gap-1 py-3 first:pt-0 last:pb-0 sm:grid-cols-[112px_1fr] sm:gap-5">
+    <div className="grid grid-cols-1 gap-0.5 py-2.5 first:pt-0 last:pb-0 sm:grid-cols-[112px_1fr] sm:gap-5">
       <span className="font-mono text-metadata text-text-secondary sm:pt-0.5">{item.period}</span>
 
       <div className="min-w-0">
         <h4 className="font-heading text-body font-medium leading-snug text-balance text-text-primary">
           {item.role} · {item.org}
         </h4>
-        <p className="mt-1 max-w-[60ch] text-metadata leading-relaxed text-text-secondary">
+        <p className="mt-0.5 max-w-[60ch] text-metadata leading-relaxed text-text-secondary">
           {item.summary}
         </p>
       </div>
@@ -34,7 +30,6 @@ function ExperienceEntry({ item }: { item: ExperienciaAnterior }) {
 const About = () => {
   const { language, t } = useLanguage();
   const experiencias = getExperiencias(language);
-  const competencias = getCompetenciasAplicadas(language);
 
   return (
     <Section
@@ -47,8 +42,8 @@ const About = () => {
         <SectionHeader index="04" title={t.about.title} subtitle={t.about.subtitle} />
 
         {/* Composição:
-            - Mobile/Tablet (<1024px): identificação com foto ao lado > narrativa > experiências > competências
-            - Desktop (>=1024px): coluna esquerda curta com foto e fatos; direita com narrativa, trajetória e competências */}
+            - Mobile/Tablet (<1024px): identificação com foto ao lado e formação > narrativa > trajetória > idiomas e disponibilidade
+            - Desktop (>=1024px): coluna esquerda curta com foto e formação; direita com narrativa, trajetória e a faixa final */}
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-[300px_1fr] lg:items-start lg:gap-14 lg:pl-[96px]">
           <div className="min-w-0">
             <div className="grid grid-cols-[96px_1fr] items-start gap-5 sm:grid-cols-[160px_1fr] lg:grid-cols-1 lg:gap-5">
@@ -74,44 +69,15 @@ const About = () => {
               </div>
             </div>
 
-            {/* Fatos objetivos — uma lista só, sem rótulos de grupo repetidos */}
+            {/* Formação — único fato com bloco próprio */}
             <dl className="mt-6 border-t border-border-default">
-              <div className="grid grid-cols-[88px_1fr] items-baseline gap-x-3 border-b border-border-default py-2">
+              <div className="grid grid-cols-[88px_1fr] items-baseline gap-x-3 py-2.5">
                 <dt className="font-mono text-metadata text-text-secondary">{t.about.course}</dt>
                 <dd className="min-w-0 text-body leading-snug text-text-primary">
-                  <span className="block text-text-primary">{t.about.org}</span>
+                  <span className="block">{t.about.org}</span>
                   <span className="block font-mono text-metadata text-text-secondary">
                     {t.about.graduationLabel} · {t.about.graduationDate}
                   </span>
-                </dd>
-              </div>
-              <div className="grid grid-cols-[88px_1fr] items-baseline gap-x-3 border-b border-border-default py-2">
-                <dt className="font-mono text-metadata text-text-secondary">
-                  <span className="sr-only">{`${t.about.languagesLabel}: `}</span>
-                  {t.about.languagePortuguese}
-                </dt>
-                <dd className="min-w-0 text-body leading-snug text-text-primary">
-                  {t.about.languagePortugueseLevel}
-                </dd>
-              </div>
-              <div className="grid grid-cols-[88px_1fr] items-baseline gap-x-3 border-b border-border-default py-2">
-                <dt className="font-mono text-metadata text-text-secondary">
-                  {t.about.languageEnglish}
-                </dt>
-                <dd className="min-w-0 text-body leading-snug text-text-secondary">
-                  {t.about.languageEnglishLevel}
-                </dd>
-              </div>
-              <div className="grid grid-cols-[88px_1fr] items-baseline gap-x-3 py-2">
-                <dt className="font-mono text-metadata text-text-secondary">
-                  {t.about.availabilityLabel}
-                </dt>
-                <dd className="flex min-w-0 items-start gap-2 text-body leading-snug text-text-secondary">
-                  <span
-                    aria-hidden="true"
-                    className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-accent"
-                  />
-                  <span className="min-w-0">{t.about.availability}</span>
                 </dd>
               </div>
             </dl>
@@ -139,23 +105,23 @@ const About = () => {
               </div>
             </div>
 
-            {/* Competências em grade, título e detalhe no mesmo ritmo tipográfico */}
-            <div className="pt-6">
-              <h3 className="font-mono text-metadata uppercase tracking-wider text-text-secondary">
-                {t.about.competencyLabel}
-              </h3>
-              <ul className="mt-3 grid grid-cols-1 gap-x-8 gap-y-3 border-t border-border-default pt-3 sm:grid-cols-2">
-                {competencias.map((item) => (
-                  <li key={item.title} className="min-w-0">
-                    <h4 className="font-heading text-body font-medium leading-snug text-balance text-text-primary">
-                      {item.title}
-                    </h4>
-                    <p className="mt-0.5 text-metadata leading-relaxed text-text-secondary">
-                      {item.description}
-                    </p>
-                  </li>
-                ))}
-              </ul>
+            {/* Fatos restantes: idiomas e disponibilidade em uma faixa única */}
+            <div className="space-y-2 pt-5">
+              <p className="font-mono text-metadata text-text-secondary">
+                <span className="sr-only">{`${t.about.languagesLabel}: `}</span>
+                {t.about.languagePortuguese} {t.about.languagePortugueseLevel.toLowerCase()} ·{' '}
+                {t.about.languageEnglish} {t.about.languageEnglishLevel.toLowerCase()}
+              </p>
+              <p className="flex items-start gap-2 text-body leading-snug text-text-secondary">
+                <span
+                  aria-hidden="true"
+                  className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-accent"
+                />
+                <span className="min-w-0">
+                  <span className="sr-only">{`${t.about.availabilityLabel}: `}</span>
+                  {t.about.availability}
+                </span>
+              </p>
             </div>
           </div>
         </div>
