@@ -867,13 +867,13 @@ A direção visual é **editorial**: acento vermelho sobre neutros. Os valores v
 
 **Escala tipográfica** (5 níveis, definidos em `tailwind.config.js`):
 
-| Classe                  | Tamanho                          | Uso                             |
-| ----------------------- | -------------------------------- | ------------------------------- |
-| `text-hero`             | `clamp(2.25rem, 4.6vw, 3.25rem)` | H1 do Hero e dos cases          |
-| `text-section-title`    | `clamp(1.625rem, 3vw, 2.25rem)`  | H2 das seções                   |
-| `text-subsection`       | `1.25rem`                        | H3 dentro de uma seção          |
-| `text-body` / `body-lg` | `1rem`                           | Corpo de texto                  |
-| `text-metadata`         | `0.75rem`                        | Rótulos mono, datas, contadores |
+| Classe                  | Tamanho                         | Uso                             |
+| ----------------------- | ------------------------------- | ------------------------------- |
+| `text-hero`             | `clamp(2.5rem, 5.2vw, 4rem)`    | H1 do Hero e dos cases          |
+| `text-section-title`    | `clamp(1.625rem, 3vw, 2.25rem)` | H2 das seções                   |
+| `text-subsection`       | `1.25rem`                       | H3 dentro de uma seção          |
+| `text-body` / `body-lg` | `1rem`                          | Corpo de texto                  |
+| `text-metadata`         | `0.75rem`                       | Rótulos mono, datas, contadores |
 
 Pesos são contidos (500 nos títulos) com tracking negativo. Não use `text-[Npx]` avulso.
 
@@ -1324,7 +1324,7 @@ refactor(hooks): extrai useActiveSection do Navbar para hook próprio
 
 ---
 
-> **Versão 2.4** · Fonte única de verdade para agentes de IA · Mantido por Tharcio Santos
+> **Versão 2.5** · Fonte única de verdade para agentes de IA · Mantido por Tharcio Santos
 >
 > | Versão | Data     | Mudanças                                                                                                                                                  |
 > | ------ | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -1334,3 +1334,4 @@ refactor(hooks): extrai useActiveSection do Navbar para hook próprio
 > | 2.2    | Set/2026 | Corrige divergências: fontes (Geist Sans/Mono), paleta (carmesim #B91C1C), tipos (kind sem 'building'), SECTION_IDS (sem 'experiencia'), ícones completos |
 > | 2.3    | Out/2026 | Refina padrão de Pull Request com template limpo sem emojis, inclusão de verificação de formatação/tipos no checklist e exemplo Gold Standard             |
 > | 2.4    | Nov/2026 | Sincroniza com o redesign: tokens semânticos, tipografia, movimento, tema claro padrão, cobertura real e disponibilidade                                  |
+> | 2.5    | Nov/2026 | Sincroniza a escala hero do §14.3 com o tailwind.config.js (`clamp` máx. 4rem, 64px em 1440)                                                              |
