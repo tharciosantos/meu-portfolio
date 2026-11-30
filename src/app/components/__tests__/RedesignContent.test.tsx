@@ -119,7 +119,9 @@ describe('conteúdo principal do redesign', () => {
     expect(screen.getByText(/Anhanguera · Julho de 2027/)).toBeInTheDocument();
     expect(screen.getByText('Caeté, Minas Gerais')).toBeInTheDocument();
     expect(
-      screen.getByText(/Disponível para oportunidades remotas, presenciais ou híbridas/)
+      screen.getByText(
+        /Disponível para oportunidades presenciais em Belo Horizonte e região, remotas ou híbridas/
+      )
     ).toBeInTheDocument();
     expect(
       screen.getByRole('heading', {
@@ -146,17 +148,31 @@ describe('conteúdo principal do redesign', () => {
   it('renderiza o Footer editorial e preserva os links profissionais', () => {
     render(<Footer />);
 
-    expect(screen.getByText('Tharcio Santos, Desenvolvedor Full Stack Júnior')).toBeInTheDocument();
+    const footer = within(screen.getByRole('contentinfo'));
+    expect(footer.getByText('Tharcio Santos')).toBeInTheDocument();
+    expect(footer.getByText('Desenvolvedor Full Stack Júnior')).toBeInTheDocument();
     expect(
-      screen.getByText('Projetos reais, aprendizado contínuo e construção de sistemas web.')
+      footer.getByText('Projetos reais, aprendizado contínuo e construção de sistemas web.')
     ).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'GitHub de Tharcio Santos' })).toHaveAttribute(
+    expect(footer.getByRole('link', { name: 'GitHub' })).toHaveAttribute(
       'href',
       'https://github.com/tharciosantos'
     );
-    expect(screen.getByRole('link', { name: 'LinkedIn de Tharcio Santos' })).toHaveAttribute(
+    expect(footer.getByRole('link', { name: 'LinkedIn' })).toHaveAttribute(
       'href',
       'https://www.linkedin.com/in/tharcio-santos-dev/'
     );
+    expect(footer.getByRole('link', { name: 'Contato' })).toHaveAttribute('href', '#contato');
+    expect(footer.getByText(/Caeté, MG · presencial em BH e região/)).toBeInTheDocument();
+    expect(footer.getByText('Next.js · TypeScript')).toBeInTheDocument();
+  });
+
+  it('não repete a navegação principal no Footer', () => {
+    render(<Footer />);
+
+    const footer = within(screen.getByRole('contentinfo'));
+    for (const label of ['Projetos', 'Processo', 'Habilidades', 'Sobre']) {
+      expect(footer.queryByRole('link', { name: label })).not.toBeInTheDocument();
+    }
   });
 });

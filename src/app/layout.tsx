@@ -39,6 +39,17 @@ const personJsonLd = {
     name: 'Caeté, Minas Gerais, Brasil',
     address: localAddress,
   },
+  // Residência em Caeté; a disponibilidade presencial é BH e região (descrita no texto do site).
+  workLocation: {
+    '@type': 'Place',
+    name: 'Belo Horizonte, Minas Gerais, Brasil',
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: 'Belo Horizonte',
+      addressRegion: 'MG',
+      addressCountry: 'BR',
+    },
+  },
   knowsAbout: [
     'React',
     'Next.js',

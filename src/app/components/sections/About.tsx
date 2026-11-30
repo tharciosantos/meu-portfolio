@@ -12,7 +12,7 @@ import { useLanguage } from '@/app/hooks/useLanguage';
  */
 function ExperienceEntry({ item }: { item: ExperienciaAnterior }) {
   return (
-    <div className="grid grid-cols-1 gap-0.5 py-2.5 first:pt-0 last:pb-0 sm:grid-cols-[112px_1fr] sm:gap-5">
+    <div className="grid grid-cols-1 gap-0.5 py-2.5 first:pt-0 last:pb-0 sm:grid-cols-[144px_1fr] sm:gap-5">
       <span className="font-mono text-metadata text-text-secondary sm:pt-0.5">{item.period}</span>
 
       <div className="min-w-0">

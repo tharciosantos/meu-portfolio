@@ -30,9 +30,7 @@ const Capabilities = () => {
                 0{idx + 1}
               </span>
 
-              <h3 className="mt-2 font-heading text-body font-medium text-text-primary">
-                {item.title}
-              </h3>
+              <h3 className="mt-2 font-heading text-subsection text-text-primary">{item.title}</h3>
 
               <p className="mt-1.5 text-metadata leading-relaxed text-text-secondary">
                 {item.description}

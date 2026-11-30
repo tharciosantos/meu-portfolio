@@ -20,7 +20,13 @@ describe('Contact', () => {
       screen.getByRole('heading', { name: 'Vamos conversar sobre uma oportunidade' })
     ).toBeInTheDocument();
     expect(screen.getByText('Disponível para contratação')).toBeInTheDocument();
-    expect(screen.getByText(/Interesse em Estágio ou Desenvolvimento Júnior/)).toBeInTheDocument();
+    expect(
+      screen.getByText('Aberto a Estágio e Desenvolvedor Full Stack Júnior.')
+    ).toBeInTheDocument();
+    expect(screen.getByText('Remoto')).toBeInTheDocument();
+    expect(screen.getByText('Híbrido')).toBeInTheDocument();
+    expect(screen.getByText('Presencial em BH e região')).toBeInTheDocument();
+    expect(screen.getByText('Início imediato')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /LinkedIn/i })).toHaveAttribute(
       'href',
       'https://www.linkedin.com/in/tharcio-santos-dev/'
@@ -29,10 +35,11 @@ describe('Contact', () => {
       'href',
       'https://github.com/tharciosantos'
     );
-    expect(screen.getByRole('link', { name: /Currículo/i })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: 'Abrir' })).toHaveAttribute(
       'href',
       '/curriculo-tharcio-santos.pdf'
     );
+    expect(screen.getByText('Currículo')).toBeInTheDocument();
   });
 
   it('deve renderizar o CTA primário do WhatsApp', () => {
