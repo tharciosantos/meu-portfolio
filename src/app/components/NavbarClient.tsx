@@ -2,9 +2,10 @@
 
 import { useEffect, useRef } from 'react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { type NavLink, navLinks, SECTION_IDS, sectionIdFromHref } from '@/data/constants';
 import { buttonVariants } from './ui/Button';
-import { cn } from '@/lib/utils';
+import { cn, resolveNavHref } from '@/lib/utils';
 import { ThemeSwitcher } from './ThemeSwitcher';
 import { LanguageSwitcher } from './LanguageSwitcher';
 import { MobileNav } from './MobileNav';
@@ -23,11 +24,14 @@ const NAV_SECTION_IDS = ['home', ...SECTION_IDS] as const;
 
 export function NavbarClient() {
   const { t } = useLanguage();
+  const pathname = usePathname();
   const navRef = useRef<HTMLElement | null>(null);
   const activeSection = useActiveSection(NAV_SECTION_IDS);
   const mainLinks = navLinks.filter((link) => link.cta !== true);
   const ctaLink = navLinks.find((link) => link.cta === true);
-  const isCtaActive = ctaLink ? activeSection === sectionIdFromHref(ctaLink.href) : false;
+  const isCtaActive = ctaLink
+    ? activeSection === sectionIdFromHref(resolveNavHref(ctaLink.href, pathname))
+    : false;
 
   useEffect(() => {
     const navEl = navRef.current;
@@ -70,11 +74,12 @@ export function NavbarClient() {
 
         <div className="hidden items-center gap-6 md:flex">
           {mainLinks.map((link: NavLink) => {
-            const isActive = activeSection === sectionIdFromHref(link.href);
+            const isActive =
+              activeSection === sectionIdFromHref(resolveNavHref(link.href, pathname));
             return (
               <Link
                 key={link.href}
-                href={link.href}
+                href={resolveNavHref(link.href, pathname)}
                 className={navLinkClass(isActive)}
                 aria-current={isActive ? 'location' : undefined}
               >
@@ -87,9 +92,10 @@ export function NavbarClient() {
         <div className="hidden items-center gap-2 md:flex">
           {ctaLink && (
             <Link
-              href={ctaLink.href}
+              href={resolveNavHref(ctaLink.href, pathname)}
               className={cn(
                 buttonVariants({ variant: 'outline', size: 'sm' }),
+                'h-9',
                 isCtaActive && 'border-accent-border bg-accent-subtle text-accent-on-subtle'
               )}
               aria-current={isCtaActive ? 'location' : undefined}

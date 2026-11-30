@@ -16,3 +16,11 @@ const customTwMerge = extendTailwindMerge({
 export function cn(...inputs: ClassValue[]) {
   return customTwMerge(clsx(inputs));
 }
+
+/**
+ * Prefixos de âncora (`#secao`) passam a apontar para `/#secao` fora da Home.
+ */
+export function resolveNavHref(href: string, pathname: string | null): string {
+  if (!pathname || pathname === '/' || !href.startsWith('#')) return href;
+  return `/${href}`;
+}
