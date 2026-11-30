@@ -19,16 +19,16 @@ const Hero = () => {
       className="flex min-h-0 flex-col border-b border-border-default lg:min-h-[calc(100svh-var(--navbar-height))]"
     >
       <div className="mx-auto flex w-full max-w-container flex-1 flex-col justify-between gap-10">
-        <div className="my-auto grid grid-cols-1 gap-4 lg:grid-cols-[72px_1fr] lg:gap-6">
+        <div className="my-auto grid grid-cols-1 gap-10 lg:grid-cols-[72px_minmax(0,1fr)] lg:items-start lg:gap-10">
           <span
             aria-hidden="true"
-            className="hidden font-mono text-metadata text-text-secondary lg:block lg:pt-1.5"
+            className="hidden font-mono text-metadata text-text-secondary lg:block"
           >
             [00]
           </span>
 
-          <div className="min-w-0">
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-2 font-mono text-metadata">
+          <div className="min-w-0 lg:border-l lg:border-border-default lg:pl-8">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-2 font-mono text-metadata uppercase tracking-widest">
               <span className="inline-flex items-center gap-2 text-text-primary">
                 <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden="true" />
                 <span>{t.hero.eyebrowStatus}</span>
@@ -39,13 +39,13 @@ const Hero = () => {
               <span className="text-text-secondary">{t.hero.eyebrowLocation}</span>
             </div>
 
-            <h1 className="mt-5 max-w-prose-wide font-heading text-hero text-text-primary [text-wrap:balance]">
-              {t.hero.headline}
+            <h1 className="mt-5 font-heading text-hero text-text-primary [text-wrap:balance]">
+              {t.hero.headlineStart}
+              <em className="not-italic text-accent">{t.hero.headlineEm}</em>
+              {t.hero.headlineEnd}
             </h1>
 
-            <p className="mt-4 max-w-prose-wide text-body-lg text-text-secondary">
-              {t.hero.subtitle}
-            </p>
+            <p className="mt-6 max-w-[54ch] text-body-lg text-text-secondary">{t.hero.subtitle}</p>
 
             <div className="mt-7 flex flex-wrap items-center gap-3">
               <a
@@ -92,9 +92,9 @@ const Hero = () => {
           </div>
         </div>
 
-        <dl className="grid grid-cols-1 gap-6 border-t border-border-default pt-6 sm:grid-cols-3 lg:ml-[96px]">
+        <dl className="grid grid-cols-1 divide-y divide-border-default border-t border-border-default sm:grid-cols-2 sm:divide-x sm:divide-y-0 lg:ml-[96px]">
           {t.hero.metrics.map((metric) => (
-            <div key={metric.sr} className="border-l border-border-default pl-4">
+            <div key={metric.sr} className="py-5 sm:py-6 sm:pl-6 sm:first:pl-0 sm:pr-6">
               <dt className="sr-only">{metric.sr}</dt>
               <dd>
                 <Metric value={metric.value} label={metric.label} />

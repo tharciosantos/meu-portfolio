@@ -24,7 +24,10 @@ export const GITHUB_URL = 'https://github.com/tharciosantos';
 export const LINKEDIN_URL = 'https://www.linkedin.com/in/tharcio-santos-dev/';
 export const RESUME_URL = '/curriculo-tharcio-santos.pdf';
 
-export const sectionIdFromHref = (href: string) => (href.startsWith('#') ? href.slice(1) : '');
+export const sectionIdFromHref = (href: string) => {
+  const index = href.indexOf('#');
+  return index === -1 ? '' : href.slice(index + 1);
+};
 
 export const navLinks: NavLink[] = [
   { href: '#projetos', label: 'Projetos' },

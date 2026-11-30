@@ -27,7 +27,7 @@ export const ThemeSwitcher = () => {
     <button
       type="button"
       onClick={toggleTheme}
-      className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-control border border-border-default bg-btn-outline text-text-secondary transition-colors duration-150 hover:border-border-hover hover:bg-btn-outline-hover hover:text-text-primary active:bg-btn-outline-active"
+      className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-control border border-border-default bg-btn-outline text-text-secondary transition-colors duration-150 hover:border-border-hover hover:bg-btn-outline-hover hover:text-text-primary active:bg-btn-outline-active"
       aria-label={t.theme.toggle}
       title={isDark ? t.theme.light : t.theme.dark}
     >

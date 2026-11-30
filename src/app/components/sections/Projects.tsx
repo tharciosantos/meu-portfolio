@@ -6,8 +6,6 @@ import { getProjects, type Project } from '@/data/projects';
 import { GITHUB_URL } from '@/data/constants';
 import Section from '../ui/Section';
 import { SectionHeader } from '../ui/SectionHeader';
-import { buttonVariants } from '../ui/Button';
-import { BrowserFrame, extractHostname } from '../ui/BrowserFrame';
 import { Pill } from '../ui/Pill';
 import { GithubIcon, ArrowRightIcon } from '../ui/Icons';
 import { cn } from '@/lib/utils';
@@ -55,71 +53,63 @@ const Projects = () => {
         <SectionHeader index="01" title={t.projects.title} subtitle={t.projects.subtitle} />
 
         <div className="lg:pl-[96px]">
-          {/* Cases principais com moldura de navegador e sombra suave única */}
-          <ul className="grid list-none grid-cols-1 gap-6 lg:grid-cols-2">
+          {/* Cases principais em linhas editoriais alternadas */}
+          <ul className="divide-y divide-border-default">
             {featuredProjects.map((project, idx) => (
               <li
                 key={project.slug}
-                className="flex min-w-0 flex-col overflow-hidden rounded-card border border-border-default bg-surface-card shadow-card transition-colors duration-150 hover:border-border-hover"
+                className="grid grid-cols-1 gap-8 py-8 first:pt-0 last:pb-0 lg:grid-cols-2 lg:items-center lg:gap-10"
               >
-                <div className="border-b border-border-default bg-surface-subtle px-3 pt-3 sm:px-4 sm:pt-4">
-                  <BrowserFrame
-                    domain={extractHostname(project.demoUrl)}
-                    className="rounded-b-none border-b-0"
-                    contentClassName="aspect-[1920/909]"
-                  >
-                    <ProjectScreenshot
-                      project={project}
-                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 90vw, 492px"
-                      priority={idx === 0}
-                    />
-                  </BrowserFrame>
-                </div>
-
-                <div className="flex flex-1 flex-col justify-between gap-6 p-5 sm:p-6">
-                  <div className="min-w-0 space-y-3">
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="font-mono text-metadata text-text-secondary">
-                        0{idx + 1} / 0{featuredProjects.length}
-                      </span>
-                      <span className="inline-flex items-center gap-1.5 font-mono text-metadata text-text-secondary">
-                        <span
-                          className={cn(
-                            'h-1.5 w-1.5 shrink-0 rounded-full',
-                            project.status === 'production' ? 'bg-accent' : 'bg-text-secondary'
-                          )}
-                          aria-hidden="true"
-                        />
-                        {project.status === 'production' ? t.tabs.inProduction : t.tabs.demoProject}
-                      </span>
-                    </div>
-
-                    <h3 className="py-2 font-heading text-subsection text-text-primary">
-                      <Link
-                        href={`/projetos/${project.slug}`}
-                        className="inline-flex min-h-11 items-center transition-colors duration-150 hover:text-accent"
-                      >
-                        {project.title}
-                      </Link>
-                    </h3>
-
-                    <p className="text-body text-text-secondary">{project.description}</p>
-
-                    <div className="flex flex-wrap gap-1.5 pt-1">
-                      {project.tags.map((tag) => (
-                        <Pill key={tag}>{tag}</Pill>
-                      ))}
+                <div className={cn('min-w-0', idx % 2 === 1 && 'lg:order-2')}>
+                  <div className="overflow-hidden rounded-card border border-border-default bg-surface-subtle">
+                    <div className="relative aspect-[1920/909]">
+                      <ProjectScreenshot
+                        project={project}
+                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 90vw, 508px"
+                        priority={idx === 0}
+                      />
                     </div>
                   </div>
+                </div>
 
-                  {/* Hierarquia clara: primária (acessar →) + secundárias (case study e código) */}
-                  <div className="flex flex-wrap items-center gap-2 border-t border-border-default pt-4">
+                <div className={cn('min-w-0', idx % 2 === 1 && 'lg:order-1')}>
+                  <span className="inline-flex items-center gap-1.5 font-mono text-metadata uppercase tracking-widest text-text-secondary">
+                    <span
+                      className={cn(
+                        'h-1.5 w-1.5 shrink-0 rounded-full',
+                        project.status === 'production' ? 'bg-accent' : 'bg-text-secondary'
+                      )}
+                      aria-hidden="true"
+                    />
+                    {project.status === 'production' ? t.tabs.inProduction : t.tabs.demoProject}
+                  </span>
+
+                  <h3 className="mt-3 font-heading text-subsection text-text-primary">
+                    <Link
+                      href={`/projetos/${project.slug}`}
+                      className="inline-flex min-h-11 items-center transition-colors duration-150 hover:text-accent"
+                    >
+                      {project.title}
+                    </Link>
+                  </h3>
+
+                  <p className="mt-2 max-w-[44ch] text-body text-text-secondary">
+                    {project.description}
+                  </p>
+
+                  <div className="mt-4 flex flex-wrap gap-1.5">
+                    {project.tags.map((tag) => (
+                      <Pill key={tag}>{tag}</Pill>
+                    ))}
+                  </div>
+
+                  <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3">
                     {project.demoUrl && (
                       <a
                         href={project.demoUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className={cn(buttonVariants({ variant: 'primary', size: 'sm' }), 'group')}
+                        className="group inline-flex min-h-11 items-center gap-1.5 font-mono text-metadata font-medium text-accent transition-colors duration-150 hover:text-accent-hover hover:underline"
                       >
                         <span>{project.demoLabel ?? t.projects.demoDefault}</span>
                         <ArrowRightIcon
@@ -130,17 +120,20 @@ const Projects = () => {
                     )}
                     <Link
                       href={`/projetos/${project.slug}`}
-                      className={cn(buttonVariants({ variant: 'outline', size: 'sm' }))}
+                      className="group inline-flex min-h-11 items-center gap-1.5 font-mono text-metadata font-medium text-text-primary transition-colors duration-150 hover:text-accent hover:underline"
                     >
                       <span>{t.projects.viewCase}</span>
-                      <ArrowRightIcon className="h-3.5 w-3.5" aria-hidden="true" />
+                      <ArrowRightIcon
+                        className="h-3.5 w-3.5 transition-transform duration-150 ease-out group-hover:translate-x-0.5"
+                        aria-hidden="true"
+                      />
                     </Link>
                     <a
                       href={project.githubUrl}
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={t.projects.ariaViewCode.replace('{name}', project.shortTitle)}
-                      className={cn(buttonVariants({ variant: 'ghost', size: 'sm' }))}
+                      className="inline-flex min-h-11 items-center gap-1.5 font-mono text-metadata text-text-secondary transition-colors duration-150 hover:text-accent"
                     >
                       <GithubIcon className="h-3.5 w-3.5" aria-hidden="true" />
                       <span>{t.projects.viewCode}</span>
@@ -151,85 +144,63 @@ const Projects = () => {
             ))}
           </ul>
 
-          {/* Outros projetos */}
+          {/* Outros projetos em lista densa, continuando a numeração editorial */}
           {secondaryProjects.length > 0 && (
-            <div className="mt-14 w-full min-w-0">
+            <div className="mt-12 w-full min-w-0">
               <div className="max-w-prose-wide">
                 <h3 className="font-heading text-subsection text-text-primary">
                   {t.projects.othersTitle}
                 </h3>
-                <p className="mt-2 text-body text-text-secondary">{t.projects.othersSubtitle}</p>
+                <p className="mt-1.5 text-metadata text-text-secondary">
+                  {t.projects.othersSubtitle}
+                </p>
               </div>
 
-              <ul className="mt-6 grid list-none grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-                {secondaryProjects.map((project) => (
+              <ul className="mt-4 divide-y divide-border-default border-t border-border-default">
+                {secondaryProjects.map((project, idx) => (
                   <li
                     key={project.slug}
-                    className="flex min-w-0 flex-col overflow-hidden rounded-card border border-border-default bg-surface-card shadow-card transition-colors duration-150 hover:border-border-hover"
+                    className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-5 gap-y-1 py-2.5 md:grid-cols-[auto_minmax(0,200px)_minmax(0,1fr)_auto]"
                   >
-                    <div className="border-b border-border-default bg-surface-subtle px-3 pt-3">
-                      <BrowserFrame
-                        domain={extractHostname(project.demoUrl)}
-                        className="rounded-b-none border-b-0"
-                        contentClassName="aspect-[16/9]"
-                      >
-                        <ProjectScreenshot
-                          project={project}
-                          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 328px"
-                        />
-                      </BrowserFrame>
-                    </div>
-
-                    <div className="flex flex-1 flex-col justify-between gap-5 p-4 sm:p-5">
-                      <div className="min-w-0 space-y-2">
-                        <h4 className="font-heading text-body font-medium text-text-primary">
-                          {project.shortTitle}
-                        </h4>
-
-                        {project.outcome && (
-                          <p className="font-mono text-metadata text-text-secondary">
-                            {project.outcome}
-                          </p>
-                        )}
-
-                        <p className="text-body text-text-secondary">{project.description}</p>
-
-                        <div className="flex flex-wrap gap-1.5 pt-1">
-                          {project.tags.map((tag) => (
-                            <Pill key={tag}>{tag}</Pill>
-                          ))}
-                        </div>
-                      </div>
-
-                      <div className="flex flex-wrap items-center gap-2 border-t border-border-default pt-4">
-                        {project.demoUrl && (
-                          <a
-                            href={project.demoUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className={cn(
-                              buttonVariants({ variant: 'primary', size: 'sm' }),
-                              'group'
-                            )}
-                          >
-                            <span>{project.demoLabel ?? t.projects.demoDefault}</span>
-                            <ArrowRightIcon
-                              className="h-3.5 w-3.5 transition-transform duration-150 ease-out group-hover:translate-x-0.5"
-                              aria-hidden="true"
-                            />
-                          </a>
-                        )}
+                    <span
+                      aria-hidden="true"
+                      className="font-mono text-metadata text-text-secondary"
+                    >
+                      0{idx + 3}
+                    </span>
+                    <h4 className="min-w-0 font-heading text-body font-medium text-text-primary">
+                      {project.shortTitle}
+                    </h4>
+                    {project.outcome && (
+                      <span className="col-start-2 font-mono text-metadata text-text-secondary md:col-start-3">
+                        {project.outcome}
+                      </span>
+                    )}
+                    <div className="col-start-2 flex flex-wrap items-center gap-x-4 md:col-start-4 md:justify-end">
+                      {project.demoUrl && (
                         <a
-                          href={project.githubUrl}
+                          href={project.demoUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          aria-label={t.projects.ariaViewCode.replace('{name}', project.shortTitle)}
-                          className={cn(buttonVariants({ variant: 'ghost', size: 'sm' }))}
+                          className="group -my-2 inline-flex min-h-11 items-center gap-1.5 py-2 font-mono font-medium text-metadata text-accent transition-colors duration-150 hover:text-accent-hover hover:underline"
                         >
-                          <GithubIcon className="h-3.5 w-3.5" aria-hidden="true" />
-                          <span>{t.projects.viewCode}</span>
+                          <span>{project.demoLabel ?? t.projects.demoDefault}</span>
+                          <ArrowRightIcon
+                            className="h-3.5 w-3.5 transition-transform duration-150 ease-out group-hover:translate-x-0.5"
+                            aria-hidden="true"
+                          />
                         </a>
-                      </div>
+                      )}
+                      <a
+                        href={project.githubUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={t.projects.ariaViewCode.replace('{name}', project.shortTitle)}
+                        className="-my-2 inline-flex min-h-11 items-center gap-1.5 py-2 font-mono text-metadata text-text-secondary transition-colors duration-150 hover:text-accent"
+                      >
+                        <GithubIcon className="h-3.5 w-3.5" aria-hidden="true" />
+                        <span>{t.projects.viewCode}</span>
+                      </a>
                     </div>
                   </li>
                 ))}
@@ -237,13 +208,13 @@ const Projects = () => {
             </div>
           )}
 
-          <div className="mt-8 flex flex-col gap-3 rounded-card border border-border-default bg-surface-card px-5 py-4 shadow-card sm:flex-row sm:items-center sm:justify-between">
-            <p className="text-body text-text-secondary">{t.projects.viewAllNote}</p>
+          <div className="mt-10 flex flex-col gap-2 border-t border-border-default pt-6 sm:flex-row sm:items-center sm:justify-between">
+            <p className="max-w-[52ch] text-body text-text-secondary">{t.projects.viewAllNote}</p>
             <a
               href={GITHUB_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="-my-2 inline-flex min-h-11 shrink-0 items-center font-mono text-metadata font-medium text-accent hover:text-accent-hover hover:underline sm:my-0"
+              className="inline-flex min-h-11 shrink-0 items-center font-mono text-metadata font-medium text-accent transition-colors duration-150 hover:text-accent-hover hover:underline"
             >
               {t.projects.viewAllRepos}
             </a>

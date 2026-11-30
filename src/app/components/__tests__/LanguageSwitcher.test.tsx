@@ -7,7 +7,7 @@ import { useLanguage } from '@/app/hooks/useLanguage';
 
 function DemoHeadline() {
   const { t } = useLanguage();
-  return <p data-testid="headline">{t.hero.headline}</p>;
+  return <p data-testid="headline">{t.hero.headlineStart}</p>;
 }
 
 function mockLocalStorage() {

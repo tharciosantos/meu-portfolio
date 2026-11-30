@@ -1,10 +1,11 @@
 'use client';
 
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { sectionIdFromHref, type NavLink } from '../../data/constants';
 import { buttonVariants } from './ui/Button';
-import { cn } from '@/lib/utils';
+import { cn, resolveNavHref } from '@/lib/utils';
 import { ArrowRightIcon, CloseIcon, MenuIcon } from './ui/Icons';
 import { useLanguage } from '@/app/hooks/useLanguage';
 
@@ -17,6 +18,7 @@ const MOBILE_MENU_ID = 'mobile-navigation-menu';
 
 export function MobileNav({ links, activeSection = '' }: MobileNavProps) {
   const { t } = useLanguage();
+  const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
   const [isClosing, setIsClosing] = useState(false);
   const triggerButtonRef = useRef<HTMLButtonElement | null>(null);
@@ -114,7 +116,7 @@ export function MobileNav({ links, activeSection = '' }: MobileNavProps) {
         aria-expanded={isOpen}
         aria-controls={MOBILE_MENU_ID}
         className={cn(
-          'relative z-[60] inline-flex h-8 w-8 items-center justify-center rounded-control border transition-colors duration-150',
+          'relative z-[60] inline-flex h-9 w-9 items-center justify-center rounded-control border transition-colors duration-150',
           isOpen
             ? 'border-accent-border bg-accent-subtle text-accent-on-subtle'
             : 'border-border-default bg-btn-outline text-btn-outline-fg hover:border-border-hover hover:bg-btn-outline-hover active:bg-btn-outline-active'
@@ -150,7 +152,8 @@ export function MobileNav({ links, activeSection = '' }: MobileNavProps) {
         >
           <div className="flex flex-col items-stretch divide-y divide-border-default">
             {links.map((link) => {
-              const isActive = activeSection === sectionIdFromHref(link.href);
+              const isActive =
+                activeSection === sectionIdFromHref(resolveNavHref(link.href, pathname));
               const isFirstLink = link.href === links[0]?.href;
               const label = t.nav.links[link.href] ?? link.label;
 
@@ -158,7 +161,7 @@ export function MobileNav({ links, activeSection = '' }: MobileNavProps) {
                 <Link
                   key={link.href}
                   ref={isFirstLink ? firstLinkRef : undefined}
-                  href={link.href}
+                  href={resolveNavHref(link.href, pathname)}
                   onClick={handleClose}
                   className={
                     link.cta

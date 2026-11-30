@@ -1,4 +1,4 @@
-import { Geist, Geist_Mono } from 'next/font/google';
+import { Geist, Geist_Mono, Inter_Tight } from 'next/font/google';
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
 import './globals.css';
@@ -38,6 +38,17 @@ const personJsonLd = {
     '@type': 'Place',
     name: 'Caeté, Minas Gerais, Brasil',
     address: localAddress,
+  },
+  // Residência em Caeté; a disponibilidade presencial é BH e região (descrita no texto do site).
+  workLocation: {
+    '@type': 'Place',
+    name: 'Belo Horizonte, Minas Gerais, Brasil',
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: 'Belo Horizonte',
+      addressRegion: 'MG',
+      addressCountry: 'BR',
+    },
   },
   knowsAbout: [
     'React',
@@ -85,6 +96,12 @@ const geistMono = Geist_Mono({
   display: 'swap',
   preload: false,
   variable: '--font-geist-mono',
+});
+
+const interTight = Inter_Tight({
+  subsets: ['latin'],
+  display: 'swap',
+  variable: '--font-inter-tight',
 });
 
 export const metadata: Metadata = {
@@ -208,7 +225,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         />
       </head>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} min-h-screen bg-page font-sans text-text-primary antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} ${interTight.variable} min-h-screen bg-page font-sans text-text-primary antialiased`}
       >
         <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false}>
           <LanguageProvider>

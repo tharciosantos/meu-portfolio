@@ -2,169 +2,206 @@
 
 import Section from '../ui/Section';
 import { SectionHeader } from '../ui/SectionHeader';
-import { buttonVariants } from '../ui/Button';
 import { Pill } from '../ui/Pill';
-import { EMAIL, redesSociais, RESUME_URL, WHATSAPP_DISPLAY, WHATSAPP_URL } from '@/data/constants';
 import { CopyEmailButton } from '../ui/CopyEmailButton';
 import { ArrowRightIcon, MailIcon } from '../ui/Icons';
+import {
+  EMAIL,
+  GITHUB_URL,
+  LINKEDIN_URL,
+  RESUME_URL,
+  WHATSAPP_DISPLAY,
+  WHATSAPP_URL,
+} from '@/data/constants';
+import { buttonVariants } from '../ui/Button';
 import { cn } from '@/lib/utils';
 import { useLanguage } from '@/app/hooks/useLanguage';
 
+const externalLinkProps = {
+  target: '_blank',
+  rel: 'noopener noreferrer',
+} as const;
+
+const channelLinkClass =
+  'group inline-flex min-h-11 items-center gap-1 font-mono text-metadata font-medium text-accent transition-colors duration-150 hover:text-accent-hover';
+
+/**
+ * Célula de canal: rótulo, valor e ação empilhados.
+ *
+ * Sem divisor vertical no meio: cada célula tem um único item, então largura total com ação
+ * à direita deixaria espaço morto. O divisor entre colunas tratado no `li` do grid
+ * (borda esquerda nos itens pares / borda superior na segunda fileira em `sm`).
+ */
+function ChannelCell({
+  label,
+  value,
+  action,
+}: {
+  label: string;
+  value: React.ReactNode;
+  action: React.ReactNode;
+}) {
+  return (
+    <div className="flex h-full flex-col items-start justify-center gap-1.5">
+      <span className="font-mono text-metadata uppercase tracking-wider text-text-secondary">
+        {label}
+      </span>
+      <span className="min-w-0 truncate font-mono text-body font-medium text-text-primary">
+        {value}
+      </span>
+      <div className="flex min-w-0 flex-wrap items-center gap-2">{action}</div>
+    </div>
+  );
+}
+
+/**
+ * Bordas do grid de canais por breakpoint (3 canais, alinhável em arquivos):
+ * - base (1 coluna): borda inferior em cada item
+ * - `sm` (2 colunas): item par ganha borda esquerda; 2ª fileira ganha borda superior
+ * - `lg` (3 colunas, 1 fileira): itens 2 e 3 ganham borda esquerda e a superior some
+ */
+const channelCellBorders =
+  'border-b border-border-default last:border-b-0 sm:px-5 sm:first:pl-0 sm:border-b-0 sm:last:pr-0 sm:[&:nth-child(even)]:border-l sm:[&:nth-child(n+3)]:border-t lg:[&:nth-child(n+2)]:border-l lg:[&:nth-child(n+3)]:border-t-0';
+
 const Contact = () => {
   const { t } = useLanguage();
-
-  const socialMeta: Record<string, { description: string; action: string }> = {
-    LinkedIn: {
-      description: t.contact.linkedinDescription,
-      action: t.contact.linkedinAction,
-    },
-    GitHub: {
-      description: t.contact.githubDescription,
-      action: t.contact.githubAction,
-    },
-  };
 
   return (
     <Section id="contato" spacing="editorial" surface="muted">
       <div className="mx-auto max-w-container">
         <SectionHeader index="05" title={t.contact.title} subtitle={t.contact.subtitle} />
 
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:pl-[96px]">
-          {/* Coluna Esquerda: Disponibilidade */}
-          <div className="flex min-w-0 flex-col justify-between divide-y divide-border-default rounded-card border border-border-default bg-surface-card shadow-card lg:col-span-5">
-            <div className="p-5 sm:p-6">
-              <div className="flex flex-wrap items-center gap-2 font-mono text-metadata text-text-primary">
-                <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden="true" />
-                <span>{t.contact.available}</span>
-              </div>
+        <div className="lg:pl-[96px]">
+          {/* Disponibilidade — uma linha no desktop: status à esquerda, modalidades à direita */}
+          <div className="flex flex-col gap-3 border-y border-border-default py-4 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+            <span className="inline-flex shrink-0 items-center gap-2 font-mono text-metadata uppercase tracking-wider text-text-primary">
+              <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden="true" />
+              {t.contact.available}
+            </span>
+            <ul className="flex flex-wrap items-center gap-2">
+              <li>
+                <Pill>{t.contact.onsite}</Pill>
+              </li>
+              <li>
+                <Pill>{t.contact.remote}</Pill>
+              </li>
+              <li>
+                <Pill>{t.contact.hybrid}</Pill>
+              </li>
+              <li>
+                <Pill>{t.contact.immediateStart}</Pill>
+              </li>
+            </ul>
+          </div>
 
-              <h3 className="mt-4 font-heading text-subsection text-text-primary">
-                {t.contact.readyTitle}
-              </h3>
-              <p className="mt-3 text-body text-text-secondary">{t.contact.interest}</p>
-              <p className="mt-3 text-body text-text-secondary">{t.contact.focusText}</p>
+          {/* E-mail — canal principal em faixa própria: destaque, endereço clicável e as duas ações */}
+          <div className="border-b border-border-default py-4 sm:grid sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:gap-x-4">
+            <div className="flex min-w-0 flex-col gap-1">
+              <span className="font-mono text-metadata uppercase tracking-wider text-text-secondary">
+                {t.contact.email}
+              </span>
+              <a
+                href={`mailto:${EMAIL}`}
+                className="min-w-0 break-all font-mono text-body font-medium text-text-primary transition-colors duration-150 hover:text-accent"
+              >
+                {EMAIL}
+              </a>
             </div>
-
-            <div className="p-5 sm:p-6">
-              <ul className="flex flex-wrap items-center gap-1.5">
-                <li>
-                  <Pill>{t.contact.immediateStart}</Pill>
-                </li>
-                <li>
-                  <Pill>{t.contact.clt}</Pill>
-                </li>
-                <li>
-                  <Pill>{t.contact.bhRemote}</Pill>
-                </li>
-              </ul>
+            <div className="mt-1 flex shrink-0 items-center gap-1.5 sm:mt-0 sm:justify-end">
+              <CopyEmailButton />
+              <a
+                href={`mailto:${EMAIL}`}
+                aria-label={`${t.contact.open} ${t.contact.email}`}
+                className={buttonVariants({ variant: 'outline', size: 'sm' })}
+              >
+                <MailIcon className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>{t.contact.open}</span>
+              </a>
             </div>
           </div>
 
-          {/* Coluna Direita: Canais com WhatsApp e E-mail em destaque */}
-          <div className="flex min-w-0 flex-col divide-y divide-border-default rounded-card border border-border-default bg-surface-card shadow-card lg:col-span-7">
-            <div className="grid grid-cols-1 divide-y divide-border-default bg-surface-subtle sm:grid-cols-2 sm:divide-x sm:divide-y-0">
-              {/* 1. WhatsApp */}
-              <div className="flex flex-col justify-between gap-4 p-5 sm:p-6">
-                <div>
-                  <span className="font-mono text-metadata text-text-secondary">WhatsApp</span>
-                  <p className="mt-1 font-mono text-body font-medium text-text-primary">
-                    {WHATSAPP_DISPLAY}
-                  </p>
-                  <p className="mt-1 font-mono text-metadata text-text-secondary">
-                    {t.contact.whatsappNote.replace(/\s*·$/, '')}
-                  </p>
-                </div>
-
-                <a
-                  href={WHATSAPP_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`${t.contact.whatsappCta} — ${t.contact.whatsappAria}`}
-                  className={cn(
-                    buttonVariants({ variant: 'primary', size: 'default' }),
-                    'group w-full'
-                  )}
-                >
-                  <span>{t.contact.whatsappCta}</span>
-                  <ArrowRightIcon
-                    className="h-4 w-4 transition-transform duration-150 ease-out group-hover:translate-x-0.5"
-                    aria-hidden="true"
-                  />
-                </a>
-              </div>
-
-              {/* 2. E-mail */}
-              <div className="flex min-w-0 flex-col justify-between gap-4 p-5 sm:p-6">
-                <div className="min-w-0">
-                  <span className="font-mono text-metadata text-text-secondary">
-                    {t.contact.email}
-                  </span>
-                  <p className="mt-1 break-all font-mono text-body font-medium text-text-primary">
-                    {EMAIL}
-                  </p>
-                </div>
-
-                <div className="flex flex-wrap items-center gap-2">
-                  <CopyEmailButton />
+          {/* Demais canais — 1 coluna no mobile, 2 em `sm`, 3 em `lg`, com divisores nas colunas */}
+          <ul className="grid grid-cols-1 border-b border-border-default sm:grid-cols-2 lg:grid-cols-3">
+            <li className={cn(channelCellBorders, 'py-3 sm:py-5')}>
+              <ChannelCell
+                label="WhatsApp"
+                value={WHATSAPP_DISPLAY}
+                action={
                   <a
-                    href={`mailto:${EMAIL}`}
-                    className={cn(buttonVariants({ variant: 'outline', size: 'sm' }))}
+                    href={WHATSAPP_URL}
+                    {...externalLinkProps}
+                    aria-label={t.contact.whatsappAria}
+                    className={channelLinkClass}
                   >
-                    <MailIcon className="h-3.5 w-3.5" />
-                    <span>{t.contact.open}</span>
+                    <span>{t.contact.whatsappAction}</span>
+                    <ArrowRightIcon
+                      className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5"
+                      aria-hidden="true"
+                    />
                   </a>
-                </div>
-              </div>
-            </div>
+                }
+              />
+            </li>
 
-            {/* Canais complementares */}
-            <div className="divide-y divide-border-default px-5 sm:px-6">
-              {redesSociais.map((link) => {
-                const meta = socialMeta[link.label];
-                return (
+            <li className={cn(channelCellBorders, 'py-3 sm:py-5')}>
+              <ChannelCell
+                label="LinkedIn"
+                value={t.contact.linkedinHandle}
+                action={
                   <a
-                    key={link.label}
-                    href={link.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group flex min-w-0 items-center justify-between gap-4 py-4 transition-colors duration-150 hover:text-accent"
+                    href={LINKEDIN_URL}
+                    {...externalLinkProps}
+                    aria-label={t.footer.ariaLinkedin}
+                    className={channelLinkClass}
                   >
-                    <span className="min-w-0 flex-1">
-                      <span className="block font-heading text-body font-medium text-text-primary transition-colors duration-150 group-hover:text-accent">
-                        {link.label}
-                      </span>
-                      <span className="block text-metadata text-text-secondary">
-                        {meta.description}
-                      </span>
-                    </span>
-                    <span className="inline-flex shrink-0 items-center gap-1.5 font-mono text-metadata font-medium text-accent group-hover:text-accent-hover">
-                      <span className="hidden sm:inline">{meta.action}</span>
-                      <ArrowRightIcon className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5" />
-                    </span>
+                    <span>{t.contact.linkedinAction}</span>
+                    <ArrowRightIcon
+                      className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5"
+                      aria-hidden="true"
+                    />
                   </a>
-                );
-              })}
+                }
+              />
+            </li>
 
-              <a
-                href={RESUME_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex min-w-0 items-center justify-between gap-4 py-4 transition-colors duration-150 hover:text-accent"
-              >
-                <span className="min-w-0 flex-1">
-                  <span className="block font-heading text-body font-medium text-text-primary transition-colors duration-150 group-hover:text-accent">
-                    {t.contact.resume}
-                  </span>
-                  <span className="block text-metadata text-text-secondary">
-                    {t.contact.resumeDesc}
-                  </span>
-                </span>
-                <span className="inline-flex shrink-0 items-center gap-1.5 font-mono text-metadata font-medium text-accent group-hover:text-accent-hover">
-                  <span className="hidden sm:inline">{t.contact.open}</span>
-                  <ArrowRightIcon className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5" />
-                </span>
-              </a>
-            </div>
+            <li className={cn(channelCellBorders, 'py-3 sm:py-5')}>
+              <ChannelCell
+                label="GitHub"
+                value={t.contact.githubHandle}
+                action={
+                  <a
+                    href={GITHUB_URL}
+                    {...externalLinkProps}
+                    aria-label={t.footer.ariaGithub}
+                    className={channelLinkClass}
+                  >
+                    <span>{t.contact.githubAction}</span>
+                    <ArrowRightIcon
+                      className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5"
+                      aria-hidden="true"
+                    />
+                  </a>
+                }
+              />
+            </li>
+          </ul>
+
+          {/* Currículo — linha própria em largura total */}
+          <div className="flex flex-col gap-2 py-4 sm:flex-row sm:items-center sm:gap-4">
+            <span className="font-mono text-metadata uppercase tracking-wider text-text-secondary">
+              {t.contact.resume}
+            </span>
+            <span className="min-w-0 truncate font-mono text-body font-medium text-text-primary">
+              {t.contact.resumePdf}
+            </span>
+            <a
+              href={RESUME_URL}
+              {...externalLinkProps}
+              className={cn(buttonVariants({ variant: 'outline', size: 'sm' }), 'sm:ml-auto')}
+            >
+              <span>{t.contact.open}</span>
+              <ArrowRightIcon className="h-3.5 w-3.5" aria-hidden="true" />
+            </a>
           </div>
         </div>
       </div>

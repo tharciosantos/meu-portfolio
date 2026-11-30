@@ -20,47 +20,41 @@ const Capabilities = () => {
       <div className="mx-auto max-w-container">
         <SectionHeader index="03" title={t.capabilities.title} subtitle={t.capabilities.subtitle} />
 
-        <div className="lg:pl-[96px]">
-          <ul className="grid list-none grid-cols-1 divide-y divide-border-default rounded-card border border-border-default bg-surface-card shadow-card md:grid-cols-2 md:divide-y-0">
-            {items.map((item, idx) => (
-              <li
-                key={item.id}
-                className="flex min-w-0 flex-col justify-between gap-5 p-5 sm:p-6 md:odd:border-r md:odd:border-border-default md:[&:nth-child(-n+2)]:border-b md:[&:nth-child(-n+2)]:border-border-default"
+        <div className="grid grid-cols-1 divide-y divide-border-default border-y border-border-default sm:grid-cols-2 sm:divide-x sm:divide-y-0 lg:ml-[96px] lg:grid-cols-4">
+          {items.map((item, idx) => (
+            <article
+              key={item.id}
+              className="flex min-w-0 flex-col py-5 sm:px-5 sm:first:pl-0 sm:last:pr-0"
+            >
+              <span aria-hidden="true" className="font-mono text-metadata text-text-secondary">
+                0{idx + 1}
+              </span>
+
+              <h3 className="mt-2 font-heading text-subsection text-text-primary">{item.title}</h3>
+
+              <p className="mt-1.5 text-metadata leading-relaxed text-text-secondary">
+                {item.description}
+              </p>
+
+              <ul
+                className="mt-3 flex flex-wrap gap-1"
+                aria-label={t.capabilities.ariaTech.replace('{title}', item.title)}
               >
-                <div className="min-w-0">
-                  <div className="flex items-baseline justify-between gap-3">
-                    <h3 className="font-heading text-subsection text-text-primary">{item.title}</h3>
-                    <span
-                      aria-hidden="true"
-                      className="font-mono text-metadata text-text-secondary"
-                    >
-                      0{idx + 1}
-                    </span>
-                  </div>
+                {item.technologies.map((technology) => (
+                  <li key={technology} className="max-w-full">
+                    <Pill>{technology}</Pill>
+                  </li>
+                ))}
+              </ul>
 
-                  <p className="mt-2 text-body text-text-secondary">{item.description}</p>
-
-                  <ul
-                    className="mt-4 flex flex-wrap gap-1.5"
-                    aria-label={t.capabilities.ariaTech.replace('{title}', item.title)}
-                  >
-                    {item.technologies.map((technology) => (
-                      <li key={technology} className="max-w-full">
-                        <Pill>{technology}</Pill>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                {item.usedIn.length > 0 && (
-                  <p className="border-t border-border-default pt-3 font-mono text-metadata text-text-secondary">
-                    <span className="text-text-primary">{t.capabilities.projectsLabel}</span>{' '}
-                    {item.usedIn.join(' · ')}
-                  </p>
-                )}
-              </li>
-            ))}
-          </ul>
+              {item.usedIn.length > 0 && (
+                <p className="mt-auto pt-3 font-mono text-metadata text-text-secondary">
+                  <span className="text-text-primary">{t.capabilities.projectsLabel}</span>{' '}
+                  {item.usedIn.join(' · ')}
+                </p>
+              )}
+            </article>
+          ))}
         </div>
       </div>
     </Section>

@@ -47,6 +47,12 @@ export function ProjectScreenShowcase({
   const [isPaused, setIsPaused] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState(false);
 
+  // As telas são empilhadas em camadas com opacity-0: o lazy loading do navegador
+  // não as considera visíveis e elas nunca carregam. Montar apenas as telas já
+  // visitadas resolve o carregamento sem baixar as cinco de uma vez.
+  // Guardamos o maior índice visitado: voltar a uma tela anterior já a mantém montada.
+  const [visitedUpTo, setVisitedUpTo] = useState(0);
+
   const touchStartX = useRef<number | null>(null);
   const touchEndX = useRef<number | null>(null);
 
@@ -68,13 +74,18 @@ export function ProjectScreenShowcase({
 
   const total = items.length;
 
+  const goTo = useCallback((index: number) => {
+    setCurrentIndex(index);
+    setVisitedUpTo((prev) => (index > prev ? index : prev));
+  }, []);
+
   const nextSlide = useCallback(() => {
-    setCurrentIndex((prev) => (prev + 1) % total);
-  }, [total]);
+    goTo((currentIndex + 1) % total);
+  }, [currentIndex, goTo, total]);
 
   const prevSlide = useCallback(() => {
-    setCurrentIndex((prev) => (prev - 1 + total) % total);
-  }, [total]);
+    goTo((currentIndex - 1 + total) % total);
+  }, [currentIndex, goTo, total]);
 
   const handleTouchStart = (e: React.TouchEvent) => {
     touchStartX.current = e.targetTouches[0].clientX;
@@ -241,7 +252,7 @@ export function ProjectScreenShowcase({
                 <button
                   key={item.label}
                   type="button"
-                  onClick={() => setCurrentIndex(idx)}
+                  onClick={() => goTo(idx)}
                   className={cn(
                     'h-11 shrink-0 cursor-pointer truncate rounded-tag border px-2.5 font-mono text-metadata transition-colors duration-150 sm:h-8',
                     isCurrent
@@ -268,15 +279,17 @@ export function ProjectScreenShowcase({
                 idx === currentIndex ? 'z-10 opacity-100' : 'z-0 opacity-0'
               )}
             >
-              <Image
-                src={item.imageUrl}
-                alt={item.caption}
-                fill
-                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 90vw, 900px"
-                className="pointer-events-none select-none object-cover object-top"
-                priority={idx === 0}
-                draggable={false}
-              />
+              {idx <= Math.max(visitedUpTo, currentIndex) && (
+                <Image
+                  src={item.imageUrl}
+                  alt={item.caption}
+                  fill
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 90vw, 900px"
+                  className="pointer-events-none select-none object-cover object-top"
+                  priority={idx === 0}
+                  draggable={false}
+                />
+              )}
             </div>
           ))}
 
