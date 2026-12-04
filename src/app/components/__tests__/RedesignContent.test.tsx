@@ -120,7 +120,7 @@ describe('conteúdo principal do redesign', () => {
     expect(screen.getByText('Caeté, Minas Gerais')).toBeInTheDocument();
     expect(
       screen.getByText(
-        /Prioridade para oportunidades presenciais ou híbridas em Belo Horizonte e região/
+        /Disponível para oportunidades presenciais ou híbridas em Belo Horizonte e região metropolitana/
       )
     ).toBeInTheDocument();
     expect(
@@ -164,7 +164,7 @@ describe('conteúdo principal do redesign', () => {
     );
     expect(footer.getByRole('link', { name: 'Contato' })).toHaveAttribute('href', '#contato');
     expect(
-      footer.getByText(/Caeté, MG · prioridade para BH e região · aberto a remoto/)
+      footer.getByText(/Caeté, MG · presencial ou híbrido em BH e região metropolitana, ou remoto/)
     ).toBeInTheDocument();
     expect(footer.getByText('Next.js · TypeScript')).toBeInTheDocument();
   });
