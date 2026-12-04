@@ -1083,23 +1083,24 @@ e `ThemeProvider.tsx`.
 
 ## 21. Consistência de Conteúdo
 
-| Regra           | Valor                                                                    |
-| --------------- | ------------------------------------------------------------------------ |
-| Conclusão ADS   | **julho de 2027**                                                        |
-| ManutFlow       | **publicado, com demo** (projeto próprio)                                |
-| HelpFlow        | **publicado, com demo** (projeto próprio)                                |
-| Cargo           | **Desenvolvedor Full Stack Júnior** (em busca de estágio ou vaga júnior) |
-| Localização     | **Caeté, Minas Gerais**                                                  |
-| Disponibilidade | **Remoto, presencial ou híbrido** (sem preferência exclusiva)            |
-| Nível de inglês | **Básico — leitura de documentação técnica**                             |
-| Idioma conteúdo | Português (BR) com versão EN completa em `data/i18n`                     |
-| Idioma código   | Inglês                                                                   |
+| Regra           | Valor                                                                     |
+| --------------- | ------------------------------------------------------------------------- |
+| Conclusão ADS   | **julho de 2027**                                                         |
+| ManutFlow       | **publicado, com demo** (projeto próprio)                                 |
+| HelpFlow        | **publicado, com demo** (projeto próprio)                                 |
+| Cargo           | **Desenvolvedor Full Stack Júnior** (em busca de estágio ou vaga júnior)  |
+| Localização     | **Caeté, Minas Gerais**                                                   |
+| Disponibilidade | **Presencial ou híbrido em BH e região metropolitana; remoto como opção** |
+| Nível de inglês | **Básico — leitura de documentação técnica**                              |
+| Idioma conteúdo | Português (BR) com versão EN completa em `data/i18n`                      |
+| Idioma código   | Inglês                                                                    |
 
 **Superfícies a verificar:** README.md, AGENTS.md, código fonte, currículo, GitHub, LinkedIn.
 
-> A disponibilidade deve aparecer como **remoto, presencial ou híbrido** em todas as
-> superfícies. Não restringir a modalidade no Hero, no Contato ou na Sobre — o Hero já
-> exibe `Brasil · Caeté, MG`, que descreve base geográfica, não modalidade.
+> A disponibilidade deve aparecer como **presencial ou híbrido em BH e região
+> metropolitana, ou remoto** em todas as superfícies. Não exigir presença fora da região
+> metropolitana de BH no Hero, no Contato ou na Sobre — o Hero exibe `Caeté, MG · BH,
+região metropolitana e remoto`, com a base geográfica e as modalidades.
 
 ---
 
