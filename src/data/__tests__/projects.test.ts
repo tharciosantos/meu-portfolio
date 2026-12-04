@@ -32,7 +32,7 @@ describe('projects', () => {
     expect(manutflow!.kind).toBe('featured');
     expect(manutflow).toHaveProperty('demoUrl');
     expect(manutflow).toHaveProperty('imageUrl');
-    expect(manutflow!.evidence).toContain('294 testes automatizados em 30 arquivos');
+    expect(manutflow!.evidence).toContain('296 testes automatizados em 30 arquivos');
     expect(manutflow!.evidence).toContain('Proteção em camadas com sessão, user_id e RLS');
   });
 
@@ -44,7 +44,7 @@ describe('projects', () => {
       'Autenticação por credenciais e GitHub, com recuperação de senha'
     );
     expect(helpflow!.evidence).toContain(
-      '306 testes Vitest em 24 suítes + 55 cenários E2E no Cypress'
+      '316 testes Vitest em 25 suítes + 55 cenários E2E no Cypress'
     );
   });
 
