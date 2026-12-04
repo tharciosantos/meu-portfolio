@@ -35,7 +35,7 @@ A interface segue uma direção editorial: hierarquia visual clara, leitura ráp
 
 Mais do que uma vitrine, este repositório reúne práticas aplicadas em frontend e engenharia de software:
 
-- **Arquitetura moderna:** Next.js 16 (Turbopack) com App Router, componentes organizados por responsabilidade e dados compartilhados fora da interface quando apropriado.
+- **Arquitetura moderna:** Next.js 16 com App Router, componentes organizados por responsabilidade e dados compartilhados fora da interface quando apropriado.
 - **Sistema de design próprio:** tokens semânticos no Tailwind para fundos, superfícies, textos, bordas e accent carmesim (`#B91C1C`) nos dois temas.
 - **Componentização:** componentes reutilizáveis com React e TypeScript, como `Button`, `Pill`, `Section`, `SectionHeader` e `ProjectScreenShowcase`.
 - **Conteúdo organizado:** projetos, habilidades, experiências e constantes vivem em `src/data`; textos editoriais específicos permanecem próximos das respectivas seções.
@@ -45,10 +45,10 @@ Mais do que uma vitrine, este repositório reúne práticas aplicadas em fronten
 - **Barra de progresso de leitura:** `ReadingProgressBar` fixa no topo que preenche conforme o scroll, usando `scaleX` para performance.
 - **ProjectScreenShowcase:** carousel de telas dos projetos com navegação por teclado, swipe gestures, auto-play pausável e lightbox modal em alta resolução.
 - **Hero direto:** proposta Full Stack em sistemas, APIs e bancos de dados, com CTAs padronizados para explorar projetos e baixar currículo, além de atalhos diretos para GitHub e LinkedIn.
-- **Performance:** bundle otimizado via **Turbopack** (padrão do Next 16), imagens em WebP/AVIF com quality tiers, ícones SVG locais, CSS crítico otimizado e Analytics carregado dinamicamente.
-- **SEO técnico:** sitemap com as rotas `/projetos/[slug]` dos cases principais, `robots.txt`, Open Graph, Twitter Card, Schema.org com endereço local (Caeté/MG) e keywords regionais, além de `themeColor` por preferência de tema.
+- **Performance:** build via **Turbopack** (padrão do Next 16), imagens em WebP/AVIF com quality tiers, ícones SVG locais e Analytics carregado dinamicamente.
+- **SEO técnico:** sitemap com as rotas `/projetos/[slug]` dos cases principais, `robots.txt`, Open Graph, Twitter Card, Schema.org com endereço local (Caeté/MG) e keywords regionais, além de `themeColor` no `viewport` do metadata.
 - **Internacionalização:** dicionários PT/EN sem dependências, com `LanguageProvider`, toggle PT/EN no navbar e persistência em `localStorage`.
-- **Integração contínua:** GitHub Actions validando formatação, lint, tipos, testes e build.
+- **Integração contínua:** GitHub Actions validando formatação, lint, tipos, testes com cobertura e build.
 - **Qualidade de código:** Vitest, Testing Library, ESLint, Prettier, Husky e lint-staged, com 110 testes automatizados cobrindo componentes, hooks e dados.
 
 ### Metas Lighthouse
@@ -122,7 +122,7 @@ Dashboard para consulta de criptomoedas com busca, rotas dinâmicas, renderizaç
 
 ### Core
 
-- [Next.js](https://nextjs.org/) 16 — App Router, renderização (Turbopack), Image Optimization e OG images
+- [Next.js](https://nextjs.org/) 16 — App Router, Turbopack, Image Optimization e OG images
 - [React](https://react.dev/) 19.2
 - [TypeScript](https://www.typescriptlang.org/) 5.7
 - [Tailwind CSS](https://tailwindcss.com/) 3.4
@@ -146,7 +146,7 @@ Dashboard para consulta de criptomoedas com busca, rotas dinâmicas, renderizaç
 ## Decisões Técnicas
 
 - **Paleta carmesim:** a cor semântica `accent` centraliza a identidade visual nos dois temas, com tons próprios por tema (claro `#B91C1C` / escuro `#EF4444`) definidos em variáveis CSS.
-- **Fontes Geist:** Geist Sans para body e headings, Geist Mono para código e metadados, carregadas via `next/font/google`.
+- **Fontes:** Inter Tight nos headings, Geist Sans no body e Geist Mono em código e metadados, carregadas via `next/font/google`.
 - **Dados e interface:** informações reutilizadas por diferentes componentes ficam em `src/data`; textos editoriais específicos permanecem nos componentes das seções para manter contexto e legibilidade.
 - **Sistema de componentes com CVA:** `Button` usa `class-variance-authority` com tokens semânticos (`btn-primary`, `btn-outline`, `btn-ghost`) e uma sombra de camada única (`--shadow-card`) para hierarquia visual, sem depender apenas de cores.
 - **Navbar interativa:** `Navbar.tsx` é um Server Component que importa `NavbarClient.tsx` (Client Component). Esta separação mantém o scroll spy, menu mobile e alternador de tema no cliente, enquanto o wrapper permanece no servidor.
@@ -159,11 +159,11 @@ Dashboard para consulta de criptomoedas com busca, rotas dinâmicas, renderizaç
 - **SEO local:** keywords regionais (Belo Horizonte, Caeté, Minas Gerais, Remoto) e `PostalAddress` + `homeLocation` no Schema.org para descoberta por recrutadores da região.
 - **i18n PT/EN:** dicionários próprios sem dependências, `LanguageProvider` com persistência em `localStorage`, toggle PT/EN no navbar e dados (projetos, capacidades, experiência) traduzidos — PT como padrão.
 - **Ícones SVG locais:** 17 componentes em `Icons.tsx`, todos com `aria-hidden` por padrão. Tecnologias são representadas pelo componente `Pill` com texto, nunca por logo.
-- **CSS crítico otimizado:** o build usa `optimizeCss` com `critters` para reduzir bloqueios na renderização inicial.
+- **Imagens otimizadas:** `next/image` com AVIF/WebP e quality tiers (75 a 95) configurados em `next.config.mjs`; o build não usa `optimizeCss`.
 - **Analytics dinâmico:** o Analytics da Vercel é isolado em um componente client carregado dinamicamente.
 - **Bundle de produção otimizado:** build via **Turbopack** (padrão do Next 16) com imagens em WebP/AVIF e quality tiers configurados (75, 78, 82, 85, 90, 95).
 - **Testes comportamentais:** parte dos 110 testes usa `userEvent` para simular interações mais próximas do uso real.
-- **CI:** GitHub Actions executa formatação, lint, TypeScript, testes e build antes da integração com `main`.
+- **CI:** GitHub Actions executa formatação, lint, TypeScript, testes com `test:coverage` e build antes da integração com `main`.
 - **Pre-commit automático:** Husky e lint-staged executam ESLint e Prettier nos arquivos staged.
 
 ---
