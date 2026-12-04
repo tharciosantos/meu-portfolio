@@ -109,7 +109,7 @@ export default function OpenGraphImage() {
           Desenvolvo sistemas completos, da interface aos dados.
         </div>
         <div style={{ maxWidth: 950, color: '#A1A1AA', fontSize: 30, lineHeight: 1.3 }}>
-          Aplicações web, APIs e bancos de dados com foco em usabilidade e boas práticas.
+          ManutFlow e HelpFlow: projetos full stack com testes automatizados e demos online.
         </div>
       </div>
 

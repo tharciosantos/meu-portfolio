@@ -138,7 +138,7 @@ export default async function ProjectOpenGraphImage({
       >
         <span>{SITE_URL.replace(/^https?:\/\//, '')}</span>
         <span>·</span>
-        <span>Projeto em produção</span>
+        <span>Projeto publicado</span>
       </div>
     </div>,
     size

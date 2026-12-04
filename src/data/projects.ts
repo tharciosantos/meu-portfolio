@@ -76,7 +76,8 @@ export const projects: Project[] = [
         badge: 'Vitest',
       },
     ],
-    nextStep: 'Ampliar os testes automatizados e evoluir os indicadores operacionais do dashboard.',
+    nextStep:
+      'Aprofundar a cobertura dos testes automatizados e evoluir os indicadores operacionais do dashboard.',
     imageUrl: '/images/manutflow-screenshot.webp',
     imageAlt: 'Dashboard do ManutFlow com indicadores de equipamentos e ordens de serviço',
     screens: [
@@ -120,7 +121,7 @@ export const projects: Project[] = [
     description:
       'Sistema full stack para abertura, acompanhamento e gerenciamento de chamados internos.',
     responsibility:
-      'Desenvolvimento completo do produto, da interface e das regras de negócio à persistência e ao deploy.',
+      'Desenvolvimento do produto como projeto próprio, da interface e das regras de negócio à persistência e ao deploy.',
     challenge:
       'Organizar autenticação, permissões, regras de negócio e histórico sem comprometer a clareza do fluxo.',
     decision:
@@ -129,7 +130,7 @@ export const projects: Project[] = [
       'Autorização RBAC (Client/Agent) com NextAuth e JWT, validações centralizadas com Zod e persistência relacional com Prisma ORM.',
     evidence: [
       'Autenticação por credenciais e GitHub, com recuperação de senha',
-      'Controle de acesso por perfil e propriedade de chamados',
+      'Controle de acesso por perfil, isolamento entre empresas e propriedade de chamados',
       'Acesso de demonstração com 1-clique (visões Client e Agent)',
       'CRUD paginado de tickets com status e prioridades',
       '316 testes Vitest em 25 suítes + 55 cenários E2E no Cypress',
@@ -154,7 +155,8 @@ export const projects: Project[] = [
         badge: 'Zod',
       },
     ],
-    nextStep: 'Ampliar os testes de integração e adicionar observabilidade aos fluxos críticos.',
+    nextStep:
+      'Aprofundar os testes de integração e aplicar observabilidade básica aos fluxos críticos.',
     imageUrl: '/images/helpflow-screenshot.webp',
     imageAlt:
       'Interface do HelpFlow mostrando painel de gestão de chamados com lista de tickets, status e prioridade',
@@ -278,7 +280,7 @@ export const projectsEn: Project[] = [
         badge: 'Vitest',
       },
     ],
-    nextStep: 'Expand automated tests and evolve the dashboard operational indicators.',
+    nextStep: 'Deepen automated test coverage and evolve the dashboard operational indicators.',
     imageUrl: '/images/manutflow-screenshot.webp',
     imageAlt: 'ManutFlow dashboard with equipment and service order indicators',
     screens: [
@@ -321,7 +323,7 @@ export const projectsEn: Project[] = [
     status: 'production',
     description: 'Full-stack system for opening, tracking, and managing internal tickets.',
     responsibility:
-      'Complete product development, from interface and business rules to persistence and deploy.',
+      'Product development as a personal project, from interface and business rules to persistence and deploy.',
     challenge:
       'Organizing authentication, permissions, business rules, and history without compromising flow clarity.',
     decision:
@@ -330,7 +332,7 @@ export const projectsEn: Project[] = [
       'RBAC authorization (Client/Agent) with NextAuth and JWT, centralized validation with Zod, and relational persistence with Prisma ORM.',
     evidence: [
       'Credential and GitHub authentication, with password recovery',
-      'Access control by profile and ticket ownership',
+      'Access control by role, tenant isolation, and ticket ownership',
       '1-click demo access (Client and Agent views)',
       'Paginated ticket CRUD with status and priorities',
       '316 Vitest tests in 25 suites + 55 Cypress E2E scenarios',
@@ -355,7 +357,7 @@ export const projectsEn: Project[] = [
         badge: 'Zod',
       },
     ],
-    nextStep: 'Expand integration tests and add observability to critical flows.',
+    nextStep: 'Deepen integration tests and apply basic observability to critical flows.',
     imageUrl: '/images/helpflow-screenshot.webp',
     imageAlt:
       'HelpFlow interface showing a ticket management panel with ticket list, status, and priority',

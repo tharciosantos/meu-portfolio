@@ -43,7 +43,7 @@ export function ProjectCaseStudy({ slug }: ProjectCaseStudyProps) {
             )}
             aria-hidden="true"
           />
-          {project.status === 'production' ? t.tabs.inProduction : t.tabs.demoProject}
+          {project.status === 'production' ? t.tabs.published : t.tabs.demoProject}
         </span>
       </div>
 

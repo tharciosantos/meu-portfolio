@@ -1044,7 +1044,7 @@ e `ThemeProvider.tsx`.
 - **Imagens:** formatos `.avif`/`.webp` (configurado), `loading="lazy"` abaixo da dobra
 - **Bundle:** prefira dynamic imports; evite imports grandes desnecessários
 - **Re-renders:** evite `useEffect` desnecessário; prefira estado derivado
-- **CSS:** `experimental.optimizeCss: true` ativo
+- **CSS:** sem `experimental.optimizeCss` (a opção não está em `next.config.mjs`)
 - **Console:** `removeConsole` em produção com `{ exclude: ['error'] }` (preserva `console.error` do `error.tsx`)
 - **Compressão:** `compress: true` ativo
 
@@ -1083,17 +1083,17 @@ e `ThemeProvider.tsx`.
 
 ## 21. Consistência de Conteúdo
 
-| Regra           | Valor                                                         |
-| --------------- | ------------------------------------------------------------- |
-| Conclusão ADS   | **julho de 2027**                                             |
-| ManutFlow       | **em produção**                                               |
-| HelpFlow        | **em produção**                                               |
-| Cargo           | **Desenvolvedor Full Stack Júnior**                           |
-| Localização     | **Caeté, Minas Gerais**                                       |
-| Disponibilidade | **Remoto, presencial ou híbrido** (sem preferência exclusiva) |
-| Nível de inglês | **Técnico — leitura de documentação e código**                |
-| Idioma conteúdo | Português (BR) com versão EN completa em `data/i18n`          |
-| Idioma código   | Inglês                                                        |
+| Regra           | Valor                                                                    |
+| --------------- | ------------------------------------------------------------------------ |
+| Conclusão ADS   | **julho de 2027**                                                        |
+| ManutFlow       | **publicado, com demo** (projeto próprio)                                |
+| HelpFlow        | **publicado, com demo** (projeto próprio)                                |
+| Cargo           | **Desenvolvedor Full Stack Júnior** (em busca de estágio ou vaga júnior) |
+| Localização     | **Caeté, Minas Gerais**                                                  |
+| Disponibilidade | **Remoto, presencial ou híbrido** (sem preferência exclusiva)            |
+| Nível de inglês | **Básico — leitura de documentação técnica**                             |
+| Idioma conteúdo | Português (BR) com versão EN completa em `data/i18n`                     |
+| Idioma código   | Inglês                                                                   |
 
 **Superfícies a verificar:** README.md, AGENTS.md, código fonte, currículo, GitHub, LinkedIn.
 

@@ -81,7 +81,7 @@ const Projects = () => {
                       )}
                       aria-hidden="true"
                     />
-                    {project.status === 'production' ? t.tabs.inProduction : t.tabs.demoProject}
+                    {project.status === 'production' ? t.tabs.published : t.tabs.demoProject}
                   </span>
 
                   <h3 className="mt-3 font-heading text-subsection text-text-primary">
