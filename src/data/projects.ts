@@ -53,9 +53,9 @@ export const projects: Project[] = [
     decision:
       'Aplicar proteção em três camadas com proxy, getUser() na API e Row Level Security no banco.',
     technicalHighlight:
-      'Segurança em três camadas (Proxy, API getUser e Supabase RLS), modelagem PostgreSQL e suíte de 294 testes unitários no Vitest.',
+      'Segurança em três camadas (Proxy, API getUser e Supabase RLS), modelagem PostgreSQL e suíte de 296 testes unitários no Vitest.',
     evidence: [
-      '294 testes automatizados em 30 arquivos',
+      '296 testes automatizados em 30 arquivos',
       'CRUD completo com busca, filtros, paginação e histórico',
       'Proteção em camadas com sessão, user_id e RLS',
       'Acesso de demonstração com 1-clique e dados pré-carregados',
@@ -63,7 +63,7 @@ export const projects: Project[] = [
     ],
     demoNote:
       'Inclui simulador interativo de ordens e acesso demo com 1-clique com equipamentos pré-cadastrados.',
-    metrics: ['294 testes automatizados', 'Simulador Industrial', 'Supabase RLS'],
+    metrics: ['296 testes automatizados', 'Simulador Industrial', 'Supabase RLS'],
     architectureLinks: [
       {
         label: 'Segurança RLS e Proxy',
@@ -71,7 +71,7 @@ export const projects: Project[] = [
         badge: 'Supabase RLS',
       },
       {
-        label: '294 Testes Automatizados (30 Suítes)',
+        label: '296 Testes Automatizados (30 Suítes)',
         url: 'https://github.com/tharciosantos/manutflow/tree/main/src',
         badge: 'Vitest',
       },
@@ -132,7 +132,7 @@ export const projects: Project[] = [
       'Controle de acesso por perfil e propriedade de chamados',
       'Acesso de demonstração com 1-clique (visões Client e Agent)',
       'CRUD paginado de tickets com status e prioridades',
-      '306 testes Vitest em 24 suítes + 55 cenários E2E no Cypress',
+      '316 testes Vitest em 25 suítes + 55 cenários E2E no Cypress',
     ],
     demoNote:
       'Inclui simulador interativo na tela inicial e acesso demo com 1-clique para Solicitante e Agente.',
@@ -230,13 +230,13 @@ export const projects: Project[] = [
     status: 'demo',
     description:
       'Painel financeiro para consulta de cotações, variações de 24h, indicadores de mercado e páginas dinâmicas detalhadas por ativo.',
-    outcome: 'FinTech · CoinGecko API · rotas dinâmicas',
+    outcome: 'Painel de criptomoedas · CoinGecko API · rotas dinâmicas',
     imageUrl: '/images/screenshot-crypto.webp',
     imageAlt: 'Dashboard de criptomoedas com cotações, KPIs e filtros',
     githubUrl: 'https://github.com/tharciosantos/crypto-dashboard',
     demoUrl: 'https://crypto-dashboard-five-sandy.vercel.app/',
     demoLabel: 'Acessar dashboard',
-    tags: ['Next.js', 'React', 'CoinGecko API', 'Tailwind CSS', 'FinTech'],
+    tags: ['Next.js', 'React', 'CoinGecko API', 'Tailwind CSS', 'Criptomoedas'],
     kind: 'secondary',
   },
 ];
@@ -255,9 +255,9 @@ export const projectsEn: Project[] = [
     decision:
       'Applying three-layer protection with a proxy, getUser() in the API, and Row Level Security in the database.',
     technicalHighlight:
-      'Three-layer security (Proxy, API getUser, and Supabase RLS), PostgreSQL modeling, and a suite of 294 unit tests in Vitest.',
+      'Three-layer security (Proxy, API getUser, and Supabase RLS), PostgreSQL modeling, and a suite of 296 unit tests in Vitest.',
     evidence: [
-      '294 automated tests in 30 files',
+      '296 automated tests in 30 files',
       'Full CRUD with search, filters, pagination, and history',
       'Layered protection with session, user_id, and RLS',
       '1-click demo access with preloaded data',
@@ -265,7 +265,7 @@ export const projectsEn: Project[] = [
     ],
     demoNote:
       'Includes an interactive order simulator and 1-click demo access with pre-registered equipment.',
-    metrics: ['294 automated tests', 'Industrial Simulator', 'Supabase RLS'],
+    metrics: ['296 automated tests', 'Industrial Simulator', 'Supabase RLS'],
     architectureLinks: [
       {
         label: 'RLS and Proxy Security',
@@ -273,7 +273,7 @@ export const projectsEn: Project[] = [
         badge: 'Supabase RLS',
       },
       {
-        label: '294 Automated Tests (30 Suites)',
+        label: '296 Automated Tests (30 Suites)',
         url: 'https://github.com/tharciosantos/manutflow/tree/main/src',
         badge: 'Vitest',
       },
@@ -333,7 +333,7 @@ export const projectsEn: Project[] = [
       'Access control by profile and ticket ownership',
       '1-click demo access (Client and Agent views)',
       'Paginated ticket CRUD with status and priorities',
-      '306 Vitest tests in 24 suites + 55 Cypress E2E scenarios',
+      '316 Vitest tests in 25 suites + 55 Cypress E2E scenarios',
     ],
     demoNote:
       'Includes an interactive simulator on the home screen and 1-click demo access for Requester and Agent.',
@@ -431,7 +431,7 @@ export const projectsEn: Project[] = [
     status: 'demo',
     description:
       'Financial panel for checking quotes, 24h changes, market indicators, and dynamic detail pages per asset.',
-    outcome: 'FinTech · CoinGecko API · dynamic routes',
+    outcome: 'Cryptocurrency dashboard · CoinGecko API · dynamic routes',
     imageUrl: '/images/screenshot-crypto.webp',
     imageAlt: 'Cryptocurrency dashboard with quotes, KPIs, and filters',
     githubUrl: 'https://github.com/tharciosantos/crypto-dashboard',

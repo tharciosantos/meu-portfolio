@@ -26,7 +26,7 @@ const pt = {
     headlineEm: 'interface aos dados',
     headlineEnd: '.',
     subtitle:
-      'Com projetos publicados e experiência técnica autônoma, construo aplicações web focadas em usabilidade, controle de acesso seguro e cobertura consistente de testes.',
+      'Construo aplicações web com controle de acesso e testes automatizados. Venho do suporte e manutenção de TI.',
     ctaProjects: 'Explorar projetos',
     ctaResume: 'Baixar currículo',
     ariaGithub: 'GitHub de Tharcio Santos',
@@ -35,12 +35,12 @@ const pt = {
     metrics: [
       {
         value: '3 Camadas',
-        label: 'Proteção: proxy, API e RLS',
-        sr: 'Camadas de segurança',
+        label: 'Proteção no ManutFlow: proxy, API e RLS',
+        sr: 'Camadas de segurança no ManutFlow',
       },
       {
         value: '2 Sistemas',
-        label: 'ManutFlow e HelpFlow em produção',
+        label: 'ManutFlow e HelpFlow publicados',
         sr: 'Sistemas publicados',
       },
     ],
@@ -49,7 +49,7 @@ const pt = {
     eyebrow: 'Cases selecionados',
     title: 'Projetos',
     subtitle:
-      'Sistemas full stack desenvolvidos do zero, com autenticação em camadas, banco relacional, regras de negócio e suítes de testes automatizados.',
+      'Projetos próprios full stack, com banco relacional, regras de negócio e suítes de testes automatizados.',
     othersTitle: 'Outros projetos',
     othersSubtitle:
       'Experimentos e integrações que ampliam a stack para além dos cases principais — cada um com código aberto e demo publicada.',
@@ -66,7 +66,7 @@ const pt = {
     hint: 'Selecione um projeto para ver telas, arquitetura e regras de negócio:',
     available: '{count} projetos disponíveis',
     counter: 'Projeto 0{index} / 0{total}',
-    inProduction: 'Sistema em Produção',
+    inProduction: 'Demo publicada',
     demoProject: 'Projeto de demonstração',
     responsibility: 'Minha responsabilidade',
     decision: 'Decisão técnica',
@@ -113,11 +113,12 @@ const pt = {
       },
       {
         step: 'Construção',
-        detail: 'Desenvolvo a interface e a lógica de negócio com TypeScript e componentes limpos.',
+        detail:
+          'Desenvolvo a interface e a lógica de negócio com JavaScript, TypeScript e componentes limpos.',
       },
       {
         step: 'Qualidade & Entrega',
-        detail: 'Aplico testes automatizados, validação de acessibilidade e deploy contínuo.',
+        detail: 'Aplico testes automatizados e deploy contínuo.',
       },
     ],
   },
@@ -125,7 +126,7 @@ const pt = {
     eyebrow: 'Competências & Stack',
     title: 'Stack e tecnologias',
     subtitle:
-      'Tecnologias aplicadas em produção, organizadas em 4 pilares: interfaces, segurança de APIs, bancos relacionais e testes automatizados.',
+      'Tecnologias aplicadas nos projetos, organizadas em 4 pilares: interfaces, segurança de APIs, bancos relacionais e testes automatizados.',
     projectsLabel: 'Projetos:',
     ariaTech: 'Tecnologias de {title}',
   },
@@ -138,7 +139,7 @@ const pt = {
     availability:
       'Disponível para oportunidades presenciais em Belo Horizonte e região, remotas ou híbridas.',
     bio: [
-      'Comecei na tecnologia pelo suporte e pela manutenção de TI, diagnosticando por que um equipamento falhava antes de trocar qualquer peça. Foi ali que virei o que mais faço hoje: investigar o que está errado, descartar hipóteses e corrigir a causa, não o sintoma.',
+      'Comecei na tecnologia pelo suporte e pela manutenção de TI, diagnosticando por que um equipamento falhava antes de trocar qualquer peça. Foi ali que aprendi o que mais faço hoje: investigar o que está errado, descartar hipóteses e corrigir a causa, não o sintoma.',
       'Hoje curso Análise e Desenvolvimento de Sistemas e direciono essa experiência para o desenvolvimento de software. O que me interessa é a mesma coisa de antes, em escala maior: aplicações funcionais, seguras, organizadas e bem estruturadas, que resolvam um problema real e continuem legíveis em seis meses.',
     ],
     course: 'Análise e Desenvolvimento de Sistemas',
@@ -148,7 +149,7 @@ const pt = {
     languagePortuguese: 'Português',
     languageEnglish: 'Inglês',
     languagePortugueseShort: 'Nativo',
-    languageEnglishShort: 'Básico, em evolução',
+    languageEnglishShort: 'Básico, com leitura de documentação técnica',
     experienceLabel: 'Experiência profissional',
   },
   contact: {
@@ -226,7 +227,7 @@ const en: typeof pt = {
     headlineEm: 'interface to data',
     headlineEnd: '.',
     subtitle:
-      'With published projects and self-driven technical experience, I build web applications focused on usability, secure access control, and consistent test coverage.',
+      'I build web apps with access control and automated tests. I come from IT support and maintenance.',
     ctaProjects: 'Explore projects',
     ctaResume: 'Download resume',
     ariaGithub: "Tharcio Santos's GitHub",
@@ -235,12 +236,12 @@ const en: typeof pt = {
     metrics: [
       {
         value: '3 Layers',
-        label: 'Protection: proxy, API and RLS',
-        sr: 'Security layers',
+        label: 'Protection at ManutFlow: proxy, API and RLS',
+        sr: 'ManutFlow security layers',
       },
       {
         value: '2 Systems',
-        label: 'ManutFlow and HelpFlow in production',
+        label: 'ManutFlow and HelpFlow published',
         sr: 'Published systems',
       },
     ],
@@ -249,7 +250,7 @@ const en: typeof pt = {
     eyebrow: 'Selected work',
     title: 'Projects',
     subtitle:
-      'Full-stack systems built from scratch, with layered authentication, relational databases, business rules, and automated test suites.',
+      'Full-stack projects of my own, with relational databases, business rules, and automated test suites.',
     othersTitle: 'Other projects',
     othersSubtitle:
       'Experiments and integrations that expand the stack beyond the main cases — each open source with a published demo.',
@@ -266,7 +267,7 @@ const en: typeof pt = {
     hint: 'Select a project to see screens, architecture, and business rules:',
     available: '{count} projects available',
     counter: 'Project 0{index} / 0{total}',
-    inProduction: 'System in Production',
+    inProduction: 'Published demo',
     demoProject: 'Demo project',
     responsibility: 'My responsibility',
     decision: 'Technical decision',
@@ -312,11 +313,12 @@ const en: typeof pt = {
       },
       {
         step: 'Building',
-        detail: 'I develop the interface and business logic with TypeScript and clean components.',
+        detail:
+          'I develop the interface and business logic with JavaScript, TypeScript, and clean components.',
       },
       {
         step: 'Quality & Delivery',
-        detail: 'I apply automated tests, accessibility validation, and continuous deploy.',
+        detail: 'I apply automated tests and continuous deployment.',
       },
     ],
   },
@@ -324,7 +326,7 @@ const en: typeof pt = {
     eyebrow: 'Skills & Stack',
     title: 'Stack and technologies',
     subtitle:
-      'Technologies applied in production, organized into 4 pillars: interfaces, API security, relational databases, and automated testing.',
+      'Technologies applied in the projects, organized into 4 pillars: interfaces, API security, relational databases, and automated testing.',
     projectsLabel: 'Projects:',
     ariaTech: 'Technologies of {title}',
   },
@@ -337,7 +339,7 @@ const en: typeof pt = {
     availability:
       'Available for on-site opportunities in Belo Horizonte and region, or remote and hybrid roles.',
     bio: [
-      'I started in tech through IT support and maintenance, diagnosing why a machine failed before replacing any part. That is where I developed what I do most today: investigate what is actually wrong, rule out hypotheses, and fix the cause rather than the symptom.',
+      'I started in tech through IT support and maintenance, diagnosing why a machine failed before replacing any part. That is where I learned what I do most today: investigate what is actually wrong, rule out hypotheses, and fix the cause rather than the symptom.',
       'Today I am studying Systems Analysis and Development and directing that experience toward software development. What interests me is the same thing as before, at a larger scale: functional, secure, well-organized, and well-structured applications that solve a real problem and stay readable six months later.',
     ],
     course: 'Systems Analysis and Development',
@@ -347,7 +349,7 @@ const en: typeof pt = {
     languagePortuguese: 'Portuguese',
     languageEnglish: 'English',
     languagePortugueseShort: 'Native',
-    languageEnglishShort: 'Basic, improving',
+    languageEnglishShort: 'Basic, able to read technical documentation',
     experienceLabel: 'Professional experience',
   },
   contact: {

@@ -14,7 +14,7 @@ export const capabilities: Capability[] = [
     title: 'Frontend & UI',
     technologies: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS'],
     description: 'Interfaces modernas, componentes modulares, acessibilidade e responsividade.',
-    usedIn: ['HelpFlow', 'ManutFlow', 'Crypto Dashboard'],
+    usedIn: ['HelpFlow', 'ManutFlow', 'Crypto Dashboard', 'DevLinks'],
   },
   {
     id: 'backend-seguranca',
@@ -36,7 +36,7 @@ export const capabilities: Capability[] = [
       'Vercel',
     ],
     description:
-      'Modelagem relacional e documental, isolamento de dados por tenant com RLS/ownership, mídia via CDN e deploy contínuo.',
+      'Modelagem relacional e documental, isolamento entre empresas (HelpFlow) e Row Level Security (ManutFlow), mídia via CDN e deploy contínuo.',
     usedIn: ['HelpFlow', 'ManutFlow', 'DevLinks'],
   },
   {
@@ -55,7 +55,7 @@ export const capabilitiesEn: Capability[] = [
     title: 'Frontend & UI',
     technologies: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS'],
     description: 'Modern interfaces, modular components, accessibility, and responsiveness.',
-    usedIn: ['HelpFlow', 'ManutFlow', 'Crypto Dashboard'],
+    usedIn: ['HelpFlow', 'ManutFlow', 'Crypto Dashboard', 'DevLinks'],
   },
   {
     id: 'backend-seguranca',
@@ -77,7 +77,7 @@ export const capabilitiesEn: Capability[] = [
       'Vercel',
     ],
     description:
-      'Relational and document modeling, tenant data isolation with RLS/ownership, media via CDN, and continuous deploy.',
+      'Relational and document modeling, isolation between companies (HelpFlow) and Row Level Security (ManutFlow), media via CDN, and continuous deploy.',
     usedIn: ['HelpFlow', 'ManutFlow', 'DevLinks'],
   },
   {

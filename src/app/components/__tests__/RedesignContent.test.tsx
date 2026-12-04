@@ -60,7 +60,7 @@ describe('conteúdo principal do redesign', () => {
       })
     ).toBeInTheDocument();
     expect(
-      screen.getByText(/Com projetos publicados e experiência técnica autônoma/i)
+      screen.getByText(/Construo aplicações web com controle de acesso e testes automatizados/i)
     ).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /Explorar projetos/i })).toHaveAttribute(
       'href',
@@ -142,7 +142,7 @@ describe('conteúdo principal do redesign', () => {
     expect(screen.getByText('Português')).toBeInTheDocument();
     expect(screen.getByText('Nativo')).toBeInTheDocument();
     expect(screen.getByText('Inglês')).toBeInTheDocument();
-    expect(screen.getByText('Básico, em evolução')).toBeInTheDocument();
+    expect(screen.getByText('Básico, com leitura de documentação técnica')).toBeInTheDocument();
   });
 
   it('renderiza o Footer editorial e preserva os links profissionais', () => {
