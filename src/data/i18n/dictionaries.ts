@@ -20,7 +20,7 @@ const pt = {
     dark: 'Tema escuro',
   },
   hero: {
-    eyebrowLocation: 'Brasil · BH e região',
+    eyebrowLocation: 'Caeté, MG · BH, região metropolitana e remoto',
     eyebrowStatus: 'Disponível para estágio ou júnior',
     headlineStart: 'Desenvolvo sistemas completos, da ',
     headlineEm: 'interface aos dados',
@@ -137,7 +137,7 @@ const pt = {
     location: 'Caeté, Minas Gerais',
     role: 'Desenvolvedor Full Stack Júnior',
     availability:
-      'Disponível para oportunidades presenciais em Belo Horizonte e região, remotas ou híbridas.',
+      'Disponível para oportunidades presenciais ou híbridas em Belo Horizonte e região metropolitana, ou remotas.',
     bio: [
       'Comecei na tecnologia pelo suporte e pela manutenção de TI, diagnosticando por que um equipamento falhava antes de trocar qualquer peça. Foi ali que aprendi o que mais faço hoje: investigar o que está errado, descartar hipóteses e corrigir a causa, não o sintoma.',
       'Hoje curso Análise e Desenvolvimento de Sistemas e direciono essa experiência para o desenvolvimento de software. O que me interessa é a mesma coisa de antes, em escala maior: aplicações funcionais, seguras, organizadas e bem estruturadas, que resolvam um problema real e continuem legíveis em seis meses.',
@@ -181,7 +181,7 @@ const pt = {
     role: 'Desenvolvedor Full Stack Júnior',
     taglineSub: 'Projetos reais, aprendizado contínuo e construção de sistemas web.',
     residence: 'Caeté, MG',
-    location: 'presencial em BH e região',
+    location: 'presencial ou híbrido em BH e região metropolitana, ou remoto',
     builtWith: 'Next.js · TypeScript',
     ariaGithub: 'GitHub de Tharcio Santos',
     ariaLinkedin: 'LinkedIn de Tharcio Santos',
@@ -221,7 +221,7 @@ const en: typeof pt = {
     dark: 'Dark theme',
   },
   hero: {
-    eyebrowLocation: 'Brazil · BH and region',
+    eyebrowLocation: 'Caeté, MG · BH, metropolitan area and remote',
     eyebrowStatus: 'Open to internship or junior roles',
     headlineStart: 'I build complete systems, from ',
     headlineEm: 'interface to data',
@@ -337,7 +337,7 @@ const en: typeof pt = {
     location: 'Caeté, Minas Gerais',
     role: 'Junior Full Stack Developer',
     availability:
-      'Available for on-site opportunities in Belo Horizonte and region, or remote and hybrid roles.',
+      'Available for on-site or hybrid opportunities in Belo Horizonte and its metropolitan area, or remote roles.',
     bio: [
       'I started in tech through IT support and maintenance, diagnosing why a machine failed before replacing any part. That is where I learned what I do most today: investigate what is actually wrong, rule out hypotheses, and fix the cause rather than the symptom.',
       'Today I am studying Systems Analysis and Development and directing that experience toward software development. What interests me is the same thing as before, at a larger scale: functional, secure, well-organized, and well-structured applications that solve a real problem and stay readable six months later.',
@@ -381,7 +381,7 @@ const en: typeof pt = {
     role: 'Junior Full Stack Developer',
     taglineSub: 'Real projects, continuous learning, and web system development.',
     residence: 'Caeté, MG, Brazil',
-    location: 'on-site in BH and region',
+    location: 'on-site or hybrid in BH and metropolitan area, or remote',
     builtWith: 'Next.js · TypeScript',
     ariaGithub: "Tharcio Santos's GitHub",
     ariaLinkedin: "Tharcio Santos's LinkedIn",
