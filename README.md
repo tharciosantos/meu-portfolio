@@ -2,7 +2,7 @@
 
 # Tharcio Santos — Portfólio
 
-Portfólio de Tharcio Santos, Desenvolvedor Full Stack com foco em sistemas, APIs e bancos de dados.
+Portfólio de Tharcio Santos, Desenvolvedor Full Stack Júnior com foco em sistemas, APIs e bancos de dados.
 
 [Ver versão pública atual](https://tharcio-portfolio.vercel.app) · [LinkedIn](https://www.linkedin.com/in/tharcio-santos-dev/) · [Email](mailto:tharciosantos09@gmail.com)
 
@@ -23,7 +23,7 @@ A interface segue uma direção editorial: hierarquia visual clara, leitura ráp
 ## Proposta Visual e Estrutura
 
 - **Portfólio editorial:** projetos apresentados por problema, solução, entrega e decisões técnicas.
-- **ManutFlow como case principal:** produto em produção com autenticação, isolamento de dados em 3 camadas de segurança (proxy.ts, getUser(), RLS), gestão de equipamentos e ordens de manutenção, e 294 testes automatizados em 30 arquivos.
+- **ManutFlow como case principal:** produto publicado com autenticação, isolamento de dados em 3 camadas de segurança (proxy.ts, getUser(), RLS), gestão de equipamentos e ordens de manutenção, e 296 testes automatizados em 30 arquivos.
 - **HelpFlow como case complementar:** aplicação com autenticação por credenciais e GitHub, recuperação de senha, controle de acesso RBAC, regras de negócio, banco relacional e deploy.
 - **Projetos complementares:** DevLinks, Lista de Mercado e Crypto Dashboard aparecem em cards compactos, com demo e código, sem case dedicado.
 - **Processo visível:** seção "Como eu trabalho" apresenta o fluxo de análise, escopo, implementação, teste e revisão.
@@ -40,7 +40,7 @@ Mais do que uma vitrine, este repositório reúne práticas aplicadas em fronten
 - **Componentização:** componentes reutilizáveis com React e TypeScript, como `Button`, `Pill`, `Section`, `SectionHeader` e `ProjectScreenShowcase`.
 - **Conteúdo organizado:** projetos, habilidades, experiências e constantes vivem em `src/data`; textos editoriais específicos permanecem próximos das respectivas seções.
 - **Acessibilidade e responsividade:** navegação por teclado, foco visível, atributos ARIA, focus trap no menu mobile e layouts adaptados para diferentes larguras.
-- **Interatividade controlada:** Navbar como Client Component para scroll spy, menu mobile e alternância de tema. Animações de entrada declarativas em CSS, com `prefers-reduced-motion` respeitado globalmente.
+- **Interatividade controlada:** navbar com scroll spy, menu mobile e alternância de tema no cliente. Sem animações de entrada — o conteúdo aparece no primeiro paint, com `prefers-reduced-motion` respeitado globalmente.
 - **Micro-interações contidas:** botões com sombra sutil no CTA primário, abas de projetos com estado ativo sólido e feedback visual com `active:scale-[0.98]`.
 - **Barra de progresso de leitura:** `ReadingProgressBar` fixa no topo que preenche conforme o scroll, usando `scaleX` para performance.
 - **ProjectScreenShowcase:** carousel de telas dos projetos com navegação por teclado, swipe gestures, auto-play pausável e lightbox modal em alta resolução.
@@ -49,7 +49,7 @@ Mais do que uma vitrine, este repositório reúne práticas aplicadas em fronten
 - **SEO técnico:** sitemap com as rotas `/projetos/[slug]` dos cases principais, `robots.txt`, Open Graph, Twitter Card, Schema.org com endereço local (Caeté/MG) e keywords regionais, além de `themeColor` por preferência de tema.
 - **Internacionalização:** dicionários PT/EN sem dependências, com `LanguageProvider`, toggle PT/EN no navbar e persistência em `localStorage`.
 - **Integração contínua:** GitHub Actions validando formatação, lint, tipos, testes e build.
-- **Qualidade de código:** Vitest, Testing Library, ESLint, Prettier, Husky e lint-staged, com 109 testes automatizados cobrindo componentes, hooks e dados.
+- **Qualidade de código:** Vitest, Testing Library, ESLint, Prettier, Husky e lint-staged, com 110 testes automatizados cobrindo componentes, hooks e dados.
 
 ### Metas Lighthouse
 
@@ -70,7 +70,7 @@ Os resultados medidos devem ser atualizados apenas após uma nova auditoria da v
 
 Sistema completo para controle de equipamentos, ordens de manutenção, responsáveis, prioridades e histórico. Inclui autenticação com Supabase Auth, três camadas de segurança (proxy.ts, getUser(), RLS), cadastro e gestão de equipamentos, ordens de serviço com controle de status, filtros, busca textual e dashboard com indicadores.
 
-- **Destaques:** Acesso demo com 1-clique e dados pré-carregados, 294 testes automatizados em 30 arquivos, CRUD com busca, filtros, paginação, histórico e acompanhamento de prazos.
+- **Destaques:** Acesso demo com 1-clique e dados pré-carregados, 296 testes automatizados em 30 arquivos, CRUD com busca, filtros, paginação, histórico e acompanhamento de prazos.
 - **Stack:** Next.js, React, TypeScript, Tailwind CSS, Supabase, PostgreSQL
 - **Links:** [Aplicação](https://manutflow.vercel.app) · [Código](https://github.com/tharciosantos/manutflow)
 
@@ -78,7 +78,7 @@ Sistema completo para controle de equipamentos, ordens de manutenção, respons�
 
 Sistema de help desk Full Stack para abertura, acompanhamento e gerenciamento de chamados internos, com autenticação por credenciais e GitHub, recuperação de senha, controle de acesso por perfil e propriedade dos chamados.
 
-- **Destaques:** Acesso demo com 1-clique (perfis Client e Agent), CRUD paginado de tickets, validação com Zod, rate limiting, 306 testes Vitest em 24 suítes e 55 cenários E2E no Cypress.
+- **Destaques:** Acesso demo com 1-clique (perfis Client e Agent), CRUD paginado de tickets, validação com Zod, rate limiting, 316 testes Vitest em 25 suítes e 55 cenários E2E no Cypress.
 - **Stack:** Next.js, React, JavaScript, Prisma, Supabase, PostgreSQL, NextAuth, Zod, Vitest, Cypress
 - **Links:** [Aplicação](https://helpflow.vercel.app/) · [Código](https://github.com/tharciosantos/helpflow)
 
@@ -162,7 +162,7 @@ Dashboard para consulta de criptomoedas com busca, rotas dinâmicas, renderizaç
 - **CSS crítico otimizado:** o build usa `optimizeCss` com `critters` para reduzir bloqueios na renderização inicial.
 - **Analytics dinâmico:** o Analytics da Vercel é isolado em um componente client carregado dinamicamente.
 - **Bundle de produção otimizado:** build via **Turbopack** (padrão do Next 16) com imagens em WebP/AVIF e quality tiers configurados (75, 78, 82, 85, 90, 95).
-- **Testes comportamentais:** parte dos 109 testes usa `userEvent` para simular interações mais próximas do uso real.
+- **Testes comportamentais:** parte dos 110 testes usa `userEvent` para simular interações mais próximas do uso real.
 - **CI:** GitHub Actions executa formatação, lint, TypeScript, testes e build antes da integração com `main`.
 - **Pre-commit automático:** Husky e lint-staged executam ESLint e Prettier nos arquivos staged.
 
