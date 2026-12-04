@@ -30,7 +30,7 @@ const personJsonLd = {
   url: SITE_URL,
   jobTitle: 'Desenvolvedor Full Stack',
   description:
-    'Desenvolvedor Full Stack com experiência em sistemas, APIs e bancos de dados, com foco em segurança, usabilidade e boas práticas.',
+    'Estudante de ADS e desenvolvedor Full Stack Júnior, com projetos próprios em sistemas, APIs e bancos de dados, com foco em segurança, usabilidade e boas práticas.',
   image: `${SITE_URL}/images/profile.webp`,
   sameAs: [GITHUB_URL, LINKEDIN_URL],
   address: localAddress,
