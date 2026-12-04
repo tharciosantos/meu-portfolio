@@ -120,7 +120,7 @@ describe('conteúdo principal do redesign', () => {
     expect(screen.getByText('Caeté, Minas Gerais')).toBeInTheDocument();
     expect(
       screen.getByText(
-        /Disponível para oportunidades presenciais em Belo Horizonte e região, remotas ou híbridas/
+        /Prioridade para oportunidades presenciais ou híbridas em Belo Horizonte e região/
       )
     ).toBeInTheDocument();
     expect(
@@ -163,7 +163,9 @@ describe('conteúdo principal do redesign', () => {
       'https://www.linkedin.com/in/tharcio-santos-dev/'
     );
     expect(footer.getByRole('link', { name: 'Contato' })).toHaveAttribute('href', '#contato');
-    expect(footer.getByText(/Caeté, MG · presencial em BH e região/)).toBeInTheDocument();
+    expect(
+      footer.getByText(/Caeté, MG · prioridade para BH e região · aberto a remoto/)
+    ).toBeInTheDocument();
     expect(footer.getByText('Next.js · TypeScript')).toBeInTheDocument();
   });
 
