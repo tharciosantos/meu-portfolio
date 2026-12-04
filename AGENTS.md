@@ -1091,7 +1091,7 @@ e `ThemeProvider.tsx`.
 | Cargo           | **Desenvolvedor Full Stack Júnior** (em busca de estágio ou vaga júnior) |
 | Localização     | **Caeté, Minas Gerais**                                                  |
 | Disponibilidade | **Remoto, presencial ou híbrido** (sem preferência exclusiva)            |
-| Nível de inglês | **Técnico — leitura de documentação e código**                           |
+| Nível de inglês | **Básico — leitura de documentação técnica**                             |
 | Idioma conteúdo | Português (BR) com versão EN completa em `data/i18n`                     |
 | Idioma código   | Inglês                                                                   |
 
