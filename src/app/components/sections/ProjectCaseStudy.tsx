@@ -22,6 +22,9 @@ export function ProjectCaseStudy({ slug }: ProjectCaseStudyProps) {
   if (!project) return null;
 
   const indexLabel = `0${projectIndex + 1}`;
+  const nextIndex = (projectIndex + 1) % featuredProjects.length;
+  const nextProject = featuredProjects.length > 1 ? featuredProjects[nextIndex] : undefined;
+  const nextIndexLabel = `0${nextIndex + 1}`;
 
   return (
     <article className="mx-auto w-full max-w-container min-w-0">
@@ -166,6 +169,15 @@ export function ProjectCaseStudy({ slug }: ProjectCaseStudyProps) {
             </div>
           )}
 
+          {project.outcome && (
+            <dl className="grid grid-cols-1 gap-2 p-5 sm:grid-cols-[200px_1fr] sm:gap-6 sm:p-6">
+              <dt className="font-mono text-metadata uppercase tracking-wider text-text-secondary">
+                {t.tabs.outcome}
+              </dt>
+              <dd className="max-w-prose-wide text-body text-text-primary">{project.outcome}</dd>
+            </dl>
+          )}
+
           {project.architectureLinks && project.architectureLinks.length > 0 && (
             <div className="grid grid-cols-1 gap-3 p-5 sm:grid-cols-[200px_1fr] sm:gap-6 sm:p-6">
               <span className="font-mono text-metadata uppercase tracking-wider text-text-secondary">
@@ -190,6 +202,31 @@ export function ProjectCaseStudy({ slug }: ProjectCaseStudyProps) {
             </div>
           )}
         </div>
+
+        {nextProject && (
+          <nav aria-label={t.tabs.nextProject} className="border-t border-border-default pt-6">
+            <Link
+              href={`/projetos/${nextProject.slug}`}
+              className="group flex flex-wrap items-center justify-between gap-4 rounded-card border border-border-default bg-surface-card p-5 transition-all duration-150 hover:-translate-y-px hover:border-border-hover hover:bg-surface-subtle sm:p-6"
+            >
+              <div className="min-w-0">
+                <span className="font-mono text-metadata uppercase tracking-wider text-text-secondary">
+                  [{nextIndexLabel}] · {t.tabs.nextProject}
+                </span>
+                <p className="mt-1 font-heading text-subsection text-text-primary transition-colors duration-150 group-hover:text-accent">
+                  {nextProject.title}
+                </p>
+              </div>
+              <span className={cn(buttonVariants({ variant: 'outline', size: 'sm' }), 'shrink-0')}>
+                <span>{t.projects.viewCase}</span>
+                <ArrowRightIcon
+                  className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-1"
+                  aria-hidden="true"
+                />
+              </span>
+            </Link>
+          </nav>
+        )}
       </div>
     </article>
   );

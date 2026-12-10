@@ -11,8 +11,8 @@ export function NotFoundContent() {
   const { t } = useLanguage();
 
   return (
-    <Section id="not-found" spacing="editorial" surface="default">
-      <div className="mx-auto flex min-h-[60vh] max-w-container flex-col justify-center">
+    <Section id="not-found" spacing="compact" surface="default">
+      <div className="mx-auto flex max-w-container flex-col justify-center py-6 sm:min-h-[55vh] sm:py-12">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-[72px_minmax(0,1fr)] lg:items-start lg:gap-10">
           <span
             aria-hidden="true"

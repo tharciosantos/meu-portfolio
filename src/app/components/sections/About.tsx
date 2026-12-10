@@ -88,7 +88,7 @@ const About = () => {
                 <dt className="font-mono text-metadata uppercase tracking-wider text-text-secondary">
                   {t.about.languagesLabel}
                 </dt>
-                <dd className="mt-1.5 grid grid-cols-2 gap-x-4">
+                <dd className="mt-1.5 flex flex-col gap-2.5">
                   <span className="min-w-0">
                     <span className="block text-body leading-snug text-text-primary">
                       {t.about.languagePortuguese}

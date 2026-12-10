@@ -9,14 +9,14 @@ describe('BackToTop', () => {
 
     render(<BackToTop />);
 
-    const button = screen.getByRole('button', { name: /Voltar ao topo/i });
-    expect(button).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /Voltar ao topo/i })).not.toBeInTheDocument();
 
     // Simula scroll além de 400px
     Object.defineProperty(window, 'scrollY', { value: 500, writable: true });
     fireEvent.scroll(window);
 
-    expect(button).toHaveClass('opacity-100');
+    const button = screen.getByRole('button', { name: /Voltar ao topo/i });
+    expect(button).toBeInTheDocument();
 
     // Clica para voltar ao topo
     fireEvent.click(button);
