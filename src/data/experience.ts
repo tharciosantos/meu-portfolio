@@ -56,21 +56,21 @@ export function getCompetenciasAplicadas(language: Language): CompetenciaAplicad
 
 export const experienciasAnteriores: ExperienciaAnterior[] = [
   {
-    period: 'Nov/2024 – Atual',
+    period: 'Nov/2024 - Atual',
     role: 'Técnico de Suporte e Manutenção de TI',
     org: 'Autônomo',
     summary:
       'Diagnóstico de problemas, manutenção e configuração de computadores, hardware, redes básicas e atendimento técnico a clientes.',
   },
   {
-    period: 'Mai/2023 – Out/2023',
+    period: 'Mai/2023 - Out/2023',
     role: 'Auxiliar Administrativo',
     org: 'EPOS',
     summary:
       'Organização de demandas, documentação de processos, comunicação entre equipes e organização de fluxos de trabalho.',
   },
   {
-    period: 'Jan/2022 – Mai/2022',
+    period: 'Jan/2022 - Mai/2022',
     role: 'Auxiliar Mecânico',
     org: 'Komaq',
     summary: 'Diagnóstico técnico de equipamentos, investigação de falhas e análise de causa raiz.',
@@ -79,21 +79,21 @@ export const experienciasAnteriores: ExperienciaAnterior[] = [
 
 export const experienciasAnterioresEn: ExperienciaAnterior[] = [
   {
-    period: 'Nov/2024 – Present',
+    period: 'Nov/2024 - Present',
     role: 'IT Support and Maintenance Technician',
     org: 'Self-employed',
     summary:
       'Problem diagnosis, computer maintenance and setup, hardware, basic networking, and technical support for clients.',
   },
   {
-    period: 'May/2023 – Oct/2023',
+    period: 'May/2023 - Oct/2023',
     role: 'Administrative Assistant',
     org: 'EPOS',
     summary:
       'Organization of demands, process documentation, communication between teams, and workflow organization.',
   },
   {
-    period: 'Jan/2022 – May/2022',
+    period: 'Jan/2022 - May/2022',
     role: 'Mechanical Assistant',
     org: 'Komaq',
     summary: 'Technical equipment diagnostics, failure investigation, and root-cause analysis.',

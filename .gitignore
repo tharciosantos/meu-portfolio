@@ -62,4 +62,6 @@ next-env.d.ts
 # Documentos internos de planejamento
 PORTFOLIO_SPEC.md
 PRODUCT.md
-DESIGN.md
+
+# Auditoria visual local (/jury)
+/.jury/

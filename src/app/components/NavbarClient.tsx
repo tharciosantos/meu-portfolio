@@ -14,10 +14,10 @@ import { useLanguage } from '@/app/hooks/useLanguage';
 
 const navLinkClass = (isActive: boolean) =>
   cn(
-    'relative py-1 text-body transition-colors duration-150',
+    'relative py-1 text-body transition-colors duration-150 after:absolute after:bottom-0 after:left-0 after:h-px after:w-full after:origin-left after:transition-transform after:duration-150',
     isActive
-      ? 'font-medium text-accent after:absolute after:bottom-0 after:left-0 after:h-px after:w-full after:bg-accent'
-      : 'text-text-secondary hover:text-text-primary'
+      ? 'font-medium text-accent after:scale-x-100 after:bg-accent'
+      : 'text-text-secondary hover:text-text-primary after:scale-x-0 after:bg-text-primary hover:after:scale-x-100'
   );
 
 const NAV_SECTION_IDS = ['home', ...SECTION_IDS] as const;
@@ -64,10 +64,10 @@ export function NavbarClient() {
       <div className="mx-auto flex max-w-container items-center justify-between gap-4">
         <Link
           href="/"
-          className="-my-2 inline-flex min-h-11 items-center font-mono text-body font-medium tracking-tight text-text-primary hover:text-accent"
+          className="group -my-2 inline-flex min-h-11 items-center font-mono text-body font-medium tracking-tight text-text-primary hover:text-accent"
           aria-label={t.nav.backHome}
         >
-          <span>
+          <span className="inline-block transition-transform duration-150 group-hover:translate-x-0.5">
             Tharcio<span className="text-text-secondary">.dev</span>
           </span>
         </Link>

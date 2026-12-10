@@ -53,16 +53,16 @@ const Hero = () => {
                 className={cn(buttonVariants({ variant: 'primary', size: 'lg' }), 'group')}
               >
                 <span>{t.hero.ctaProjects}</span>
-                <ArrowRightIcon className="h-4 w-4 transition-transform duration-150 ease-out group-hover:translate-x-0.5" />
+                <ArrowRightIcon className="h-4 w-4 transition-transform duration-150 ease-out group-hover:translate-x-1" />
               </a>
 
               <a
                 href={RESUME_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={cn(buttonVariants({ variant: 'outline', size: 'lg' }))}
+                className={cn(buttonVariants({ variant: 'outline', size: 'lg' }), 'group')}
               >
-                <DocumentIcon className="h-4 w-4" />
+                <DocumentIcon className="h-4 w-4 transition-transform duration-150 group-hover:-translate-y-0.5" />
                 <span>{t.hero.ctaResume}</span>
               </a>
 
