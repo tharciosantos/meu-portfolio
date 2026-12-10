@@ -20,12 +20,17 @@ describe('ProjectCaseStudy', () => {
     expect(screen.getByText('Minha responsabilidade')).toBeInTheDocument();
     expect(screen.getByText('Decisão técnica')).toBeInTheDocument();
     expect(screen.getByText('Implementado')).toBeInTheDocument();
+    expect(screen.getByText('Resultado')).toBeInTheDocument();
     expect(
       screen.getByText('Dashboard operacional com prazos, indicadores e ordens urgentes')
     ).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /Voltar para projetos/ })).toHaveAttribute(
       'href',
       '/#projetos'
+    );
+    expect(screen.getByRole('link', { name: /HelpFlow: Sistema de Help Desk/i })).toHaveAttribute(
+      'href',
+      '/projetos/helpflow'
     );
   });
 

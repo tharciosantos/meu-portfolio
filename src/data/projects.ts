@@ -52,6 +52,8 @@ export const projects: Project[] = [
       'Garantir que cada usuário acesse apenas seus próprios equipamentos e ordens de manutenção.',
     decision:
       'Aplicar proteção em três camadas com proxy, getUser() na API e Row Level Security no banco.',
+    outcome:
+      'Sistema publicado em produção com isolamento de dados garantido em 3 camadas (proxy, API getUser e RLS), 296 testes automatizados em 30 suítes e acesso demo imediato sem fricção de cadastro.',
     technicalHighlight:
       'Segurança em três camadas (Proxy, API getUser e Supabase RLS), modelagem PostgreSQL e suíte de 296 testes unitários no Vitest.',
     evidence: [
@@ -126,6 +128,8 @@ export const projects: Project[] = [
       'Organizar autenticação, permissões, regras de negócio e histórico sem comprometer a clareza do fluxo.',
     decision:
       'Separar acessos com roles CLIENT/AGENT e centralizar validação com Zod e persistência com Prisma.',
+    outcome:
+      'Plataforma publicada em produção com autenticação multi-provedor, autorização RBAC (Client/Agent), isolamento entre empresas e cobertura de 316 testes Vitest em 25 suítes mais 55 cenários E2E no Cypress.',
     technicalHighlight:
       'Autorização RBAC (Client/Agent) com NextAuth e JWT, validações centralizadas com Zod e persistência relacional com Prisma ORM.',
     evidence: [
@@ -256,6 +260,8 @@ export const projectsEn: Project[] = [
     challenge: 'Ensuring each user accesses only their own equipment and maintenance orders.',
     decision:
       'Applying three-layer protection with a proxy, getUser() in the API, and Row Level Security in the database.',
+    outcome:
+      'Live in production with three-layer data isolation (proxy, API getUser, and RLS), 296 automated tests across 30 suites, and instant 1-click demo access with zero signup friction.',
     technicalHighlight:
       'Three-layer security (Proxy, API getUser, and Supabase RLS), PostgreSQL modeling, and a suite of 296 unit tests in Vitest.',
     evidence: [
@@ -328,6 +334,8 @@ export const projectsEn: Project[] = [
       'Organizing authentication, permissions, business rules, and history without compromising flow clarity.',
     decision:
       'Separating access with CLIENT/AGENT roles and centralizing validation with Zod and persistence with Prisma.',
+    outcome:
+      'Live in production with multi-provider authentication, RBAC authorization (Client/Agent), tenant isolation, and 316 Vitest tests across 25 suites plus 55 Cypress E2E scenarios.',
     technicalHighlight:
       'RBAC authorization (Client/Agent) with NextAuth and JWT, centralized validation with Zod, and relational persistence with Prisma ORM.',
     evidence: [
