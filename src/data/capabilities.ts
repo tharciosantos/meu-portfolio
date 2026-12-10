@@ -37,7 +37,7 @@ export const capabilities: Capability[] = [
     ],
     description:
       'Modelagem relacional e documental, isolamento entre empresas (HelpFlow) e Row Level Security (ManutFlow), mídia via CDN e deploy contínuo.',
-    usedIn: ['HelpFlow', 'ManutFlow', 'DevLinks'],
+    usedIn: ['ManutFlow', 'HelpFlow', 'DevLinks'],
   },
   {
     id: 'testes-versionamento',
@@ -45,7 +45,7 @@ export const capabilities: Capability[] = [
     technologies: ['Vitest', 'Cypress', 'Git', 'GitHub', 'GitHub Actions'],
     description:
       'Testes automatizados (unitários, integração e E2E), integração contínua (CI) e fluxo Git.',
-    usedIn: ['HelpFlow', 'ManutFlow', 'DevLinks'],
+    usedIn: ['DevLinks', 'HelpFlow', 'ManutFlow'],
   },
 ];
 
@@ -78,7 +78,7 @@ export const capabilitiesEn: Capability[] = [
     ],
     description:
       'Relational and document modeling, isolation between companies (HelpFlow) and Row Level Security (ManutFlow), media via CDN, and continuous deploy.',
-    usedIn: ['HelpFlow', 'ManutFlow', 'DevLinks'],
+    usedIn: ['ManutFlow', 'HelpFlow', 'DevLinks'],
   },
   {
     id: 'testes-versionamento',
@@ -86,7 +86,7 @@ export const capabilitiesEn: Capability[] = [
     technologies: ['Vitest', 'Cypress', 'Git', 'GitHub', 'GitHub Actions'],
     description:
       'Automated tests (unit, integration, and E2E), continuous integration (CI), and Git workflow.',
-    usedIn: ['HelpFlow', 'ManutFlow', 'DevLinks'],
+    usedIn: ['DevLinks', 'HelpFlow', 'ManutFlow'],
   },
 ];
 

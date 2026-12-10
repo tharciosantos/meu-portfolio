@@ -28,11 +28,11 @@ const BackToTop = () => {
       onClick={scrollToTop}
       aria-label={t.nav.backToTop}
       className={cn(
-        'fixed bottom-5 right-5 z-50 flex h-10 w-10 items-center justify-center rounded-control border border-border-default bg-btn-outline text-text-secondary shadow-card transition-colors duration-150 hover:border-border-hover hover:bg-btn-outline-hover hover:text-text-primary active:bg-btn-outline-active sm:bottom-6 sm:right-6',
+        'group fixed bottom-5 right-5 z-50 flex h-10 w-10 items-center justify-center rounded-control border border-border-default bg-btn-outline text-text-secondary shadow-card transition-all duration-150 hover:-translate-y-0.5 hover:border-border-hover hover:bg-btn-outline-hover hover:text-text-primary active:translate-y-0 active:bg-btn-outline-active sm:bottom-6 sm:right-6',
         visible ? 'opacity-100' : 'pointer-events-none opacity-0'
       )}
     >
-      <ArrowUpIcon className="h-4 w-4" />
+      <ArrowUpIcon className="h-4 w-4 transition-transform duration-150 group-hover:-translate-y-0.5" />
     </button>
   );
 };

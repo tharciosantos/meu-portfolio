@@ -203,7 +203,7 @@ export function ProjectScreenShowcase({
         aria-label={t.showcase.carouselAria.replace('{title}', title)}
       >
         {/* Barra Superior estilo janela de navegador */}
-        <div className="flex min-w-0 flex-wrap items-center justify-between gap-2 border-b border-border-default bg-surface-subtle px-3 py-2 sm:px-4">
+        <div className="flex min-w-0 flex-nowrap items-center justify-between gap-2 border-b border-border-default bg-surface-subtle px-3 py-2 sm:px-4">
           <div className="flex min-w-0 items-center gap-2.5">
             <div aria-hidden="true" className="hidden items-center gap-1.5 sm:flex">
               <span className="h-2 w-2 rounded-full bg-border-hover" />
@@ -211,16 +211,19 @@ export function ProjectScreenShowcase({
               <span className="h-2 w-2 rounded-full bg-border-hover" />
             </div>
             <div className="flex min-w-0 items-center gap-2 font-mono text-metadata">
-              <span className="shrink-0 uppercase tracking-wider text-text-primary">
+              <span className="hidden shrink-0 uppercase tracking-wider text-text-primary sm:inline">
                 {t.showcase.screensLabel}
               </span>
-              <span className="text-text-secondary" aria-hidden="true">
+              <span className="hidden text-text-secondary sm:inline" aria-hidden="true">
                 ·
               </span>
-              <span className="shrink-0 text-text-secondary">
+              <span className="hidden shrink-0 text-text-secondary sm:inline">
                 {t.showcase.counter
                   .replace('{current}', String(currentIndex + 1))
                   .replace('{total}', String(total))}
+              </span>
+              <span className="shrink-0 text-text-secondary sm:hidden" aria-hidden="true">
+                {`0${currentIndex + 1} / 0${total}`}
               </span>
             </div>
           </div>
@@ -233,11 +236,11 @@ export function ProjectScreenShowcase({
               ref={triggerRef}
               type="button"
               onClick={() => setIsModalOpen(true)}
-              className="inline-flex h-11 shrink-0 cursor-pointer items-center gap-1.5 rounded-control border border-border-default bg-btn-outline px-2.5 font-mono text-metadata text-btn-outline-fg transition-colors duration-150 hover:border-border-hover hover:bg-btn-outline-hover active:bg-btn-outline-active sm:h-8"
+              className="group inline-flex h-9 shrink-0 cursor-pointer items-center gap-1.5 rounded-control border border-border-default bg-btn-outline px-2.5 font-mono text-metadata text-btn-outline-fg transition-all duration-150 hover:-translate-y-px hover:border-border-hover hover:bg-btn-outline-hover active:translate-y-0 active:bg-btn-outline-active sm:h-8"
               title={t.showcase.expandTitle}
               aria-label={t.showcase.expandAria}
             >
-              <SearchIcon className="h-3.5 w-3.5 text-text-secondary" />
+              <SearchIcon className="h-3.5 w-3.5 text-text-secondary transition-transform duration-150 group-hover:scale-110" />
               <span>{t.showcase.expand}</span>
             </button>
           </div>
@@ -245,7 +248,7 @@ export function ProjectScreenShowcase({
 
         {/* Segmentos de telas */}
         {total > 1 && (
-          <div className="flex min-w-0 items-center gap-1.5 overflow-x-auto border-b border-border-default bg-surface-card px-3 py-2 sm:px-4">
+          <div className="flex min-w-0 flex-wrap items-center gap-1.5 border-b border-border-default bg-surface-card px-3 py-2 sm:px-4">
             {items.map((item, idx) => {
               const isCurrent = idx === currentIndex;
               return (
@@ -254,10 +257,10 @@ export function ProjectScreenShowcase({
                   type="button"
                   onClick={() => goTo(idx)}
                   className={cn(
-                    'h-11 shrink-0 cursor-pointer truncate rounded-tag border px-2.5 font-mono text-metadata transition-colors duration-150 sm:h-8',
+                    'min-h-9 shrink-0 cursor-pointer rounded-tag border px-2 py-1 font-mono text-metadata transition-all duration-150 hover:-translate-y-px active:translate-y-0 sm:h-8 sm:px-2.5',
                     isCurrent
-                      ? 'border-accent-border bg-accent-subtle font-medium text-accent-on-subtle'
-                      : 'border-border-default bg-transparent text-text-secondary hover:border-border-hover hover:text-text-primary'
+                      ? 'border-accent-border bg-accent-subtle font-medium text-accent-on-subtle hover:border-accent'
+                      : 'border-border-default bg-transparent text-text-secondary hover:border-border-hover hover:bg-btn-ghost-hover hover:text-text-primary'
                   )}
                   aria-label={t.showcase.goToScreen.replace('{label}', item.label)}
                   aria-current={isCurrent}
@@ -301,7 +304,7 @@ export function ProjectScreenShowcase({
                   e.stopPropagation();
                   prevSlide();
                 }}
-                className="absolute left-2.5 top-1/2 z-20 flex h-8 w-8 -translate-y-1/2 cursor-pointer items-center justify-center rounded-control border border-border-default bg-btn-outline text-btn-outline-fg opacity-95 transition-opacity duration-150 hover:border-border-hover hover:bg-btn-outline-hover active:bg-btn-outline-active sm:opacity-0 sm:group-hover/showcase:opacity-100 focus-visible:opacity-100"
+                className="absolute left-2.5 top-1/2 z-20 flex h-8 w-8 -translate-y-1/2 cursor-pointer items-center justify-center rounded-control border border-border-default bg-btn-outline text-btn-outline-fg opacity-85 transition-all duration-150 hover:border-border-hover hover:bg-btn-outline-hover hover:opacity-100 active:bg-btn-outline-active sm:opacity-70 sm:group-hover/showcase:opacity-100 focus-visible:opacity-100"
                 aria-label={t.showcase.prev}
               >
                 <ChevronLeftIcon className="h-4 w-4" />
@@ -312,7 +315,7 @@ export function ProjectScreenShowcase({
                   e.stopPropagation();
                   nextSlide();
                 }}
-                className="absolute right-2.5 top-1/2 z-20 flex h-8 w-8 -translate-y-1/2 cursor-pointer items-center justify-center rounded-control border border-border-default bg-btn-outline text-btn-outline-fg opacity-95 transition-opacity duration-150 hover:border-border-hover hover:bg-btn-outline-hover active:bg-btn-outline-active sm:opacity-0 sm:group-hover/showcase:opacity-100 focus-visible:opacity-100"
+                className="absolute right-2.5 top-1/2 z-20 flex h-8 w-8 -translate-y-1/2 cursor-pointer items-center justify-center rounded-control border border-border-default bg-btn-outline text-btn-outline-fg opacity-85 transition-all duration-150 hover:border-border-hover hover:bg-btn-outline-hover hover:opacity-100 active:bg-btn-outline-active sm:opacity-70 sm:group-hover/showcase:opacity-100 focus-visible:opacity-100"
                 aria-label={t.showcase.next}
               >
                 <ChevronRightIcon className="h-4 w-4" />
@@ -324,7 +327,7 @@ export function ProjectScreenShowcase({
         {/* Legenda */}
         <div className="flex min-w-0 items-center justify-between gap-2 border-t border-border-default bg-surface-card px-3 py-2.5 sm:px-4">
           <p
-            className="min-w-0 flex-1 truncate font-mono text-metadata text-text-secondary"
+            className="min-w-0 flex-1 whitespace-normal font-mono text-metadata leading-relaxed text-text-secondary sm:truncate"
             title={`${activeItem.label}: ${activeItem.caption}`}
           >
             <span className="font-medium text-text-primary">{activeItem.label}:</span>{' '}

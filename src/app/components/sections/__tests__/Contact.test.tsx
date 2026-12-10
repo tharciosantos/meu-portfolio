@@ -44,7 +44,7 @@ describe('Contact', () => {
 
   it('deve renderizar o CTA primário do WhatsApp', () => {
     render(<Contact />);
-    const whatsappLink = screen.getByRole('link', { name: /Chamar Tharcio Santos no WhatsApp/i });
+    const whatsappLink = screen.getByRole('link', { name: /Chamar pelo WhatsApp/i });
     expect(whatsappLink).toHaveAttribute('href', WHATSAPP_URL);
     expect(whatsappLink).toHaveAttribute('target', '_blank');
     expect(whatsappLink).toHaveAttribute('rel', 'noopener noreferrer');

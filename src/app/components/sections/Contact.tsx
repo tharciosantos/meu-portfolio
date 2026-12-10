@@ -112,9 +112,12 @@ const Contact = () => {
               <a
                 href={`mailto:${EMAIL}`}
                 aria-label={`${t.contact.open} ${t.contact.email}`}
-                className={buttonVariants({ variant: 'outline', size: 'sm' })}
+                className={cn(buttonVariants({ variant: 'outline', size: 'sm' }), 'group')}
               >
-                <MailIcon className="h-3.5 w-3.5" aria-hidden="true" />
+                <MailIcon
+                  className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5"
+                  aria-hidden="true"
+                />
                 <span>{t.contact.open}</span>
               </a>
             </div>
@@ -151,7 +154,7 @@ const Contact = () => {
                   <a
                     href={LINKEDIN_URL}
                     {...externalLinkProps}
-                    aria-label={t.footer.ariaLinkedin}
+                    aria-label={t.contact.linkedinAria}
                     className={channelLinkClass}
                   >
                     <span>{t.contact.linkedinAction}</span>
@@ -172,7 +175,7 @@ const Contact = () => {
                   <a
                     href={GITHUB_URL}
                     {...externalLinkProps}
-                    aria-label={t.footer.ariaGithub}
+                    aria-label={t.contact.githubAria}
                     className={channelLinkClass}
                   >
                     <span>{t.contact.githubAction}</span>
@@ -197,10 +200,13 @@ const Contact = () => {
             <a
               href={RESUME_URL}
               {...externalLinkProps}
-              className={cn(buttonVariants({ variant: 'outline', size: 'sm' }), 'sm:ml-auto')}
+              className={cn(buttonVariants({ variant: 'outline', size: 'sm' }), 'group sm:ml-auto')}
             >
               <span>{t.contact.open}</span>
-              <ArrowRightIcon className="h-3.5 w-3.5" aria-hidden="true" />
+              <ArrowRightIcon
+                className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5"
+                aria-hidden="true"
+              />
             </a>
           </div>
         </div>

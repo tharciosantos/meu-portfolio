@@ -27,11 +27,15 @@ export const ThemeSwitcher = () => {
     <button
       type="button"
       onClick={toggleTheme}
-      className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-control border border-border-default bg-btn-outline text-text-secondary transition-colors duration-150 hover:border-border-hover hover:bg-btn-outline-hover hover:text-text-primary active:bg-btn-outline-active"
+      className="group inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-control border border-border-default bg-btn-outline text-text-secondary transition-all duration-150 hover:-translate-y-px hover:border-border-hover hover:bg-btn-outline-hover hover:text-text-primary active:translate-y-0 active:bg-btn-outline-active"
       aria-label={t.theme.toggle}
       title={isDark ? t.theme.light : t.theme.dark}
     >
-      {isDark ? <SunIcon className="h-4 w-4" /> : <MoonIcon className="h-4 w-4" />}
+      {isDark ? (
+        <SunIcon className="h-4 w-4 transition-transform duration-150 group-hover:rotate-12" />
+      ) : (
+        <MoonIcon className="h-4 w-4 transition-transform duration-150 group-hover:rotate-12" />
+      )}
     </button>
   );
 };

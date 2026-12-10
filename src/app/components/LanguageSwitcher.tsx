@@ -37,10 +37,10 @@ export const LanguageSwitcher = () => {
             onClick={() => setLanguage(option.value)}
             aria-pressed={isActive}
             className={cn(
-              'inline-flex h-7 min-w-7 cursor-pointer items-center justify-center rounded-control px-2 font-mono text-metadata font-medium transition-colors duration-150',
+              'inline-flex h-7 min-w-7 cursor-pointer items-center justify-center rounded-control border border-transparent px-2 font-mono text-metadata font-medium transition-all duration-150',
               isActive
-                ? 'bg-accent-subtle text-accent-on-subtle'
-                : 'text-text-secondary hover:text-text-primary'
+                ? 'bg-accent-subtle text-accent-on-subtle hover:scale-[1.04] hover:border-accent-border'
+                : 'text-text-secondary hover:scale-[1.04] hover:bg-btn-ghost-hover hover:text-text-primary'
             )}
           >
             {option.label}
