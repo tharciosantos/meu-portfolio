@@ -127,11 +127,8 @@ export function MobileNav({ links, activeSection = '' }: MobileNavProps) {
 
       {isOpen && (
         <div
-          className="fixed inset-0 z-40 bg-overlay md:hidden"
-          style={{
-            opacity: isClosing ? 0 : 1,
-            transition: 'opacity 180ms ease',
-          }}
+          className="overlay-fade fixed inset-0 z-40 bg-overlay md:hidden"
+          style={isClosing ? { opacity: 0 } : undefined}
           onClick={handleClose}
           aria-hidden="true"
         />
@@ -144,11 +141,8 @@ export function MobileNav({ links, activeSection = '' }: MobileNavProps) {
           role="dialog"
           aria-modal="true"
           aria-label={t.nav.ariaMenu}
-          className="fixed inset-x-4 top-16 z-50 rounded-card border border-border-default bg-surface-card p-4 shadow-card md:hidden"
-          style={{
-            opacity: isClosing ? 0 : 1,
-            transition: 'opacity 180ms ease',
-          }}
+          className="dialog-panel fixed inset-x-4 top-16 z-50 rounded-card border border-border-default bg-surface-card p-4 shadow-card md:hidden"
+          style={isClosing ? { opacity: 0, transform: 'translateY(-4px) scale(0.97)' } : undefined}
         >
           <div className="flex flex-col items-stretch divide-y divide-border-default">
             {links.map((link) => {

@@ -16,7 +16,12 @@ export const ThemeSwitcher = () => {
   const isDark = resolvedTheme === 'dark';
 
   if (!mounted) {
-    return null;
+    return (
+      <span
+        aria-hidden="true"
+        className="inline-flex h-9 w-9 shrink-0 rounded-control border border-border-default bg-btn-outline"
+      />
+    );
   }
 
   const toggleTheme = () => {
@@ -27,7 +32,7 @@ export const ThemeSwitcher = () => {
     <button
       type="button"
       onClick={toggleTheme}
-      className="group inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-control border border-border-default bg-btn-outline text-text-secondary transition-all duration-150 hover:-translate-y-px hover:border-border-hover hover:bg-btn-outline-hover hover:text-text-primary active:translate-y-0 active:bg-btn-outline-active"
+      className="group inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-control border border-border-default bg-btn-outline text-text-secondary transition-[background-color,border-color,color,transform] duration-150 hover-lift hover:border-border-hover hover:bg-btn-outline-hover hover:text-text-primary active:scale-[0.97] active:bg-btn-outline-active"
       aria-label={t.theme.toggle}
       title={isDark ? t.theme.light : t.theme.dark}
     >

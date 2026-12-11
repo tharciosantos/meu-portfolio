@@ -19,7 +19,21 @@ export const LanguageSwitcher = () => {
   const { language, setLanguage } = useLanguage();
 
   if (!mounted) {
-    return null;
+    return (
+      <div
+        aria-hidden="true"
+        className="inline-flex h-9 shrink-0 items-center rounded-control border border-border-default bg-btn-outline p-1"
+      >
+        {options.map((option) => (
+          <span
+            key={option.value}
+            className="invisible inline-flex h-7 min-w-7 items-center justify-center rounded-control border border-transparent px-2 font-mono text-metadata font-medium"
+          >
+            {option.label}
+          </span>
+        ))}
+      </div>
+    );
   }
 
   return (
@@ -37,10 +51,10 @@ export const LanguageSwitcher = () => {
             onClick={() => setLanguage(option.value)}
             aria-pressed={isActive}
             className={cn(
-              'inline-flex h-7 min-w-7 cursor-pointer items-center justify-center rounded-control border border-transparent px-2 font-mono text-metadata font-medium transition-all duration-150',
+              'inline-flex h-7 min-w-7 cursor-pointer items-center justify-center rounded-control border border-transparent px-2 font-mono text-metadata font-medium transition-[background-color,border-color,color,transform] duration-150 active:scale-[0.97]',
               isActive
-                ? 'bg-accent-subtle text-accent-on-subtle hover:scale-[1.04] hover:border-accent-border'
-                : 'text-text-secondary hover:scale-[1.04] hover:bg-btn-ghost-hover hover:text-text-primary'
+                ? 'bg-accent-subtle text-accent-on-subtle hover:border-accent-border'
+                : 'text-text-secondary hover:bg-btn-ghost-hover hover:text-text-primary'
             )}
           >
             {option.label}
