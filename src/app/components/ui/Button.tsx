@@ -8,11 +8,11 @@ const buttonVariants = cva(
     variants: {
       variant: {
         primary:
-          'border border-transparent bg-btn-primary text-btn-primary-fg hover:-translate-y-px hover:bg-btn-primary-hover active:translate-y-0 active:bg-btn-primary-active',
+          'border border-transparent bg-btn-primary text-btn-primary-fg hover-lift hover:bg-btn-primary-hover active:scale-[0.97] active:bg-btn-primary-active',
         outline:
-          'border border-border-default bg-btn-outline text-btn-outline-fg hover:-translate-y-px hover:border-border-hover hover:bg-btn-outline-hover active:translate-y-0 active:bg-btn-outline-active',
+          'border border-border-default bg-btn-outline text-btn-outline-fg hover-lift hover:border-border-hover hover:bg-btn-outline-hover active:scale-[0.97] active:bg-btn-outline-active',
         ghost:
-          'border border-transparent bg-transparent text-btn-ghost-fg hover:bg-btn-ghost-hover hover:text-btn-ghost-fg-hover active:bg-btn-ghost-active',
+          'border border-transparent bg-transparent text-btn-ghost-fg hover:bg-btn-ghost-hover hover:text-btn-ghost-fg-hover active:scale-[0.97] active:bg-btn-ghost-active',
       },
       size: {
         default: 'h-10 px-4 py-2 text-body',

@@ -207,7 +207,7 @@ export function ProjectCaseStudy({ slug }: ProjectCaseStudyProps) {
           <nav aria-label={t.tabs.nextProject} className="border-t border-border-default pt-6">
             <Link
               href={`/projetos/${nextProject.slug}`}
-              className="group flex flex-wrap items-center justify-between gap-4 rounded-card border border-border-default bg-surface-card p-5 transition-all duration-150 hover:-translate-y-px hover:border-border-hover hover:bg-surface-subtle sm:p-6"
+              className="group flex flex-wrap items-center justify-between gap-4 rounded-card border border-border-default bg-surface-card p-5 transition-[background-color,border-color,transform] duration-150 hover-lift hover:border-border-hover hover:bg-surface-subtle active:scale-[0.99] sm:p-6"
             >
               <div className="min-w-0">
                 <span className="font-mono text-metadata uppercase tracking-wider text-text-secondary">

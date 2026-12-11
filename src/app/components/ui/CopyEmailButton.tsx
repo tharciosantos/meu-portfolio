@@ -38,7 +38,7 @@ export const CopyEmailButton = () => {
       variant="outline"
       size="sm"
       className={cn(
-        'gap-1.5',
+        'min-w-[6.75rem] gap-1.5',
         copied &&
           'border-accent-border bg-accent-subtle text-accent-on-subtle hover:border-accent-border hover:bg-accent-subtle'
       )}
