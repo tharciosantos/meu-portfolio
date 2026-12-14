@@ -22,7 +22,7 @@ description: GitHub Flow, Conventional Commits, and Gold Standard Pull Request t
 - **Título:** `tipo(escopo): descrição concisa no presente do indicativo (≤ 72 chars)`.
 - **Sem emojis** no título, cabeçalhos ou listas.
 - **Resumo:** 1 a 3 frases densas citando módulos, componentes, rotas ou métricas impactadas.
-- **Changelog:** verbos na 3ª pessoa do singular no presente (*Adiciona*, *Atualiza*, *Corrige*, *Remove*, *Extrai*). Agrupar apenas pelas categorias presentes (`### Features`, `### Fixes`, `### Refactor`, `### Docs`, `### Tests`, `### Chore`).
+- **Changelog:** verbos na 3ª pessoa do singular no presente (_Adiciona_, _Atualiza_, _Corrige_, _Remove_, _Extrai_). Agrupar apenas pelas categorias presentes (`### Features`, `### Fixes`, `### Refactor`, `### Docs`, `### Tests`, `### Chore`).
 - **Como Testar:** passos reprodutíveis começando pelo comando (`1. Rode npm run dev.`) e rotas/ações exatas.
 - **Checklist:** executar cada comando no terminal e confirmar exit code 0 antes de marcar `[x]`.
 
