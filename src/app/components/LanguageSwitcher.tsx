@@ -22,7 +22,7 @@ export const LanguageSwitcher = () => {
     return (
       <div
         aria-hidden="true"
-        className="inline-flex h-10 shrink-0 items-center rounded-control border border-border-default bg-btn-outline p-1 sm:h-9"
+        className="inline-grid h-10 shrink-0 grid-cols-2 items-center rounded-control border border-border-default bg-btn-outline p-1 sm:h-9"
       >
         {options.map((option) => (
           <span
@@ -36,12 +36,21 @@ export const LanguageSwitcher = () => {
     );
   }
 
+  const activeIndex = options.findIndex((option) => option.value === language);
+
   return (
     <div
       role="group"
       aria-label="Idioma / Language"
-      className="inline-flex h-10 items-center rounded-control border border-border-default bg-btn-outline p-1 sm:h-9"
+      className="relative inline-grid h-10 shrink-0 grid-cols-2 items-center rounded-control border border-border-default bg-btn-outline p-1 sm:h-9"
     >
+      <span
+        aria-hidden="true"
+        className={cn(
+          't-segmented-indicator pointer-events-none absolute inset-y-1 left-1 w-[calc(50%-0.25rem)] rounded-control border border-accent-border/40 bg-accent-subtle',
+          activeIndex === 1 ? 'translate-x-full' : 'translate-x-0'
+        )}
+      />
       {options.map((option) => {
         const isActive = language === option.value;
         return (
@@ -51,9 +60,9 @@ export const LanguageSwitcher = () => {
             onClick={() => setLanguage(option.value)}
             aria-pressed={isActive}
             className={cn(
-              'inline-flex h-8 min-w-7 cursor-pointer items-center justify-center rounded-control border border-transparent px-2 font-mono text-metadata font-medium transition-[background-color,border-color,color,transform] duration-150 active:scale-[0.97] sm:h-7',
+              'relative z-10 inline-flex h-8 min-w-7 cursor-pointer items-center justify-center rounded-control border border-transparent px-2 font-mono text-metadata font-medium transition-[background-color,border-color,color,transform] duration-150 active:scale-[0.97] sm:h-7',
               isActive
-                ? 'bg-accent-subtle text-accent-on-subtle hover:border-accent-border'
+                ? 'text-accent-on-subtle'
                 : 'text-text-secondary hover:bg-btn-ghost-hover hover:text-text-primary'
             )}
           >
