@@ -38,22 +38,23 @@ export const CopyEmailButton = () => {
       variant="outline"
       size="sm"
       className={cn(
-        'min-w-[6.75rem] gap-1.5',
+        'min-h-11 min-w-[7rem] gap-1.5 sm:min-h-0',
         copied &&
           'border-accent-border bg-accent-subtle text-accent-on-subtle hover:border-accent-border hover:bg-accent-subtle'
       )}
     >
-      {copied ? (
-        <>
-          <CheckIcon className="h-3.5 w-3.5" />
-          {t.contact.copied}
-        </>
-      ) : (
-        <>
-          <CopyIcon className="h-3.5 w-3.5" />
-          {t.contact.copy}
-        </>
-      )}
+      <span className="inline-flex h-3.5 w-3.5 shrink-0 items-center justify-center">
+        {copied ? (
+          <CheckIcon key="check" className="t-icon t-check h-3.5 w-3.5" />
+        ) : (
+          <CopyIcon key="copy" className="t-icon h-3.5 w-3.5" />
+        )}
+      </span>
+      <span aria-live="polite" className="inline-flex items-center justify-center">
+        <span key={copied ? 'copied' : 'copy'} className="t-text">
+          {copied ? t.contact.copied : t.contact.copy}
+        </span>
+      </span>
     </Button>
   );
 };

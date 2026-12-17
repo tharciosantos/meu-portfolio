@@ -32,9 +32,12 @@ export function ProjectCaseStudy({ slug }: ProjectCaseStudyProps) {
       <div className="mb-8 flex flex-wrap items-center justify-between gap-4 border-b border-border-default pb-4">
         <Link
           href="/#projetos"
-          className="-my-2 inline-flex min-h-11 items-center gap-2 font-mono text-metadata font-medium text-accent hover:text-accent-hover hover:underline"
+          className="group -my-2 inline-flex min-h-11 items-center gap-2 font-mono text-metadata font-medium text-accent hover:text-accent-hover hover:underline"
         >
-          <ArrowRightIcon className="h-3.5 w-3.5 rotate-180" aria-hidden="true" />
+          <ArrowRightIcon
+            className="h-3.5 w-3.5 rotate-180 transition-transform duration-150 ease-out group-hover:-translate-x-0.5"
+            aria-hidden="true"
+          />
           <span>{t.projects.back}</span>
         </Link>
 
@@ -85,9 +88,9 @@ export function ProjectCaseStudy({ slug }: ProjectCaseStudyProps) {
               href={project.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className={cn(buttonVariants({ variant: 'outline', size: 'lg' }))}
+              className={cn(buttonVariants({ variant: 'outline', size: 'lg' }), 'group')}
             >
-              <GithubIcon className="h-4 w-4" />
+              <GithubIcon className="h-4 w-4 transition-transform duration-150 ease-out group-hover:-translate-y-0.5" />
               <span>{t.tabs.viewCode}</span>
             </a>
           </div>
@@ -183,19 +186,19 @@ export function ProjectCaseStudy({ slug }: ProjectCaseStudyProps) {
               <span className="font-mono text-metadata uppercase tracking-wider text-text-secondary">
                 {t.tabs.architecture}
               </span>
-              <div className="flex flex-wrap gap-2">
+              <div className="flex min-w-0 flex-wrap gap-2">
                 {project.architectureLinks.map((link) => (
                   <a
                     key={link.label}
                     href={link.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-control border border-border-default bg-surface-subtle px-3 py-1.5 font-mono text-metadata text-text-primary transition-colors duration-150 hover:border-border-hover hover:text-accent"
+                    className="group inline-flex min-h-11 max-w-full min-w-0 flex-wrap items-center gap-x-2 gap-y-0.5 rounded-control border border-border-default bg-surface-subtle px-3 py-1.5 font-mono text-metadata text-text-primary transition-[background-color,border-color,color,transform] duration-150 hover-lift hover:border-border-hover hover:text-accent active:scale-[0.97] sm:min-h-0"
                     title={t.tabs.ariaArchitecture.replace('{label}', link.label)}
                   >
                     {link.badge && <span className="shrink-0 text-accent">[{link.badge}]</span>}
-                    <span>{link.label}</span>
-                    <ExternalLinkIcon className="h-3.5 w-3.5 shrink-0" />
+                    <span className="min-w-0 leading-snug">{link.label}</span>
+                    <ExternalLinkIcon className="h-3.5 w-3.5 shrink-0 transition-transform duration-150 ease-out group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                   </a>
                 ))}
               </div>

@@ -6,7 +6,10 @@
   :root {
     /* Altura base da navbar sticky (atualizada dinamicamente por ResizeObserver no cliente) */
     --navbar-height: 59px;
-    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    --t-duration-fast: 150ms;
+    --t-duration-base: 220ms;
+    --t-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    --ease-out: var(--t-ease-out);
 
     /* Superfícies — Tema Claro (padrão): branco alternando com cinza muito claro */
     --bg-page: #ffffff;
@@ -148,6 +151,98 @@
     }
   }
 
+  @keyframes t-hero-settle {
+    from {
+      transform: translateY(6px);
+    }
+    to {
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes t-swiss-rail {
+    from {
+      transform: scaleY(0);
+    }
+    to {
+      transform: scaleY(1);
+    }
+  }
+
+  @keyframes t-status-pulse {
+    0% {
+      transform: scale(1);
+      opacity: 0.45;
+    }
+    70%,
+    100% {
+      transform: scale(2.4);
+      opacity: 0;
+    }
+  }
+
+  @keyframes t-icon-pop {
+    from {
+      opacity: 0;
+      transform: scale(0.75);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  @keyframes t-check-draw {
+    from {
+      stroke-dashoffset: 24;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  @keyframes t-text-swap {
+    from {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes t-slide-next {
+    from {
+      opacity: 0.25;
+      transform: translateX(8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes t-slide-prev {
+    from {
+      opacity: 0.25;
+      transform: translateX(-8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes t-autoplay-progress {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     html {
       scroll-behavior: auto !important;
@@ -158,12 +253,40 @@
     }
 
     .hover-lift:hover,
-    .hover-lift-md:hover {
+    .hover-lift-md:hover,
+    .t-hover-zoom,
+    .group:hover .t-hover-zoom,
+    .t-row-index,
+    .t-row-hover:hover .t-row-index,
+    .dialog-panel,
+    .t-modal-panel,
+    .t-modal-panel[data-closing='true'],
+    .t-back-to-top,
+    .t-back-to-top[data-visible='false'] {
       transform: none !important;
     }
 
-    .dialog-panel {
-      transform: none !important;
+    .t-hero-settle,
+    .t-swiss-rail,
+    .t-status-dot::after,
+    .t-icon,
+    .t-check path,
+    .t-text,
+    .t-slide-next,
+    .t-slide-prev,
+    .t-autoplay-bar {
+      animation: none !important;
+    }
+
+    .t-status-dot::after,
+    .t-autoplay-bar {
+      opacity: 0 !important;
+    }
+
+    .t-modal-overlay,
+    .t-modal-panel,
+    .t-back-to-top {
+      transition-duration: 0.01ms !important;
     }
   }
 
@@ -211,6 +334,160 @@
     .hover-lift-md:hover {
       transform: translateY(-2px);
     }
+
+    .group:hover .t-hover-zoom {
+      transform: scale(1.015);
+    }
+
+    .t-row-hover:hover {
+      background-color: var(--bg-card);
+    }
+
+    .t-row-hover:hover .t-row-index {
+      transform: translateX(2px);
+      color: var(--text-primary);
+    }
+  }
+
+  .t-hero-settle {
+    animation: t-hero-settle var(--t-duration-base) var(--t-ease-out) both;
+  }
+
+  .t-delay-1 {
+    animation-delay: 50ms;
+  }
+
+  .t-delay-2 {
+    animation-delay: 100ms;
+  }
+
+  .t-delay-3 {
+    animation-delay: 150ms;
+  }
+
+  .t-swiss-rail {
+    transform-origin: top;
+    animation: t-swiss-rail 360ms var(--t-ease-out) both;
+  }
+
+  .t-status-dot {
+    position: relative;
+  }
+
+  .t-status-dot::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 9999px;
+    background-color: var(--accent);
+    animation: t-status-pulse 2.4s ease-out infinite;
+    pointer-events: none;
+  }
+
+  .t-icon {
+    animation: t-icon-pop var(--t-duration-fast) var(--t-ease-out) both;
+  }
+
+  .t-check path {
+    stroke-dasharray: 24;
+    stroke-dashoffset: 0;
+    animation: t-check-draw var(--t-duration-base) var(--t-ease-out) both;
+  }
+
+  .t-text {
+    animation: t-text-swap var(--t-duration-fast) var(--t-ease-out) both;
+  }
+
+  .t-slide-next {
+    animation: t-slide-next var(--t-duration-base) var(--t-ease-out) both;
+  }
+
+  .t-slide-prev {
+    animation: t-slide-prev var(--t-duration-base) var(--t-ease-out) both;
+  }
+
+  .t-autoplay-bar {
+    transform-origin: left;
+    animation: t-autoplay-progress 3800ms linear forwards;
+  }
+
+  .t-autoplay-paused,
+  .group\/showcase:hover .t-autoplay-bar,
+  .group\/showcase:focus-within .t-autoplay-bar {
+    animation-play-state: paused;
+  }
+
+  .t-hover-zoom {
+    transition: transform var(--t-duration-base) var(--t-ease-out);
+  }
+
+  .t-row-hover {
+    transition: background-color var(--t-duration-fast) var(--t-ease-out);
+  }
+
+  .t-row-index {
+    transition:
+      transform var(--t-duration-fast) var(--t-ease-out),
+      color var(--t-duration-fast) var(--t-ease-out);
+  }
+
+  .t-modal-overlay {
+    opacity: 1;
+    transition: opacity 180ms var(--t-ease-out);
+  }
+
+  .t-modal-overlay[data-closing='true'] {
+    opacity: 0;
+  }
+
+  @starting-style {
+    .t-modal-overlay {
+      opacity: 0;
+    }
+  }
+
+  .t-modal-panel {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    transition:
+      opacity 180ms var(--t-ease-out),
+      transform 180ms var(--t-ease-out);
+  }
+
+  .t-modal-panel[data-closing='true'] {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.97);
+  }
+
+  @starting-style {
+    .t-modal-panel {
+      opacity: 0;
+      transform: translateY(-4px) scale(0.97);
+    }
+  }
+
+  .t-back-to-top {
+    transition:
+      opacity var(--t-duration-base) var(--t-ease-out),
+      transform var(--t-duration-base) var(--t-ease-out),
+      visibility var(--t-duration-base),
+      background-color var(--t-duration-fast) var(--t-ease-out),
+      border-color var(--t-duration-fast) var(--t-ease-out),
+      color var(--t-duration-fast) var(--t-ease-out);
+  }
+
+  .t-back-to-top[data-visible='false'] {
+    opacity: 0;
+    transform: translateY(8px);
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .t-back-to-top[data-visible='true'] {
+    opacity: 1;
+    transform: translateY(0);
+    visibility: visible;
+    pointer-events: auto;
   }
 
   .overlay-fade {

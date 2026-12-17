@@ -61,7 +61,7 @@ function ChannelCell({
  * - `lg` (3 colunas, 1 fileira): itens 2 e 3 ganham borda esquerda e a superior some
  */
 const channelCellBorders =
-  'border-b border-border-default last:border-b-0 sm:px-5 sm:first:pl-0 sm:border-b-0 sm:last:pr-0 sm:[&:nth-child(even)]:border-l sm:[&:nth-child(n+3)]:border-t lg:[&:nth-child(n+2)]:border-l lg:[&:nth-child(n+3)]:border-t-0';
+  'min-w-0 border-b border-border-default last:border-b-0 sm:px-5 sm:first:pl-0 sm:border-b-0 sm:last:pr-0 sm:[&:nth-child(even)]:border-l sm:[&:nth-child(n+3)]:border-t lg:[&:nth-child(n+2)]:border-l lg:[&:nth-child(n+3)]:border-t-0';
 
 const Contact = () => {
   const { t } = useLanguage();
@@ -107,12 +107,15 @@ const Contact = () => {
                 {EMAIL}
               </a>
             </div>
-            <div className="mt-1 flex shrink-0 items-center gap-1.5 sm:mt-0 sm:justify-end">
+            <div className="mt-2 flex shrink-0 flex-wrap items-center gap-2 sm:mt-0 sm:justify-end">
               <CopyEmailButton />
               <a
                 href={`mailto:${EMAIL}`}
                 aria-label={`${t.contact.open} ${t.contact.email}`}
-                className={cn(buttonVariants({ variant: 'outline', size: 'sm' }), 'group')}
+                className={cn(
+                  buttonVariants({ variant: 'outline', size: 'sm' }),
+                  'group min-h-11 sm:min-h-0'
+                )}
               >
                 <MailIcon
                   className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5"
@@ -200,7 +203,10 @@ const Contact = () => {
             <a
               href={RESUME_URL}
               {...externalLinkProps}
-              className={cn(buttonVariants({ variant: 'outline', size: 'sm' }), 'group sm:ml-auto')}
+              className={cn(
+                buttonVariants({ variant: 'outline', size: 'sm' }),
+                'group min-h-11 sm:ml-auto sm:min-h-0'
+              )}
             >
               <span>{t.contact.open}</span>
               <ArrowRightIcon

@@ -65,16 +65,16 @@ const Footer = () => {
           </div>
         </div>
 
-        <div className="flex flex-col gap-2 border-t border-border-default pt-6 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-3 sm:justify-between">
-          <p className={cn(metaClass, 'whitespace-nowrap')}>
+        <div className="flex flex-col gap-2 border-t border-border-default pt-6 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-x-3">
+          <p className={cn(metaClass, 'shrink-0')}>
             © {new Date().getFullYear()} {t.footer.name}
           </p>
           <p className={cn(metaClass, 'flex flex-wrap items-center gap-x-2 gap-y-0.5')}>
-            <span className="whitespace-nowrap">
+            <span className="lg:whitespace-nowrap">
               {t.footer.residence} · {t.footer.location}
             </span>
             <span aria-hidden="true">·</span>
-            <span className="whitespace-nowrap">{t.footer.builtWith}</span>
+            <span>{t.footer.builtWith}</span>
           </p>
         </div>
       </div>
