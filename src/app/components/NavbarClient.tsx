@@ -61,7 +61,7 @@ export function NavbarClient() {
       role="navigation"
       aria-label={t.nav.ariaMain}
     >
-      <div className="mx-auto flex max-w-container items-center justify-between gap-4">
+      <div className="relative z-10 mx-auto flex max-w-container items-center justify-between gap-2 sm:gap-4">
         <Link
           href="/"
           className="group -my-2 inline-flex min-h-11 items-center font-mono text-body font-medium tracking-tight text-text-primary hover:text-accent"
@@ -107,7 +107,7 @@ export function NavbarClient() {
           <ThemeSwitcher />
         </div>
 
-        <div className="flex items-center gap-2 md:hidden">
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2 md:hidden">
           <LanguageSwitcher />
           <ThemeSwitcher />
           <MobileNav links={navLinks} activeSection={activeSection} />

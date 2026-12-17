@@ -116,7 +116,7 @@ export function MobileNav({ links, activeSection = '' }: MobileNavProps) {
         aria-expanded={isOpen}
         aria-controls={MOBILE_MENU_ID}
         className={cn(
-          'relative z-[60] inline-flex h-9 w-9 items-center justify-center rounded-control border transition-colors duration-150',
+          'relative z-[60] inline-flex h-10 w-10 items-center justify-center rounded-control border transition-colors duration-150 sm:h-9 sm:w-9',
           isOpen
             ? 'border-accent-border bg-accent-subtle text-accent-on-subtle'
             : 'border-border-default bg-btn-outline text-btn-outline-fg hover:border-border-hover hover:bg-btn-outline-hover active:bg-btn-outline-active'
@@ -127,7 +127,7 @@ export function MobileNav({ links, activeSection = '' }: MobileNavProps) {
 
       {isOpen && (
         <div
-          className="overlay-fade fixed inset-0 z-40 bg-overlay md:hidden"
+          className="overlay-fade fixed inset-x-0 bottom-0 top-[var(--navbar-height)] z-40 bg-overlay md:hidden"
           style={isClosing ? { opacity: 0 } : undefined}
           onClick={handleClose}
           aria-hidden="true"
@@ -141,7 +141,7 @@ export function MobileNav({ links, activeSection = '' }: MobileNavProps) {
           role="dialog"
           aria-modal="true"
           aria-label={t.nav.ariaMenu}
-          className="dialog-panel fixed inset-x-4 top-16 z-50 rounded-card border border-border-default bg-surface-card p-4 shadow-card md:hidden"
+          className="dialog-panel fixed inset-x-4 top-[calc(var(--navbar-height)+0.75rem)] z-50 max-h-[calc(100dvh-var(--navbar-height)-1.5rem)] overflow-y-auto rounded-card border border-border-default bg-surface-card p-4 shadow-card md:hidden"
           style={isClosing ? { opacity: 0, transform: 'translateY(-4px) scale(0.97)' } : undefined}
         >
           <div className="flex flex-col items-stretch divide-y divide-border-default">
@@ -159,9 +159,12 @@ export function MobileNav({ links, activeSection = '' }: MobileNavProps) {
                   onClick={handleClose}
                   className={
                     link.cta
-                      ? cn(buttonVariants({ variant: 'primary', size: 'default' }), 'mt-3 w-full')
+                      ? cn(
+                          buttonVariants({ variant: 'primary', size: 'default' }),
+                          'mt-3 min-h-11 w-full'
+                        )
                       : cn(
-                          'w-full py-3 text-left text-body transition-colors duration-150',
+                          'flex min-h-11 w-full items-center py-2.5 text-left text-body transition-colors duration-150',
                           isActive
                             ? 'font-medium text-accent'
                             : 'text-text-secondary hover:text-text-primary'
