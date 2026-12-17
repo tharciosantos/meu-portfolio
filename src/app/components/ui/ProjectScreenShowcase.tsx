@@ -44,8 +44,12 @@ export function ProjectScreenShowcase({
 }: ProjectScreenShowcaseProps) {
   const { t } = useLanguage();
   const [currentIndex, setCurrentIndex] = useState(0);
+  const [direction, setDirection] = useState<'next' | 'prev'>('next');
+  const [slideNonce, setSlideNonce] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
+  const [isFocusWithin, setIsFocusWithin] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [isClosing, setIsClosing] = useState(false);
 
   // As telas são empilhadas em camadas com opacity-0: o lazy loading do navegador
   // não as considera visíveis e elas nunca carregam. Montar apenas as telas já
@@ -58,6 +62,7 @@ export function ProjectScreenShowcase({
 
   const modalRef = useRef<HTMLDivElement | null>(null);
   const triggerRef = useRef<HTMLButtonElement | null>(null);
+  const closeTimeoutRef = useRef<number | null>(null);
 
   const items =
     screens && screens.length > 0
@@ -74,18 +79,46 @@ export function ProjectScreenShowcase({
 
   const total = items.length;
 
-  const goTo = useCallback((index: number) => {
-    setCurrentIndex(index);
+  const goTo = useCallback((index: number, nextDirection?: 'next' | 'prev') => {
+    setCurrentIndex((prev) => {
+      if (prev === index) return prev;
+      setDirection(nextDirection ?? (index > prev ? 'next' : 'prev'));
+      setSlideNonce((nonce) => nonce + 1);
+      return index;
+    });
     setVisitedUpTo((prev) => (index > prev ? index : prev));
   }, []);
 
   const nextSlide = useCallback(() => {
-    goTo((currentIndex + 1) % total);
+    goTo((currentIndex + 1) % total, 'next');
   }, [currentIndex, goTo, total]);
 
   const prevSlide = useCallback(() => {
-    goTo((currentIndex - 1 + total) % total);
+    goTo((currentIndex - 1 + total) % total, 'prev');
   }, [currentIndex, goTo, total]);
+
+  const handleOpenModal = useCallback(() => {
+    if (closeTimeoutRef.current) {
+      window.clearTimeout(closeTimeoutRef.current);
+      closeTimeoutRef.current = null;
+    }
+
+    setIsModalOpen(true);
+    setIsClosing(false);
+  }, []);
+
+  const handleCloseModal = useCallback(() => {
+    if (isClosing) return;
+
+    setIsClosing(true);
+    if (closeTimeoutRef.current) window.clearTimeout(closeTimeoutRef.current);
+
+    closeTimeoutRef.current = window.setTimeout(() => {
+      setIsModalOpen(false);
+      setIsClosing(false);
+      closeTimeoutRef.current = null;
+    }, 180);
+  }, [isClosing]);
 
   const handleTouchStart = (e: React.TouchEvent) => {
     touchStartX.current = e.targetTouches[0].clientX;
@@ -112,21 +145,23 @@ export function ProjectScreenShowcase({
   };
 
   useEffect(() => {
-    if (total <= 1 || isPaused || isModalOpen) return;
+    if (total <= 1 || isPaused || isFocusWithin || isModalOpen) return;
 
     const interval = setInterval(() => {
       nextSlide();
     }, 3800);
 
     return () => clearInterval(interval);
-  }, [total, isPaused, isModalOpen, nextSlide]);
+  }, [total, isPaused, isFocusWithin, isModalOpen, nextSlide]);
 
   useEffect(() => {
     if (!isModalOpen) return;
 
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
-        setIsModalOpen(false);
+        handleCloseModal();
+      } else if (isClosing) {
+        return;
       } else if (e.key === 'ArrowRight') {
         nextSlide();
       } else if (e.key === 'ArrowLeft') {
@@ -158,7 +193,13 @@ export function ProjectScreenShowcase({
     return () => {
       document.removeEventListener('keydown', handleKeyDown);
     };
-  }, [isModalOpen, nextSlide, prevSlide]);
+  }, [handleCloseModal, isClosing, isModalOpen, nextSlide, prevSlide]);
+
+  useEffect(() => {
+    return () => {
+      if (closeTimeoutRef.current) window.clearTimeout(closeTimeoutRef.current);
+    };
+  }, []);
 
   useEffect(() => {
     if (!isModalOpen) return;
@@ -195,6 +236,12 @@ export function ProjectScreenShowcase({
         className="group/showcase relative flex w-full min-w-0 touch-pan-y flex-col overflow-hidden rounded-card border border-border-default bg-surface-card shadow-card"
         onMouseEnter={() => setIsPaused(true)}
         onMouseLeave={() => setIsPaused(false)}
+        onFocusCapture={() => setIsFocusWithin(true)}
+        onBlurCapture={(e) => {
+          if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
+            setIsFocusWithin(false);
+          }
+        }}
         onTouchStart={handleTouchStart}
         onTouchMove={handleTouchMove}
         onTouchEnd={handleTouchEnd}
@@ -235,8 +282,8 @@ export function ProjectScreenShowcase({
             <button
               ref={triggerRef}
               type="button"
-              onClick={() => setIsModalOpen(true)}
-              className="group inline-flex h-9 shrink-0 cursor-pointer items-center gap-1.5 rounded-control border border-border-default bg-btn-outline px-2.5 font-mono text-metadata text-btn-outline-fg transition-[background-color,border-color,color,transform] duration-150 hover-lift hover:border-border-hover hover:bg-btn-outline-hover active:scale-[0.97] active:bg-btn-outline-active sm:h-8"
+              onClick={handleOpenModal}
+              className="group inline-flex h-10 shrink-0 cursor-pointer items-center gap-1.5 rounded-control border border-border-default bg-btn-outline px-2.5 font-mono text-metadata text-btn-outline-fg transition-[background-color,border-color,color,transform] duration-150 hover-lift hover:border-border-hover hover:bg-btn-outline-hover active:scale-[0.97] active:bg-btn-outline-active sm:h-8"
               title={t.showcase.expandTitle}
               aria-label={t.showcase.expandAria}
             >
@@ -257,7 +304,7 @@ export function ProjectScreenShowcase({
                   type="button"
                   onClick={() => goTo(idx)}
                   className={cn(
-                    'min-h-9 shrink-0 cursor-pointer rounded-tag border px-2 py-1 font-mono text-metadata transition-[background-color,border-color,color,transform] duration-150 hover-lift active:scale-[0.97] sm:h-8 sm:px-2.5',
+                    'relative min-h-11 shrink-0 cursor-pointer overflow-hidden rounded-tag border px-2.5 py-1 font-mono text-metadata transition-[background-color,border-color,color,transform] duration-150 hover-lift active:scale-[0.97] sm:min-h-0 sm:h-8',
                     isCurrent
                       ? 'border-accent-border bg-accent-subtle font-medium text-accent-on-subtle hover:border-accent'
                       : 'border-border-default bg-transparent text-text-secondary hover:border-border-hover hover:bg-btn-ghost-hover hover:text-text-primary'
@@ -265,7 +312,17 @@ export function ProjectScreenShowcase({
                   aria-label={t.showcase.goToScreen.replace('{label}', item.label)}
                   aria-current={isCurrent}
                 >
-                  {item.label}
+                  <span>{item.label}</span>
+                  {isCurrent && (
+                    <span
+                      key={`${currentIndex}-${slideNonce}`}
+                      aria-hidden="true"
+                      className={cn(
+                        't-autoplay-bar pointer-events-none absolute inset-x-0 bottom-0 h-[1.5px] bg-accent',
+                        (isPaused || isFocusWithin || isModalOpen) && 't-autoplay-paused'
+                      )}
+                    />
+                  )}
                 </button>
               );
             })}
@@ -279,7 +336,12 @@ export function ProjectScreenShowcase({
               key={item.imageUrl}
               className={cn(
                 'pointer-events-none absolute inset-0 select-none transition-opacity duration-150 ease-out',
-                idx === currentIndex ? 'z-10 opacity-100' : 'z-0 opacity-0'
+                idx === currentIndex
+                  ? cn(
+                      'z-10 opacity-100',
+                      slideNonce > 0 && (direction === 'next' ? 't-slide-next' : 't-slide-prev')
+                    )
+                  : 'z-0 opacity-0'
               )}
             >
               {idx <= Math.max(visitedUpTo, currentIndex) && (
@@ -304,7 +366,7 @@ export function ProjectScreenShowcase({
                   e.stopPropagation();
                   prevSlide();
                 }}
-                className="absolute left-2.5 top-1/2 z-20 flex h-8 w-8 -translate-y-1/2 cursor-pointer items-center justify-center rounded-control border border-border-default bg-btn-outline text-btn-outline-fg opacity-85 transition-[background-color,border-color,opacity,transform] duration-150 hover:border-border-hover hover:bg-btn-outline-hover hover:opacity-100 active:bg-btn-outline-active sm:opacity-70 sm:group-hover/showcase:opacity-100 focus-visible:opacity-100"
+                className="absolute left-2.5 top-1/2 z-20 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-control border border-border-default bg-btn-outline text-btn-outline-fg opacity-85 transition-[background-color,border-color,opacity,transform] duration-150 hover:border-border-hover hover:bg-btn-outline-hover hover:opacity-100 active:bg-btn-outline-active sm:h-8 sm:w-8 sm:opacity-70 sm:group-hover/showcase:opacity-100 focus-visible:opacity-100"
                 aria-label={t.showcase.prev}
               >
                 <ChevronLeftIcon className="h-4 w-4" />
@@ -315,7 +377,7 @@ export function ProjectScreenShowcase({
                   e.stopPropagation();
                   nextSlide();
                 }}
-                className="absolute right-2.5 top-1/2 z-20 flex h-8 w-8 -translate-y-1/2 cursor-pointer items-center justify-center rounded-control border border-border-default bg-btn-outline text-btn-outline-fg opacity-85 transition-[background-color,border-color,opacity,transform] duration-150 hover:border-border-hover hover:bg-btn-outline-hover hover:opacity-100 active:bg-btn-outline-active sm:opacity-70 sm:group-hover/showcase:opacity-100 focus-visible:opacity-100"
+                className="absolute right-2.5 top-1/2 z-20 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-control border border-border-default bg-btn-outline text-btn-outline-fg opacity-85 transition-[background-color,border-color,opacity,transform] duration-150 hover:border-border-hover hover:bg-btn-outline-hover hover:opacity-100 active:bg-btn-outline-active sm:h-8 sm:w-8 sm:opacity-70 sm:group-hover/showcase:opacity-100 focus-visible:opacity-100"
                 aria-label={t.showcase.next}
               >
                 <ChevronRightIcon className="h-4 w-4" />
@@ -325,9 +387,13 @@ export function ProjectScreenShowcase({
         </div>
 
         {/* Legenda */}
-        <div className="flex min-w-0 items-center justify-between gap-2 border-t border-border-default bg-surface-card px-3 py-2.5 sm:px-4">
+        <div className="flex min-w-0 items-center justify-between gap-2 overflow-hidden border-t border-border-default bg-surface-card px-3 py-2.5 sm:px-4">
           <p
-            className="min-w-0 flex-1 whitespace-normal font-mono text-metadata leading-relaxed text-text-secondary sm:truncate"
+            key={`${currentIndex}-${slideNonce}`}
+            className={cn(
+              'min-w-0 flex-1 whitespace-normal font-mono text-metadata leading-relaxed text-text-secondary sm:truncate',
+              slideNonce > 0 && 't-text'
+            )}
             title={`${activeItem.label}: ${activeItem.caption}`}
           >
             <span className="font-medium text-text-primary">{activeItem.label}:</span>{' '}
@@ -341,8 +407,9 @@ export function ProjectScreenShowcase({
         <div
           ref={modalRef}
           tabIndex={-1}
-          className="overlay-fade fixed inset-0 z-50 flex flex-col items-center justify-center overflow-hidden bg-overlay p-3 focus:outline-none sm:p-6"
-          onClick={() => setIsModalOpen(false)}
+          data-closing={isClosing ? 'true' : 'false'}
+          className="t-modal-overlay fixed inset-0 z-50 flex flex-col items-center justify-center overflow-hidden bg-overlay p-3 focus:outline-none sm:p-6"
+          onClick={handleCloseModal}
           onTouchStart={handleTouchStart}
           onTouchMove={handleTouchMove}
           onTouchEnd={handleTouchEnd}
@@ -353,7 +420,8 @@ export function ProjectScreenShowcase({
             .replace('{label}', activeItem.label)}
         >
           <div
-            className="dialog-panel mb-3 flex w-full max-w-6xl shrink-0 items-center justify-between gap-3 rounded-card border border-border-default bg-surface-card p-3 text-text-primary shadow-card"
+            data-closing={isClosing ? 'true' : 'false'}
+            className="t-modal-panel mb-3 flex w-full max-w-6xl shrink-0 items-center justify-between gap-3 rounded-card border border-border-default bg-surface-card p-3 text-text-primary shadow-card"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="min-w-0 flex-1">
@@ -371,7 +439,13 @@ export function ProjectScreenShowcase({
                   · {activeItem.label}
                 </span>
               </div>
-              <p className="mt-1 truncate font-mono text-metadata text-text-secondary">
+              <p
+                key={`modal-caption-${currentIndex}-${slideNonce}`}
+                className={cn(
+                  'mt-1 truncate font-mono text-metadata text-text-secondary',
+                  slideNonce > 0 && 't-text'
+                )}
+              >
                 {activeItem.caption}
               </p>
             </div>
@@ -384,48 +458,57 @@ export function ProjectScreenShowcase({
                 href={activeItem.imageUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-control border border-border-default bg-btn-outline px-3 font-mono text-metadata text-btn-outline-fg transition-colors duration-150 hover:border-border-hover hover:bg-btn-outline-hover active:bg-btn-outline-active"
+                className="group inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-control border border-border-default bg-btn-outline px-3 font-mono text-metadata text-btn-outline-fg transition-[background-color,border-color,color,transform] duration-150 hover-lift hover:border-border-hover hover:bg-btn-outline-hover active:scale-[0.97] active:bg-btn-outline-active"
                 title={t.showcase.viewOriginalTitle}
               >
-                <ExternalLinkIcon className="h-3.5 w-3.5 text-accent" />
+                <ExternalLinkIcon className="h-3.5 w-3.5 text-accent transition-transform duration-150 ease-out group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                 <span className="hidden sm:inline">{t.showcase.viewOriginal}</span>
               </a>
               <button
                 type="button"
-                onClick={() => setIsModalOpen(false)}
-                className="inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-control border border-border-default bg-btn-outline px-3 font-mono text-metadata text-btn-outline-fg transition-colors duration-150 hover:border-border-hover hover:bg-btn-outline-hover active:bg-btn-outline-active"
+                onClick={handleCloseModal}
+                className="group inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-control border border-border-default bg-btn-outline px-3 font-mono text-metadata text-btn-outline-fg transition-[background-color,border-color,color,transform] duration-150 hover-lift hover:border-border-hover hover:bg-btn-outline-hover active:scale-[0.97] active:bg-btn-outline-active"
                 aria-label={t.showcase.closeFullscreen}
               >
-                <CloseIcon className="h-3.5 w-3.5" />
+                <CloseIcon className="h-3.5 w-3.5 transition-transform duration-150 ease-out group-hover:rotate-90" />
                 <span>{t.showcase.close}</span>
               </button>
             </div>
           </div>
 
           <div
-            className="dialog-panel relative flex aspect-[1920/909] w-full max-w-6xl shrink-0 items-center justify-center overflow-hidden rounded-card border border-border-default bg-surface-card shadow-card"
+            data-closing={isClosing ? 'true' : 'false'}
+            className="t-modal-panel relative flex aspect-[1920/909] w-full max-w-6xl shrink-0 items-center justify-center overflow-hidden rounded-card border border-border-default bg-surface-card shadow-card"
             onClick={(e) => e.stopPropagation()}
           >
-            <Image
-              src={activeItem.imageUrl}
-              alt={activeItem.caption}
-              fill
-              unoptimized
-              sizes="100vw"
-              className="object-cover object-top"
-              priority
-              decoding="async"
-            />
+            <div
+              key={`modal-img-${currentIndex}-${slideNonce}`}
+              className={cn(
+                'absolute inset-0',
+                slideNonce > 0 && (direction === 'next' ? 't-slide-next' : 't-slide-prev')
+              )}
+            >
+              <Image
+                src={activeItem.imageUrl}
+                alt={activeItem.caption}
+                fill
+                unoptimized
+                sizes="100vw"
+                className="object-cover object-top"
+                priority
+                decoding="async"
+              />
+            </div>
 
             {total > 1 && (
               <button
                 type="button"
                 onClick={prevSlide}
-                className="absolute left-3 top-1/2 z-20 flex h-11 w-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-control border border-border-default bg-btn-outline text-btn-outline-fg shadow-card transition-colors duration-150 hover:border-border-hover hover:bg-btn-outline-hover active:bg-btn-outline-active"
+                className="group absolute left-3 top-1/2 z-20 flex h-11 w-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-control border border-border-default bg-btn-outline text-btn-outline-fg shadow-card transition-[background-color,border-color,transform] duration-150 hover:border-border-hover hover:bg-btn-outline-hover active:scale-[0.97] active:bg-btn-outline-active"
                 aria-label={t.showcase.prev}
                 title={t.showcase.prev}
               >
-                <ChevronLeftIcon className="h-5 w-5" />
+                <ChevronLeftIcon className="h-5 w-5 transition-transform duration-150 ease-out group-hover:-translate-x-0.5" />
               </button>
             )}
 
@@ -433,11 +516,11 @@ export function ProjectScreenShowcase({
               <button
                 type="button"
                 onClick={nextSlide}
-                className="absolute right-3 top-1/2 z-20 flex h-11 w-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-control border border-border-default bg-btn-outline text-btn-outline-fg shadow-card transition-colors duration-150 hover:border-border-hover hover:bg-btn-outline-hover active:bg-btn-outline-active"
+                className="group absolute right-3 top-1/2 z-20 flex h-11 w-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-control border border-border-default bg-btn-outline text-btn-outline-fg shadow-card transition-[background-color,border-color,transform] duration-150 hover:border-border-hover hover:bg-btn-outline-hover active:scale-[0.97] active:bg-btn-outline-active"
                 aria-label={t.showcase.next}
                 title={t.showcase.next}
               >
-                <ChevronRightIcon className="h-5 w-5" />
+                <ChevronRightIcon className="h-5 w-5 transition-transform duration-150 ease-out group-hover:translate-x-0.5" />
               </button>
             )}
           </div>

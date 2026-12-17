@@ -27,10 +27,17 @@ const Hero = () => {
             [00]
           </span>
 
-          <div className="min-w-0 lg:border-l lg:border-border-default lg:pl-8">
+          <div className="relative min-w-0 lg:pl-8">
+            <span
+              aria-hidden="true"
+              className="t-swiss-rail absolute inset-y-0 left-0 hidden w-px bg-border-default lg:block"
+            />
             <div className="flex flex-wrap items-center gap-x-3 gap-y-2 font-mono text-metadata uppercase tracking-widest">
               <span className="inline-flex items-center gap-2 text-text-primary">
-                <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden="true" />
+                <span
+                  className="t-status-dot h-1.5 w-1.5 shrink-0 rounded-full bg-accent"
+                  aria-hidden="true"
+                />
                 <span>{t.hero.eyebrowStatus}</span>
               </span>
               <span aria-hidden="true" className="text-text-secondary">
@@ -39,18 +46,23 @@ const Hero = () => {
               <span className="text-text-secondary">{t.hero.eyebrowLocation}</span>
             </div>
 
-            <h1 className="mt-5 font-heading text-hero text-text-primary [text-wrap:balance]">
+            <h1 className="t-hero-settle mt-5 font-heading text-hero text-text-primary [text-wrap:balance]">
               {t.hero.headlineStart}
               <em className="not-italic text-accent">{t.hero.headlineEm}</em>
               {t.hero.headlineEnd}
             </h1>
 
-            <p className="mt-6 max-w-[54ch] text-body-lg text-text-secondary">{t.hero.subtitle}</p>
+            <p className="t-hero-settle t-delay-1 mt-6 max-w-[54ch] text-body-lg text-text-secondary">
+              {t.hero.subtitle}
+            </p>
 
-            <div className="mt-7 flex flex-wrap items-center gap-3">
+            <div className="t-hero-settle t-delay-2 mt-7 flex flex-wrap items-center gap-3">
               <a
                 href="#projetos"
-                className={cn(buttonVariants({ variant: 'primary', size: 'lg' }), 'group')}
+                className={cn(
+                  buttonVariants({ variant: 'primary', size: 'lg' }),
+                  'group w-full sm:w-auto'
+                )}
               >
                 <span>{t.hero.ctaProjects}</span>
                 <ArrowRightIcon className="h-4 w-4 transition-transform duration-150 ease-out group-hover:translate-x-1" />
@@ -60,19 +72,25 @@ const Hero = () => {
                 href={RESUME_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={cn(buttonVariants({ variant: 'outline', size: 'lg' }), 'group')}
+                className={cn(
+                  buttonVariants({ variant: 'outline', size: 'lg' }),
+                  'group w-full sm:w-auto'
+                )}
               >
                 <DocumentIcon className="h-4 w-4 transition-transform duration-150 group-hover:-translate-y-0.5" />
                 <span>{t.hero.ctaResume}</span>
               </a>
 
-              <div className="flex items-center gap-2 sm:ml-2 sm:border-l sm:border-border-default sm:pl-4">
+              <div className="flex w-full items-center gap-2 sm:ml-2 sm:w-auto sm:border-l sm:border-border-default sm:pl-4">
                 <a
                   href={GITHUB_URL}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={t.hero.ariaGithub}
-                  className={cn(buttonVariants({ variant: 'ghost', size: 'sm' }))}
+                  className={cn(
+                    buttonVariants({ variant: 'ghost', size: 'sm' }),
+                    'min-h-11 sm:min-h-0'
+                  )}
                 >
                   <GithubIcon className="h-4 w-4" />
                   <span>GitHub</span>
@@ -82,7 +100,10 @@ const Hero = () => {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={t.hero.ariaLinkedin}
-                  className={cn(buttonVariants({ variant: 'ghost', size: 'sm' }))}
+                  className={cn(
+                    buttonVariants({ variant: 'ghost', size: 'sm' }),
+                    'min-h-11 sm:min-h-0'
+                  )}
                 >
                   <LinkedinIcon className="h-4 w-4" />
                   <span>LinkedIn</span>
@@ -92,7 +113,7 @@ const Hero = () => {
           </div>
         </div>
 
-        <dl className="grid grid-cols-1 divide-y divide-border-default border-t border-border-default sm:grid-cols-2 sm:divide-x sm:divide-y-0 lg:ml-[96px]">
+        <dl className="t-hero-settle t-delay-3 grid grid-cols-1 divide-y divide-border-default border-t border-border-default sm:grid-cols-2 sm:divide-x sm:divide-y-0 lg:ml-[96px]">
           {t.hero.metrics.map((metric) => (
             <div key={metric.sr} className="py-5 sm:py-6 sm:pl-6 sm:first:pl-0 sm:pr-6">
               <dt className="sr-only">{metric.sr}</dt>

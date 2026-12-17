@@ -107,8 +107,13 @@ describe('ProjectScreenShowcase', () => {
     fireEvent.keyDown(document, { key: 'ArrowLeft' });
     expect(screen.getByText('Tela 01 de 03 · Início')).toBeInTheDocument();
 
-    // Fecha com tecla Escape
+    // Fecha com tecla Escape (aguardando transição de saída de 180ms)
     fireEvent.keyDown(document, { key: 'Escape' });
+    // Segundo Escape durante isClosing não quebra o fechamento
+    fireEvent.keyDown(document, { key: 'Escape' });
+    act(() => {
+      vi.advanceTimersByTime(200);
+    });
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   });
 
@@ -120,6 +125,9 @@ describe('ProjectScreenShowcase', () => {
 
     const closeBtn = screen.getByRole('button', { name: /Fechar tela cheia/i });
     fireEvent.click(closeBtn);
+    act(() => {
+      vi.advanceTimersByTime(200);
+    });
 
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   });
@@ -177,7 +185,9 @@ describe('ProjectScreenShowcase', () => {
   describe('acessibilidade do lightbox', () => {
     const openModal = () => {
       const trigger = screen.getByRole('button', { name: /Ampliar tela do projeto/i });
-      trigger.focus();
+      act(() => {
+        trigger.focus();
+      });
       fireEvent.click(trigger);
       return trigger;
     };
@@ -199,6 +209,9 @@ describe('ProjectScreenShowcase', () => {
       expect(document.body.style.overflow).toBe('hidden');
 
       fireEvent.keyDown(document, { key: 'Escape' });
+      act(() => {
+        vi.advanceTimersByTime(200);
+      });
       expect(document.body.style.overflow).toBe('');
     });
 
@@ -211,6 +224,9 @@ describe('ProjectScreenShowcase', () => {
       expect(dialog).toHaveFocus();
 
       fireEvent.keyDown(document, { key: 'Escape' });
+      act(() => {
+        vi.advanceTimersByTime(200);
+      });
 
       expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
       expect(trigger).toHaveFocus();
@@ -250,7 +266,9 @@ describe('ProjectScreenShowcase', () => {
 
       // Simula foco perdido fora do diálogo (ex: clique no backdrop)
       const outside = screen.getByRole('button', { name: /Ampliar tela do projeto/i });
-      outside.focus();
+      act(() => {
+        outside.focus();
+      });
       expect(dialog).not.toContainElement(document.activeElement as HTMLElement);
 
       fireEvent.keyDown(document, { key: 'Tab' });
