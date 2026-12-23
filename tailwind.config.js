@@ -22,10 +22,10 @@ module.exports = {
           'monospace',
         ],
       },
-      /* Escala tipográfica de 5 níveis com peso leve-médio (500) e tracking apertado */
+      /* Escala tipográfica com peso leve-médio (500) e tracking apertado */
       fontSize: {
         hero: [
-          'clamp(2.5rem, 5.2vw, 4rem)',
+          'clamp(2.5rem, 5.5vw, 4.375rem)',
           { lineHeight: '1.02', letterSpacing: '-0.045em', fontWeight: '500' },
         ],
         metric: ['2.125rem', { lineHeight: '1', letterSpacing: '-0.04em', fontWeight: '500' }],
@@ -39,7 +39,8 @@ module.exports = {
         ],
         body: ['1rem', { lineHeight: '1.65' }],
         'body-lg': ['1rem', { lineHeight: '1.65' }],
-        metadata: ['0.75rem', { lineHeight: '1.35', letterSpacing: '0.01em' }],
+        'body-sm': ['0.875rem', { lineHeight: '1.6' }],
+        metadata: ['0.8125rem', { lineHeight: '1.4', letterSpacing: '0.01em' }],
       },
       maxWidth: {
         container: '1152px',
