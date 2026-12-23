@@ -2,7 +2,7 @@
 
 # Tharcio Santos — Portfólio
 
-Portfólio de Tharcio Santos, Desenvolvedor Full Stack Júnior com foco em sistemas, APIs e bancos de dados.
+Portfólio de Tharcio Santos, Desenvolvedor de Software Full Stack com foco em TypeScript, React, Next.js, Node.js e PostgreSQL.
 
 [Ver versão pública atual](https://tharcio-portfolio.vercel.app) · [LinkedIn](https://www.linkedin.com/in/tharcio-santos-dev/) · [Email](mailto:tharciosantos09@gmail.com)
 
@@ -49,7 +49,7 @@ Mais do que uma vitrine, este repositório reúne práticas aplicadas em fronten
 - **SEO técnico:** sitemap com as rotas `/projetos/[slug]` dos cases principais, `robots.txt`, Open Graph, Twitter Card, Schema.org com endereço local (Caeté/MG) e keywords regionais, além de `themeColor` no `viewport` do metadata.
 - **Internacionalização:** dicionários PT/EN sem dependências, com `LanguageProvider`, toggle PT/EN no navbar e persistência em `localStorage`.
 - **Integração contínua:** GitHub Actions validando formatação, lint, tipos, testes com cobertura e build.
-- **Qualidade de código:** Vitest, Testing Library, ESLint, Prettier, Husky e lint-staged, com 110 testes automatizados cobrindo componentes, hooks e dados.
+- **Qualidade de código:** Vitest, Testing Library, ESLint, Prettier, Husky e lint-staged, com 114 testes automatizados cobrindo componentes, hooks e dados.
 
 ### Metas Lighthouse
 
@@ -78,7 +78,7 @@ Sistema completo para controle de equipamentos, ordens de manutenção, respons�
 
 Sistema de help desk Full Stack para abertura, acompanhamento e gerenciamento de chamados internos, com autenticação por credenciais e GitHub, recuperação de senha, controle de acesso por perfil e propriedade dos chamados.
 
-- **Destaques:** Acesso demo com 1-clique (perfis Client e Agent), CRUD paginado de tickets, validação com Zod, rate limiting, 316 testes Vitest em 25 suítes e 55 cenários E2E no Cypress.
+- **Destaques:** Acesso demo com 1-clique (perfis Client e Agent), CRUD paginado de tickets, validação com Zod, rate limiting, 331 testes Vitest em 26 suítes e 55 cenários E2E no Cypress.
 - **Stack:** Next.js, React, JavaScript, Prisma, Supabase, PostgreSQL, NextAuth, Zod, Vitest, Cypress
 - **Links:** [Aplicação](https://helpflow.vercel.app/) · [Código](https://github.com/tharciosantos/helpflow)
 
@@ -162,7 +162,7 @@ Dashboard para consulta de criptomoedas com busca, rotas dinâmicas, renderizaç
 - **Imagens otimizadas:** `next/image` com AVIF/WebP e quality tiers (75 a 95) configurados em `next.config.mjs`; o build não usa `optimizeCss`.
 - **Analytics dinâmico:** o Analytics da Vercel é isolado em um componente client carregado dinamicamente.
 - **Bundle de produção otimizado:** build via **Turbopack** (padrão do Next 16) com imagens em WebP/AVIF e quality tiers configurados (75, 78, 82, 85, 90, 95).
-- **Testes comportamentais:** parte dos 110 testes usa `userEvent` para simular interações mais próximas do uso real.
+- **Testes comportamentais:** parte dos 114 testes usa `userEvent` para simular interações mais próximas do uso real.
 - **CI:** GitHub Actions executa formatação, lint, TypeScript, testes com `test:coverage` e build antes da integração com `main`.
 - **Pre-commit automático:** Husky e lint-staged executam ESLint e Prettier nos arquivos staged.
 

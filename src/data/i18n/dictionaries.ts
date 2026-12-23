@@ -21,12 +21,12 @@ const pt = {
   },
   hero: {
     eyebrowLocation: 'Caeté, MG · BH, região metropolitana e remoto',
-    eyebrowStatus: 'Disponível para estágio ou júnior',
+    eyebrowStatus: 'Desenvolvedor de Software Full Stack',
     headlineStart: 'Desenvolvo sistemas completos, da ',
     headlineEm: 'interface aos dados',
     headlineEnd: '.',
     subtitle:
-      'Construo aplicações web com controle de acesso e testes automatizados. Venho do suporte e manutenção de TI.',
+      'TypeScript, React, Next.js, Node.js e PostgreSQL — aplicações web com controle de acesso, visão operacional e testes automatizados.',
     ctaProjects: 'Explorar projetos',
     ctaResume: 'Baixar currículo',
     ariaGithub: 'GitHub de Tharcio Santos',
@@ -137,12 +137,12 @@ const pt = {
     subtitle:
       'Da manutenção de máquinas à construção de software: a mesma investigação aplicada a sistemas.',
     location: 'Caeté, Minas Gerais',
-    role: 'Desenvolvedor Full Stack Júnior',
+    role: 'Desenvolvedor de Software Full Stack',
     availability:
-      'Disponível para oportunidades presenciais ou híbridas em Belo Horizonte e região metropolitana, ou remotas.',
+      'Aberto a posições Júnior e Estágio · Presencial/híbrido em BH e região metropolitana, ou remoto.',
     bio: [
-      'Comecei na tecnologia pelo suporte e pela manutenção de TI, diagnosticando por que um equipamento falhava antes de trocar qualquer peça. Foi ali que aprendi o que mais faço hoje: investigar o que está errado, descartar hipóteses e corrigir a causa, não o sintoma.',
-      'Hoje curso Análise e Desenvolvimento de Sistemas e direciono essa experiência para o desenvolvimento de software. O que me interessa é a mesma coisa de antes, em escala maior: aplicações funcionais, seguras, organizadas e bem estruturadas, que resolvam um problema real e continuem legíveis em seis meses.',
+      'Minha base técnica vem da manutenção industrial (reforma de cilindros hidráulicos na Komaq), do controle operacional de ordens de serviço no Centro de Controle Operacional (CCO) da EPOS e do suporte técnico de TI. Foi nesse ambiente que consolidei o método que aplico hoje ao software: investigar sintomas, isolar hipóteses e corrigir a causa raiz antes de agir.',
+      'Curso Análise e Desenvolvimento de Sistemas (5º semestre, conclusão em jul/2027) e direciono essa visão operacional para o desenvolvimento de sistemas web com TypeScript, React, Next.js, Node.js e PostgreSQL — focando em segurança, controle de acesso, testes automatizados e código sustentável.',
     ],
     course: 'Análise e Desenvolvimento de Sistemas',
     org: 'Anhanguera',
@@ -157,7 +157,8 @@ const pt = {
   contact: {
     eyebrow: 'Contato',
     title: 'Vamos conversar sobre uma oportunidade',
-    subtitle: 'Aberto a Estágio e Desenvolvedor Full Stack Júnior.',
+    subtitle:
+      'Aberto a posições Júnior e Estágio · Presencial/híbrido em BH e região metropolitana, ou remoto.',
     available: 'Disponível para contratação',
     remote: 'Remoto',
     hybrid: 'Híbrido',
@@ -182,7 +183,7 @@ const pt = {
   },
   footer: {
     name: 'Tharcio Santos',
-    role: 'Desenvolvedor Full Stack Júnior',
+    role: 'Desenvolvedor de Software Full Stack',
     taglineSub: 'Projetos reais, aprendizado contínuo e construção de sistemas web.',
     residence: 'Caeté, MG',
     location: 'presencial ou híbrido em BH e região metropolitana, ou remoto',
@@ -227,12 +228,12 @@ const en: typeof pt = {
   },
   hero: {
     eyebrowLocation: 'Caeté, MG · BH, metropolitan area and remote',
-    eyebrowStatus: 'Open to internship or junior roles',
+    eyebrowStatus: 'Full Stack Software Developer',
     headlineStart: 'I build complete systems, from ',
     headlineEm: 'interface to data',
     headlineEnd: '.',
     subtitle:
-      'I build web apps with access control and automated tests. I come from IT support and maintenance.',
+      'TypeScript, React, Next.js, Node.js, and PostgreSQL — web applications with access control, operational insight, and automated tests.',
     ctaProjects: 'Explore projects',
     ctaResume: 'Download resume',
     ariaGithub: "Tharcio Santos's GitHub",
@@ -342,12 +343,12 @@ const en: typeof pt = {
     subtitle:
       'From maintaining machines to building software: the same investigation applied to systems.',
     location: 'Caeté, Minas Gerais',
-    role: 'Junior Full Stack Developer',
+    role: 'Full Stack Software Developer',
     availability:
-      'Available for on-site or hybrid opportunities in Belo Horizonte and its metropolitan area, or remote roles.',
+      'Open to Junior and Internship roles · On-site/hybrid in BH and metropolitan area, or remote.',
     bio: [
-      'I started in tech through IT support and maintenance, diagnosing why a machine failed before replacing any part. That is where I learned what I do most today: investigate what is actually wrong, rule out hypotheses, and fix the cause rather than the symptom.',
-      'Today I am studying Systems Analysis and Development and directing that experience toward software development. What interests me is the same thing as before, at a larger scale: functional, secure, well-organized, and well-structured applications that solve a real problem and stay readable six months later.',
+      'My technical foundation comes from industrial maintenance (hydraulic cylinder overhaul at Komaq), operational work-order control at EPOS’s Operational Control Center (CCO), and IT technical support. That environment shaped the method I apply to software today: investigate symptoms, rule out hypotheses, and fix the root cause before acting.',
+      'I am studying Systems Analysis and Development (5th semester, graduating Jul/2027) and applying this operational perspective to building web systems with TypeScript, React, Next.js, Node.js, and PostgreSQL — focusing on security, access control, automated testing, and maintainable code.',
     ],
     course: 'Systems Analysis and Development',
     org: 'Anhanguera',
@@ -362,7 +363,8 @@ const en: typeof pt = {
   contact: {
     eyebrow: 'Contact',
     title: "Let's talk about an opportunity",
-    subtitle: 'Open to Internship and Junior Full Stack Developer roles.',
+    subtitle:
+      'Open to Junior and Internship roles · On-site/hybrid in BH and metropolitan area, or remote.',
     available: 'Available for hire',
     remote: 'Remote',
     hybrid: 'Hybrid',
@@ -387,7 +389,7 @@ const en: typeof pt = {
   },
   footer: {
     name: 'Tharcio Santos',
-    role: 'Junior Full Stack Developer',
+    role: 'Full Stack Software Developer',
     taglineSub: 'Real projects, continuous learning, and web system development.',
     residence: 'Caeté, MG, Brazil',
     location: 'on-site or hybrid in BH and metropolitan area, or remote',

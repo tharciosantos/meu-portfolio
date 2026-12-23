@@ -21,7 +21,9 @@ describe('Contact', () => {
     ).toBeInTheDocument();
     expect(screen.getByText('Disponível para contratação')).toBeInTheDocument();
     expect(
-      screen.getByText('Aberto a Estágio e Desenvolvedor Full Stack Júnior.')
+      screen.getByText(
+        'Aberto a posições Júnior e Estágio · Presencial/híbrido em BH e região metropolitana, ou remoto.'
+      )
     ).toBeInTheDocument();
     expect(screen.getByText('Remoto')).toBeInTheDocument();
     expect(screen.getByText('Híbrido')).toBeInTheDocument();

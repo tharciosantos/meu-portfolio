@@ -60,7 +60,9 @@ describe('conteúdo principal do redesign', () => {
       })
     ).toBeInTheDocument();
     expect(
-      screen.getByText(/Construo aplicações web com controle de acesso e testes automatizados/i)
+      screen.getByText(
+        /TypeScript, React, Next\.js, Node\.js e PostgreSQL — aplicações web com controle de acesso/i
+      )
     ).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /Explorar projetos/i })).toHaveAttribute(
       'href',
@@ -120,7 +122,7 @@ describe('conteúdo principal do redesign', () => {
     expect(screen.getByText('Caeté, Minas Gerais')).toBeInTheDocument();
     expect(
       screen.getByText(
-        /Disponível para oportunidades presenciais ou híbridas em Belo Horizonte e região metropolitana/
+        /Aberto a posições Júnior e Estágio · Presencial\/híbrido em BH e região metropolitana/
       )
     ).toBeInTheDocument();
     expect(
@@ -150,7 +152,7 @@ describe('conteúdo principal do redesign', () => {
 
     const footer = within(screen.getByRole('contentinfo'));
     expect(footer.getByText('Tharcio Santos')).toBeInTheDocument();
-    expect(footer.getByText('Desenvolvedor Full Stack Júnior')).toBeInTheDocument();
+    expect(footer.getByText('Desenvolvedor de Software Full Stack')).toBeInTheDocument();
     expect(
       footer.getByText('Projetos reais, aprendizado contínuo e construção de sistemas web.')
     ).toBeInTheDocument();

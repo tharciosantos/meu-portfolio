@@ -28,9 +28,9 @@ const personJsonLd = {
   '@id': `${SITE_URL}/#person`,
   name: 'Tharcio Santos',
   url: SITE_URL,
-  jobTitle: 'Desenvolvedor Full Stack',
+  jobTitle: 'Desenvolvedor de Software Full Stack',
   description:
-    'Estudante de ADS e desenvolvedor Full Stack Júnior, com projetos próprios em sistemas, APIs e bancos de dados, com foco em segurança, usabilidade e boas práticas.',
+    'Desenvolvedor de Software Full Stack e estudante de ADS, com projetos próprios em sistemas, APIs e bancos de dados, com foco em segurança, usabilidade e testes automatizados.',
   image: `${SITE_URL}/images/profile.webp`,
   sameAs: [GITHUB_URL, LINKEDIN_URL],
   address: localAddress,
