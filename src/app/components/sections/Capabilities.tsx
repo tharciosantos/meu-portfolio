@@ -32,9 +32,7 @@ const Capabilities = () => {
 
               <h3 className="mt-2 font-heading text-subsection text-text-primary">{item.title}</h3>
 
-              <p className="mt-1.5 text-metadata leading-relaxed text-text-secondary">
-                {item.description}
-              </p>
+              <p className="mt-2 text-body-sm text-text-secondary">{item.description}</p>
 
               <ul
                 className="mt-3 flex flex-wrap gap-1"
@@ -50,7 +48,15 @@ const Capabilities = () => {
               {item.usedIn.length > 0 && (
                 <p className="mt-auto pt-3 font-mono text-metadata text-text-secondary">
                   <span className="text-text-primary">{t.capabilities.projectsLabel}</span>{' '}
-                  {item.usedIn.join(' · ')}
+                  {item.usedIn.map((projectName, projectIdx) => (
+                    <span key={projectName}>
+                      <span className="whitespace-nowrap">
+                        {projectName}
+                        {projectIdx < item.usedIn.length - 1 ? ',' : ''}
+                      </span>
+                      {projectIdx < item.usedIn.length - 1 ? ' ' : ''}
+                    </span>
+                  ))}
                 </p>
               )}
             </article>

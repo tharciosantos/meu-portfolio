@@ -116,7 +116,7 @@ export function MobileNav({ links, activeSection = '' }: MobileNavProps) {
         aria-expanded={isOpen}
         aria-controls={MOBILE_MENU_ID}
         className={cn(
-          'relative z-[60] inline-flex h-10 w-10 items-center justify-center rounded-control border transition-colors duration-150 sm:h-9 sm:w-9',
+          'relative z-[60] inline-flex h-11 w-11 items-center justify-center rounded-control border transition-colors duration-150 sm:h-9 sm:w-9',
           isOpen
             ? 'border-accent-border bg-accent-subtle text-accent-on-subtle'
             : 'border-border-default bg-btn-outline text-btn-outline-fg hover:border-border-hover hover:bg-btn-outline-hover active:bg-btn-outline-active'

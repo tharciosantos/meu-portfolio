@@ -25,9 +25,7 @@ const Process = () => {
                 0{idx + 1}
               </span>
               <h3 className="mt-2 font-heading text-subsection text-text-primary">{item.step}</h3>
-              <p className="mt-1.5 text-metadata leading-relaxed text-text-secondary">
-                {item.detail}
-              </p>
+              <p className="mt-2 text-body-sm text-text-secondary">{item.detail}</p>
             </li>
           ))}
         </ol>

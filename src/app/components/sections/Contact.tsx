@@ -2,7 +2,6 @@
 
 import Section from '../ui/Section';
 import { SectionHeader } from '../ui/SectionHeader';
-import { Pill } from '../ui/Pill';
 import { CopyEmailButton } from '../ui/CopyEmailButton';
 import { ArrowRightIcon, MailIcon } from '../ui/Icons';
 import {
@@ -72,25 +71,20 @@ const Contact = () => {
         <SectionHeader index="05" title={t.contact.title} subtitle={t.contact.subtitle} />
 
         <div className="lg:pl-[96px]">
-          {/* Disponibilidade — uma linha no desktop: status à esquerda, modalidades à direita */}
-          <div className="flex flex-col gap-3 border-y border-border-default py-4 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
-            <span className="inline-flex shrink-0 items-center gap-2 font-mono text-metadata uppercase tracking-wider text-text-primary">
+          {/* Disponibilidade — uma linha no desktop: status à esquerda, modalidades em tipografia estruturada */}
+          <div className="flex flex-col gap-2.5 border-y border-border-default py-4 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+            <span className="inline-flex shrink-0 items-center gap-2 font-mono text-metadata font-medium text-text-primary">
               <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden="true" />
               {t.contact.available}
             </span>
-            <ul className="flex flex-wrap items-center gap-2">
-              <li>
-                <Pill>{t.contact.onsite}</Pill>
-              </li>
-              <li>
-                <Pill>{t.contact.remote}</Pill>
-              </li>
-              <li>
-                <Pill>{t.contact.hybrid}</Pill>
-              </li>
-              <li>
-                <Pill>{t.contact.immediateStart}</Pill>
-              </li>
+            <ul className="flex flex-wrap items-center gap-x-2.5 gap-y-1 font-mono text-metadata text-text-secondary">
+              <li>{t.contact.onsite}</li>
+              <li aria-hidden="true">·</li>
+              <li>{t.contact.remote}</li>
+              <li aria-hidden="true">·</li>
+              <li>{t.contact.hybrid}</li>
+              <li aria-hidden="true">·</li>
+              <li>{t.contact.immediateStart}</li>
             </ul>
           </div>
 
