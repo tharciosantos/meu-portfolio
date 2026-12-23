@@ -46,8 +46,6 @@ export function ProjectScreenShowcase({
   const [currentIndex, setCurrentIndex] = useState(0);
   const [direction, setDirection] = useState<'next' | 'prev'>('next');
   const [slideNonce, setSlideNonce] = useState(0);
-  const [isPaused, setIsPaused] = useState(false);
-  const [isFocusWithin, setIsFocusWithin] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isClosing, setIsClosing] = useState(false);
 
@@ -145,16 +143,6 @@ export function ProjectScreenShowcase({
   };
 
   useEffect(() => {
-    if (total <= 1 || isPaused || isFocusWithin || isModalOpen) return;
-
-    const interval = setInterval(() => {
-      nextSlide();
-    }, 3800);
-
-    return () => clearInterval(interval);
-  }, [total, isPaused, isFocusWithin, isModalOpen, nextSlide]);
-
-  useEffect(() => {
     if (!isModalOpen) return;
 
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -234,14 +222,6 @@ export function ProjectScreenShowcase({
     <>
       <div
         className="group/showcase relative flex w-full min-w-0 touch-pan-y flex-col overflow-hidden rounded-card border border-border-default bg-surface-card shadow-card"
-        onMouseEnter={() => setIsPaused(true)}
-        onMouseLeave={() => setIsPaused(false)}
-        onFocusCapture={() => setIsFocusWithin(true)}
-        onBlurCapture={(e) => {
-          if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
-            setIsFocusWithin(false);
-          }
-        }}
         onTouchStart={handleTouchStart}
         onTouchMove={handleTouchMove}
         onTouchEnd={handleTouchEnd}
@@ -249,30 +229,23 @@ export function ProjectScreenShowcase({
         aria-roledescription="carousel"
         aria-label={t.showcase.carouselAria.replace('{title}', title)}
       >
-        {/* Barra Superior estilo janela de navegador */}
+        {/* Barra Superior do Showcase */}
         <div className="flex min-w-0 flex-nowrap items-center justify-between gap-2 border-b border-border-default bg-surface-subtle px-3 py-2 sm:px-4">
-          <div className="flex min-w-0 items-center gap-2.5">
-            <div aria-hidden="true" className="hidden items-center gap-1.5 sm:flex">
-              <span className="h-2 w-2 rounded-full bg-border-hover" />
-              <span className="h-2 w-2 rounded-full bg-border-hover" />
-              <span className="h-2 w-2 rounded-full bg-border-hover" />
-            </div>
-            <div className="flex min-w-0 items-center gap-2 font-mono text-metadata">
-              <span className="hidden shrink-0 uppercase tracking-wider text-text-primary sm:inline">
-                {t.showcase.screensLabel}
-              </span>
-              <span className="hidden text-text-secondary sm:inline" aria-hidden="true">
-                ·
-              </span>
-              <span className="hidden shrink-0 text-text-secondary sm:inline">
-                {t.showcase.counter
-                  .replace('{current}', String(currentIndex + 1))
-                  .replace('{total}', String(total))}
-              </span>
-              <span className="shrink-0 text-text-secondary sm:hidden" aria-hidden="true">
-                {`0${currentIndex + 1} / 0${total}`}
-              </span>
-            </div>
+          <div className="flex min-w-0 items-center gap-2 font-mono text-metadata">
+            <span className="hidden shrink-0 font-medium text-text-primary sm:inline">
+              {t.showcase.screensLabel}
+            </span>
+            <span className="hidden text-text-secondary sm:inline" aria-hidden="true">
+              ·
+            </span>
+            <span className="hidden shrink-0 text-text-secondary sm:inline">
+              {t.showcase.counter
+                .replace('{current}', String(currentIndex + 1))
+                .replace('{total}', String(total))}
+            </span>
+            <span className="shrink-0 text-text-secondary sm:hidden" aria-hidden="true">
+              {`0${currentIndex + 1} / 0${total}`}
+            </span>
           </div>
 
           <div className="flex shrink-0 items-center gap-3">
@@ -313,16 +286,6 @@ export function ProjectScreenShowcase({
                   aria-current={isCurrent}
                 >
                   <span>{item.label}</span>
-                  {isCurrent && (
-                    <span
-                      key={`${currentIndex}-${slideNonce}`}
-                      aria-hidden="true"
-                      className={cn(
-                        't-autoplay-bar pointer-events-none absolute inset-x-0 bottom-0 h-[1.5px] bg-accent',
-                        (isPaused || isFocusWithin || isModalOpen) && 't-autoplay-paused'
-                      )}
-                    />
-                  )}
                 </button>
               );
             })}

@@ -78,14 +78,15 @@ Todas as cores vivem como variáveis CSS em `src/app/globals.css` e são exposta
 
 ### 3.2 Escala Tipográfica (`tailwind.config.js`)
 
-| Nível               | Classe                       | Tamanho                         | Line Height | Letter Spacing | Peso          |
-| ------------------- | ---------------------------- | ------------------------------- | ----------- | -------------- | ------------- |
-| Hero                | `text-hero`                  | `clamp(2.5rem, 5.2vw, 4rem)`    | `1.02`      | `-0.045em`     | `500`         |
-| Métrica             | `text-metric`                | `2.125rem`                      | `1`         | `-0.04em`      | `500`         |
-| Título de Seção     | `text-section-title`         | `clamp(1.625rem, 3vw, 2.25rem)` | `1.16`      | `-0.025em`     | `500`         |
-| Subseção            | `text-subsection`            | `1.25rem`                       | `1.3`       | `-0.015em`     | `500`         |
-| Corpo / Corpo Longo | `text-body` / `text-body-lg` | `1rem`                          | `1.65`      | —              | `400`         |
-| Metadado            | `text-metadata`              | `0.75rem`                       | `1.35`      | `0.01em`       | `400` / `500` |
+| Nível               | Classe                       | Tamanho                          | Line Height | Letter Spacing | Peso          |
+| ------------------- | ---------------------------- | -------------------------------- | ----------- | -------------- | ------------- |
+| Hero                | `text-hero`                  | `clamp(2.5rem, 5.5vw, 4.375rem)` | `1.02`      | `-0.045em`     | `500`         |
+| Métrica             | `text-metric`                | `2.125rem`                       | `1`         | `-0.04em`      | `500`         |
+| Título de Seção     | `text-section-title`         | `clamp(1.625rem, 3vw, 2.25rem)`  | `1.16`      | `-0.025em`     | `500`         |
+| Subseção            | `text-subsection`            | `1.25rem`                        | `1.3`       | `-0.015em`     | `500`         |
+| Corpo / Corpo Longo | `text-body` / `text-body-lg` | `1rem`                           | `1.65`      | —              | `400`         |
+| Corpo Compacto      | `text-body-sm`               | `0.875rem`                       | `1.6`       | —              | `400`         |
+| Metadado            | `text-metadata`              | `0.8125rem`                      | `1.4`       | `0.01em`       | `400` / `500` |
 
 ### 3.3 Regras Tipográficas
 
@@ -144,9 +145,9 @@ Raios intencionalmente secos e precisos para reforçar estética de documentaç�
 - **`Metric` (`src/app/components/ui/Metric.tsx`):**
   - Valor em `font-heading text-metric` + descrição curta em `font-mono text-metadata`.
 - **`ProjectScreenShowcase` (`src/app/components/ui/ProjectScreenShowcase.tsx`):**
-  - Moldura de janela com `aspect-[1920/909]`, barra superior em uma linha no mobile (`01 / 05` + botão `Ampliar`), abas de tela com `flex-wrap` (sem recorte horizontal em `390px`), setas `<`/`>` visíveis em repouso (`opacity-85 sm:opacity-70`), legenda com quebra natural no mobile (`whitespace-normal sm:truncate`) e lightbox modal com focus trap.
+  - Moldura editorial com `aspect-[1920/909]`, barra superior limpa sem ornamentos decorativos (`01 / 05` + botão `Ampliar`), abas de tela com `flex-wrap` (sem recorte horizontal em `390px`), navegação manual por abas/setas/teclado/swipe (sem autoplay interferindo na leitura), setas `<`/`>` visíveis em repouso (`opacity-85 sm:opacity-70`), legenda com quebra natural no mobile (`whitespace-normal sm:truncate`) e lightbox modal com focus trap.
 - **`NavbarClient`, `LanguageSwitcher`, `ThemeSwitcher`, `BackToTop`, `NotFoundContent`:**
-  - Controles de barra superior mantêm altura uniforme (`h-9`), com resposta visual tangível no hover (`scale-[1.04]`, `rotate-12`, sublinhado `scale-x-100`, ou translação de ícone).
+  - Controles de barra superior mantêm altura uniforme (`h-11` no mobile para alvos de toque de `44px`, `sm:h-9` no desktop), com resposta visual tangível no hover (`rotate-12`, sublinhado `scale-x-100`, ou translação de ícone). `BackToTop` fica restrito a `sm:flex` para não sobrepor texto em telas de `390px`.
 
 ---
 

@@ -6,6 +6,7 @@ import { getProjects, type Project } from '@/data/projects';
 import { GITHUB_URL } from '@/data/constants';
 import Section from '../ui/Section';
 import { SectionHeader } from '../ui/SectionHeader';
+import { buttonVariants } from '../ui/Button';
 import { Pill } from '../ui/Pill';
 import { GithubIcon, ArrowRightIcon } from '../ui/Icons';
 import { cn } from '@/lib/utils';
@@ -81,7 +82,7 @@ const Projects = () => {
                 </div>
 
                 <div className={cn('min-w-0', idx % 2 === 1 && 'lg:order-1')}>
-                  <span className="inline-flex items-center gap-1.5 font-mono text-metadata uppercase tracking-widest text-text-secondary">
+                  <span className="inline-flex items-center gap-1.5 font-mono text-metadata text-text-secondary">
                     <span
                       className={cn(
                         'h-1.5 w-1.5 shrink-0 rounded-full',
@@ -92,7 +93,7 @@ const Projects = () => {
                     {project.status === 'production' ? t.tabs.published : t.tabs.demoProject}
                   </span>
 
-                  <h3 className="mt-3 font-heading text-subsection text-text-primary">
+                  <h3 className="mt-2 font-heading text-subsection text-text-primary">
                     <Link
                       href={`/projetos/${project.slug}`}
                       className="relative inline-flex min-h-11 items-center transition-colors duration-150 after:absolute after:bottom-2 after:left-0 after:h-px after:w-full after:origin-left after:scale-x-0 after:bg-accent after:transition-transform after:duration-150 hover:text-accent hover:after:scale-x-100"
@@ -105,19 +106,28 @@ const Projects = () => {
                     {project.description}
                   </p>
 
+                  {project.metrics && project.metrics.length > 0 && (
+                    <p className="mt-3 border-l-2 border-accent-border pl-3 font-mono text-metadata font-medium text-text-primary">
+                      {project.metrics.join(' · ')}
+                    </p>
+                  )}
+
                   <div className="mt-4 flex flex-wrap gap-1.5">
                     {project.tags.map((tag) => (
                       <Pill key={tag}>{tag}</Pill>
                     ))}
                   </div>
 
-                  <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3">
+                  <div className="mt-6 flex flex-wrap items-center gap-3">
                     {project.demoUrl && (
                       <a
                         href={project.demoUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="group inline-flex min-h-11 items-center gap-1.5 font-mono text-metadata font-medium text-accent transition-colors duration-150 hover:text-accent-hover hover:underline"
+                        className={cn(
+                          buttonVariants({ variant: 'primary', size: 'sm' }),
+                          'group min-h-11 sm:min-h-9'
+                        )}
                       >
                         <span>{project.demoLabel ?? t.projects.demoDefault}</span>
                         <ArrowRightIcon
@@ -128,7 +138,10 @@ const Projects = () => {
                     )}
                     <Link
                       href={`/projetos/${project.slug}`}
-                      className="group inline-flex min-h-11 items-center gap-1.5 font-mono text-metadata font-medium text-text-primary transition-colors duration-150 hover:text-accent hover:underline"
+                      className={cn(
+                        buttonVariants({ variant: 'outline', size: 'sm' }),
+                        'group min-h-11 sm:min-h-9'
+                      )}
                     >
                       <span>{t.projects.viewCase}</span>
                       <ArrowRightIcon
@@ -141,7 +154,7 @@ const Projects = () => {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={t.projects.ariaViewCode.replace('{name}', project.shortTitle)}
-                      className="group inline-flex min-h-11 items-center gap-1.5 font-mono text-metadata text-text-secondary transition-colors duration-150 hover:text-accent"
+                      className="group inline-flex min-h-11 items-center gap-1.5 px-1 font-mono text-metadata text-text-secondary transition-colors duration-150 hover:text-accent sm:min-h-9"
                     >
                       <GithubIcon
                         className="h-3.5 w-3.5 transition-transform duration-150 ease-out group-hover:-translate-y-0.5"
@@ -162,7 +175,7 @@ const Projects = () => {
                 <h3 className="font-heading text-subsection text-text-primary">
                   {t.projects.othersTitle}
                 </h3>
-                <p className="mt-1.5 text-metadata text-text-secondary">
+                <p className="mt-1.5 text-body-sm text-text-secondary">
                   {t.projects.othersSubtitle}
                 </p>
               </div>

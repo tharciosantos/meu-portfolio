@@ -6,7 +6,16 @@ const customTwMerge = extendTailwindMerge({
     classGroups: {
       'font-size': [
         {
-          text: ['hero', 'metric', 'section-title', 'subsection', 'body', 'body-lg', 'metadata'],
+          text: [
+            'hero',
+            'metric',
+            'section-title',
+            'subsection',
+            'body',
+            'body-lg',
+            'body-sm',
+            'metadata',
+          ],
         },
       ],
     },

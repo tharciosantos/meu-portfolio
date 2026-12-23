@@ -31,7 +31,7 @@ const BackToTop = () => {
       tabIndex={visible ? 0 : -1}
       data-visible={visible ? 'true' : 'false'}
       className={cn(
-        't-back-to-top group fixed bottom-5 right-5 z-50 flex h-11 w-11 items-center justify-center rounded-control border border-border-default bg-btn-outline text-text-secondary shadow-card hover-lift-md hover:border-border-hover hover:bg-btn-outline-hover hover:text-text-primary active:scale-[0.97] active:bg-btn-outline-active sm:bottom-6 sm:right-6 sm:h-10 sm:w-10',
+        't-back-to-top group fixed bottom-6 right-6 z-50 hidden h-10 w-10 items-center justify-center rounded-control border border-border-default bg-btn-outline text-text-secondary shadow-card hover-lift-md hover:border-border-hover hover:bg-btn-outline-hover hover:text-text-primary active:scale-[0.97] active:bg-btn-outline-active sm:flex',
         !visible && 'invisible'
       )}
     >

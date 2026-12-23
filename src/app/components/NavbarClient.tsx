@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { type MouseEvent, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { type NavLink, navLinks, SECTION_IDS, sectionIdFromHref } from '@/data/constants';
@@ -26,7 +26,7 @@ export function NavbarClient() {
   const { t } = useLanguage();
   const pathname = usePathname();
   const navRef = useRef<HTMLElement | null>(null);
-  const activeSection = useActiveSection(NAV_SECTION_IDS);
+  const activeSection = useActiveSection(NAV_SECTION_IDS, pathname);
   const mainLinks = navLinks.filter((link) => link.cta !== true);
   const ctaLink = navLinks.find((link) => link.cta === true);
   const isCtaActive = ctaLink
@@ -54,6 +54,36 @@ export function NavbarClient() {
     return () => observer.disconnect();
   }, []);
 
+  const handleBrandClick = (event: MouseEvent<HTMLAnchorElement>) => {
+    if (
+      event.defaultPrevented ||
+      event.button !== 0 ||
+      event.metaKey ||
+      event.ctrlKey ||
+      event.shiftKey ||
+      event.altKey
+    ) {
+      return;
+    }
+
+    if (pathname !== '/') return;
+
+    event.preventDefault();
+
+    if (window.location.hash) {
+      window.history.replaceState(null, '', '/');
+    }
+
+    const prefersReducedMotion =
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    window.scrollTo({
+      top: 0,
+      behavior: prefersReducedMotion ? 'auto' : 'smooth',
+    });
+  };
+
   return (
     <nav
       ref={navRef}
@@ -64,11 +94,12 @@ export function NavbarClient() {
       <div className="relative z-10 mx-auto flex max-w-container items-center justify-between gap-2 sm:gap-4">
         <Link
           href="/"
-          className="group -my-2 inline-flex min-h-11 items-center font-mono text-body font-medium tracking-tight text-text-primary hover:text-accent"
+          onClick={handleBrandClick}
+          className="group -my-2 inline-flex min-h-11 items-center font-heading text-lg font-semibold tracking-tight text-text-primary hover:text-accent"
           aria-label={t.nav.backHome}
         >
           <span className="inline-block transition-transform duration-150 group-hover:translate-x-0.5">
-            Tharcio<span className="text-text-secondary">.dev</span>
+            Tharcio<span className="font-mono font-normal text-text-secondary">.dev</span>
           </span>
         </Link>
 

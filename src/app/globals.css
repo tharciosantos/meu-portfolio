@@ -169,18 +169,6 @@
     }
   }
 
-  @keyframes t-status-pulse {
-    0% {
-      transform: scale(1);
-      opacity: 0.45;
-    }
-    70%,
-    100% {
-      transform: scale(2.4);
-      opacity: 0;
-    }
-  }
-
   @keyframes t-icon-pop {
     from {
       opacity: 0;
@@ -234,15 +222,6 @@
     }
   }
 
-  @keyframes t-autoplay-progress {
-    from {
-      transform: scaleX(0);
-    }
-    to {
-      transform: scaleX(1);
-    }
-  }
-
   @keyframes t-theme-icon {
     from {
       opacity: 0;
@@ -279,20 +258,13 @@
 
     .t-hero-settle,
     .t-swiss-rail,
-    .t-status-dot::after,
     .t-icon,
     .t-check path,
     .t-text,
     .t-slide-next,
     .t-slide-prev,
-    .t-autoplay-bar,
     .t-theme-icon {
       animation: none !important;
-    }
-
-    .t-status-dot::after,
-    .t-autoplay-bar {
-      opacity: 0 !important;
     }
 
     .t-modal-overlay,
@@ -383,20 +355,6 @@
     animation: t-swiss-rail 360ms var(--t-ease-out) both;
   }
 
-  .t-status-dot {
-    position: relative;
-  }
-
-  .t-status-dot::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: 9999px;
-    background-color: var(--accent);
-    animation: t-status-pulse 2.4s ease-out infinite;
-    pointer-events: none;
-  }
-
   .t-icon {
     animation: t-icon-pop var(--t-duration-fast) var(--t-ease-out) both;
   }
@@ -425,17 +383,6 @@
 
   .t-slide-prev {
     animation: t-slide-prev var(--t-duration-base) var(--t-ease-out) both;
-  }
-
-  .t-autoplay-bar {
-    transform-origin: left;
-    animation: t-autoplay-progress 3800ms linear forwards;
-  }
-
-  .t-autoplay-paused,
-  .group\/showcase:hover .t-autoplay-bar,
-  .group\/showcase:focus-within .t-autoplay-bar {
-    animation-play-state: paused;
   }
 
   .t-hover-zoom {

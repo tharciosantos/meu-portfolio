@@ -56,39 +56,16 @@ describe('ProjectScreenShowcase', () => {
     expect(screen.getByText('Tela 01 de 03')).toBeInTheDocument();
   });
 
-  it('avança automaticamente com o timer de auto-play', () => {
+  it('não avança automaticamente sem interação do usuário', () => {
     render(<ProjectScreenShowcase screens={mockScreens} title="HelpFlow" />);
 
     expect(screen.getByText('Tela 01 de 03')).toBeInTheDocument();
 
     act(() => {
-      vi.advanceTimersByTime(4000);
+      vi.advanceTimersByTime(10000);
     });
 
-    expect(screen.getByText('Tela 02 de 03')).toBeInTheDocument();
-  });
-
-  it('pausa o auto-play ao passar o mouse por cima e retoma ao sair', () => {
-    render(<ProjectScreenShowcase screens={mockScreens} title="HelpFlow" />);
-
-    const container = screen.getByRole('region');
-    fireEvent.mouseEnter(container);
-
-    act(() => {
-      vi.advanceTimersByTime(4000);
-    });
-
-    // Não deve ter avançado enquanto pausado
     expect(screen.getByText('Tela 01 de 03')).toBeInTheDocument();
-
-    fireEvent.mouseLeave(container);
-
-    act(() => {
-      vi.advanceTimersByTime(4000);
-    });
-
-    // Deve avançar após o mouse sair
-    expect(screen.getByText('Tela 02 de 03')).toBeInTheDocument();
   });
 
   it('abre o modal de ampliação em tela cheia e permite fechar com o botão e com a tecla ESC', () => {

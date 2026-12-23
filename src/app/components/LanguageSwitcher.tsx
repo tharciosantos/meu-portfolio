@@ -17,32 +17,14 @@ const options: { value: Language; label: string }[] = [
 export const LanguageSwitcher = () => {
   const mounted = useSyncExternalStore(subscribe, getClientSnapshot, getServerSnapshot);
   const { language, setLanguage } = useLanguage();
-
-  if (!mounted) {
-    return (
-      <div
-        aria-hidden="true"
-        className="inline-grid h-10 shrink-0 grid-cols-2 items-center rounded-control border border-border-default bg-btn-outline p-1 sm:h-9"
-      >
-        {options.map((option) => (
-          <span
-            key={option.value}
-            className="invisible inline-flex h-8 min-w-7 items-center justify-center rounded-control border border-transparent px-2 font-mono text-metadata font-medium sm:h-7"
-          >
-            {option.label}
-          </span>
-        ))}
-      </div>
-    );
-  }
-
-  const activeIndex = options.findIndex((option) => option.value === language);
+  const activeLanguage: Language = mounted ? language : 'pt';
+  const activeIndex = options.findIndex((option) => option.value === activeLanguage);
 
   return (
     <div
       role="group"
       aria-label="Idioma / Language"
-      className="relative inline-grid h-10 shrink-0 grid-cols-2 items-center rounded-control border border-border-default bg-btn-outline p-1 sm:h-9"
+      className="relative inline-grid h-11 shrink-0 grid-cols-2 items-center rounded-control border border-border-default bg-btn-outline p-1 sm:h-9"
     >
       <span
         aria-hidden="true"
@@ -52,7 +34,7 @@ export const LanguageSwitcher = () => {
         )}
       />
       {options.map((option) => {
-        const isActive = language === option.value;
+        const isActive = activeLanguage === option.value;
         return (
           <button
             key={option.value}
@@ -60,7 +42,7 @@ export const LanguageSwitcher = () => {
             onClick={() => setLanguage(option.value)}
             aria-pressed={isActive}
             className={cn(
-              'relative z-10 inline-flex h-8 min-w-7 cursor-pointer items-center justify-center rounded-control border border-transparent px-2 font-mono text-metadata font-medium transition-[background-color,border-color,color,transform] duration-150 active:scale-[0.97] sm:h-7',
+              'relative z-10 inline-flex h-9 min-w-9 cursor-pointer items-center justify-center rounded-control border border-transparent px-2 font-mono text-metadata font-medium transition-[background-color,border-color,color,transform] duration-150 active:scale-[0.97] sm:h-7 sm:min-w-7',
               isActive
                 ? 'text-accent-on-subtle'
                 : 'text-text-secondary hover:bg-btn-ghost-hover hover:text-text-primary'

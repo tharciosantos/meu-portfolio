@@ -95,13 +95,27 @@ export function ProjectCaseStudy({ slug }: ProjectCaseStudyProps) {
             </a>
           </div>
 
-          {/* Indicadores técnicos e tags de stack compactas */}
-          <div className="mt-6 flex flex-wrap items-center gap-1.5">
-            {project.metrics?.map((metric) => (
-              <Pill key={metric} className="bg-surface-subtle py-1 text-text-primary">
-                {metric}
-              </Pill>
-            ))}
+          {/* Faixa de métricas técnicas separada das tags de stack */}
+          {project.metrics && project.metrics.length > 0 && (
+            <ul
+              aria-label={t.tabs.metrics}
+              className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1.5 border-y border-border-default py-3 font-mono text-metadata font-medium text-text-primary"
+            >
+              {project.metrics.map((metric, idx) => (
+                <li key={metric} className="inline-flex items-center gap-3">
+                  {idx > 0 && (
+                    <span aria-hidden="true" className="text-text-secondary">
+                      ·
+                    </span>
+                  )}
+                  <span>{metric}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+
+          {/* Tags de stack */}
+          <div className="mt-4 flex flex-wrap items-center gap-1.5">
             {project.tags.map((tag) => (
               <Pill key={tag}>{tag}</Pill>
             ))}

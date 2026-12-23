@@ -19,9 +19,7 @@ function ExperienceEntry({ item }: { item: ExperienciaAnterior }) {
         <h4 className="font-heading text-body font-medium leading-snug text-balance text-text-primary">
           {item.role} · {item.org}
         </h4>
-        <p className="mt-0.5 max-w-[60ch] text-metadata leading-relaxed text-text-secondary">
-          {item.summary}
-        </p>
+        <p className="mt-1 max-w-[60ch] text-body-sm text-text-secondary">{item.summary}</p>
       </div>
     </div>
   );
