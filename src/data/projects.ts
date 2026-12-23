@@ -129,7 +129,7 @@ export const projects: Project[] = [
     decision:
       'Separar acessos com roles CLIENT/AGENT e centralizar validação com Zod e persistência com Prisma.',
     outcome:
-      'Plataforma publicada em produção com autenticação multi-provedor, autorização RBAC (Client/Agent), isolamento entre empresas e cobertura de 316 testes Vitest em 25 suítes mais 55 cenários E2E no Cypress.',
+      'Plataforma publicada em produção com autenticação multi-provedor, autorização RBAC (Client/Agent), isolamento entre empresas e cobertura de 331 testes Vitest em 26 suítes mais 55 cenários E2E no Cypress.',
     technicalHighlight:
       'Autorização RBAC (Client/Agent) com NextAuth e JWT, validações centralizadas com Zod e persistência relacional com Prisma ORM.',
     evidence: [
@@ -137,7 +137,7 @@ export const projects: Project[] = [
       'Controle de acesso por perfil, isolamento entre empresas e propriedade de chamados',
       'Acesso de demonstração com 1-clique (visões Client e Agent)',
       'CRUD paginado de tickets com status e prioridades',
-      '316 testes Vitest em 25 suítes + 55 cenários E2E no Cypress',
+      '331 testes Vitest em 26 suítes + 55 cenários E2E no Cypress',
     ],
     demoNote:
       'Inclui simulador interativo na tela inicial e acesso demo com 1-clique para Solicitante e Agente.',
@@ -335,7 +335,7 @@ export const projectsEn: Project[] = [
     decision:
       'Separating access with CLIENT/AGENT roles and centralizing validation with Zod and persistence with Prisma.',
     outcome:
-      'Live in production with multi-provider authentication, RBAC authorization (Client/Agent), tenant isolation, and 316 Vitest tests across 25 suites plus 55 Cypress E2E scenarios.',
+      'Live in production with multi-provider authentication, RBAC authorization (Client/Agent), tenant isolation, and 331 Vitest tests across 26 suites plus 55 Cypress E2E scenarios.',
     technicalHighlight:
       'RBAC authorization (Client/Agent) with NextAuth and JWT, centralized validation with Zod, and relational persistence with Prisma ORM.',
     evidence: [
@@ -343,7 +343,7 @@ export const projectsEn: Project[] = [
       'Access control by role, tenant isolation, and ticket ownership',
       '1-click demo access (Client and Agent views)',
       'Paginated ticket CRUD with status and priorities',
-      '316 Vitest tests in 25 suites + 55 Cypress E2E scenarios',
+      '331 Vitest tests in 26 suites + 55 Cypress E2E scenarios',
     ],
     demoNote:
       'Includes an interactive simulator on the home screen and 1-click demo access for Requester and Agent.',
