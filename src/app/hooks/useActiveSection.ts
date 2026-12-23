@@ -3,57 +3,82 @@
 import { useEffect, useRef, useState } from 'react';
 
 /**
- * Rastreia qual secção está activa com base na posição do scroll.
+ * Rastreia qual seção está ativa com base na posição real do scroll.
  *
- * Usa um único IntersectionObserver para todas as secções, mantendo um mapa
- * de visibilidade por `entry.target.id` e elegendo a primeira secção da lista
- * que ainda intersecta a faixa central.
+ * Usa uma linha de leitura logo abaixo da navbar sticky e detecção de fim
+ * de página para garantir transições precisas em qualquer altura de viewport
+ * (incluindo seções altas como Projetos e seções finais como Contato).
  *
- * @param ids - Array de IDs estável. IMPORTANTE: passe um array definido fora
- *   do componente ou memorizado com useMemo para evitar loops de renderização —
- *   um array inline (ex: useActiveSection(['a','b'])) recria a referência a cada
- *   render, o que recoloca o IntersectionObserver desnecessariamente.
+ * @param ids - Array de IDs estável (ex: definido fora do componente).
+ * @param resetKey - Chave opcional (ex: pathname) para reavaliar ao trocar de rota.
  */
-export function useActiveSection(ids: readonly string[]) {
+export function useActiveSection(ids: readonly string[], resetKey?: string | null) {
   const [active, setActive] = useState('');
-  // Usar ref para evitar que a mudança de referência do array
-  // (quando definido inline no componente) cause re-execução do efeito.
   const idsRef = useRef(ids);
 
   useEffect(() => {
     const currentIds = idsRef.current;
     const sectionIds = currentIds.filter((id) => document.getElementById(id) !== null);
-    if (sectionIds.length === 0) return;
 
-    // Mapa de visibilidade actual por secção, actualizado no callback.
-    const visible = new Set<string>();
+    if (sectionIds.length === 0) {
+      setActive('');
+      return;
+    }
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) visible.add(entry.target.id);
-          else visible.delete(entry.target.id);
-        });
+    let frameId: number | null = null;
 
-        // A secção activa é a primeira da lista que continua intersectando
-        // a faixa central; preserva a anterior se nenhuma estiver visível.
-        const activeId = sectionIds.find((id) => visible.has(id));
-        if (activeId) setActive(activeId);
-      },
-      { rootMargin: '-40% 0px -55% 0px' }
-    );
+    const computeActiveSection = () => {
+      frameId = null;
 
-    sectionIds.forEach((id) => {
-      const el = document.getElementById(id);
-      if (el) observer.observe(el);
-    });
+      const scrollY = window.scrollY;
+      const viewportHeight = window.innerHeight;
+      const docHeight = document.documentElement.scrollHeight;
+
+      // Ao chegar no fim da página (após rolar), destaca a última seção (ex: Contato),
+      // mesmo em monitores altos onde ela não cruza o topo da viewport.
+      const isAtPageBottom = scrollY > 0 && scrollY + viewportHeight >= docHeight - 2;
+      if (isAtPageBottom) {
+        const lastId = sectionIds[sectionIds.length - 1] ?? '';
+        setActive((prev) => (prev === lastId ? prev : lastId));
+        return;
+      }
+
+      const navbarHeightRaw = getComputedStyle(document.documentElement)
+        .getPropertyValue('--navbar-height')
+        .trim();
+      const navbarHeight = Number.parseFloat(navbarHeightRaw) || 61;
+      const readingLine = navbarHeight + Math.min(viewportHeight * 0.25, 180);
+
+      let nextActive = sectionIds[0] ?? '';
+
+      for (const id of sectionIds) {
+        const el = document.getElementById(id);
+        if (!el) continue;
+
+        if (el.getBoundingClientRect().top <= readingLine) {
+          nextActive = id;
+        }
+      }
+
+      setActive((prev) => (prev === nextActive ? prev : nextActive));
+    };
+
+    const scheduleUpdate = () => {
+      if (frameId !== null) return;
+      frameId = window.requestAnimationFrame(computeActiveSection);
+    };
+
+    computeActiveSection();
+
+    window.addEventListener('scroll', scheduleUpdate, { passive: true });
+    window.addEventListener('resize', scheduleUpdate, { passive: true });
 
     return () => {
-      visible.clear();
-      observer.disconnect();
+      window.removeEventListener('scroll', scheduleUpdate);
+      window.removeEventListener('resize', scheduleUpdate);
+      if (frameId !== null) window.cancelAnimationFrame(frameId);
     };
-    // O array de ids é lido via ref — sem dependência directa para evitar loops.
-  }, []);
+  }, [resetKey]);
 
   return active;
 }
