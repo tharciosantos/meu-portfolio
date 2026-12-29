@@ -1,20 +1,14 @@
-import { Geist, Geist_Mono, Inter_Tight } from 'next/font/google';
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
 import './globals.css';
 import Navbar from './components/Navbar';
-import Footer from './components/Footer';
-import BackToTop from './components/BackToTop';
-import { ReadingProgressBar } from './components/ui/ReadingProgressBar';
-import { ThemeProvider } from './components/ThemeProvider';
 import { LanguageProvider } from './components/LanguageProvider';
-
 import { GITHUB_URL, LINKEDIN_URL, SITE_URL } from '@/data/constants';
 
-const siteName = 'Tharcio.dev';
-const siteTitle = 'Tharcio Santos | Desenvolvedor Full Stack';
+const siteName = 'Tharcio Santos';
+const siteTitle = 'Tharcio Santos · Desenvolvedor full stack júnior';
 const siteDescription =
-  'Portfólio de Tharcio Santos, desenvolvedor Full Stack com sistemas, APIs e bancos de dados, com foco em segurança, usabilidade e boas práticas.';
+  'Portfólio de Tharcio Santos, desenvolvedor full stack júnior: ManutFlow, HelpFlow e DevLinks.';
 
 const localAddress = {
   '@type': 'PostalAddress',
@@ -28,9 +22,8 @@ const personJsonLd = {
   '@id': `${SITE_URL}/#person`,
   name: 'Tharcio Santos',
   url: SITE_URL,
-  jobTitle: 'Desenvolvedor Full Stack',
-  description:
-    'Estudante de ADS e desenvolvedor Full Stack Júnior, com projetos próprios em sistemas, APIs e bancos de dados, com foco em segurança, usabilidade e boas práticas.',
+  jobTitle: 'Desenvolvedor Full Stack Júnior',
+  description: siteDescription,
   image: `${SITE_URL}/images/profile.webp`,
   sameAs: [GITHUB_URL, LINKEDIN_URL],
   address: localAddress,
@@ -39,7 +32,6 @@ const personJsonLd = {
     name: 'Caeté, Minas Gerais, Brasil',
     address: localAddress,
   },
-  // Residência em Caeté; a disponibilidade presencial é BH e região (descrita no texto do site).
   workLocation: {
     '@type': 'Place',
     name: 'Belo Horizonte, Minas Gerais, Brasil',
@@ -51,14 +43,19 @@ const personJsonLd = {
     },
   },
   knowsAbout: [
-    'React',
     'Next.js',
+    'React',
     'TypeScript',
-    'Node.js',
-    'Prisma',
-    'Supabase',
+    'JavaScript',
     'Tailwind CSS',
     'PostgreSQL',
+    'Supabase',
+    'Prisma',
+    'NextAuth',
+    'Zod',
+    'Vitest',
+    'Cypress',
+    'Git',
   ],
 };
 
@@ -74,7 +71,7 @@ const profilePageJsonLd = {
   '@type': 'ProfilePage',
   '@id': `${SITE_URL}/#profilepage`,
   url: SITE_URL,
-  name: 'Tharcio Santos | Desenvolvedor Full Stack',
+  name: siteTitle,
   mainEntity: { '@id': `${SITE_URL}/#person` },
 };
 
@@ -83,62 +80,30 @@ const jsonLd = {
   '@graph': [personJsonLd, websiteJsonLd, profilePageJsonLd],
 };
 
-// ─── FONTES ─────────────────────────────────────────────────────────────────
-
-const geistSans = Geist({
-  subsets: ['latin'],
-  display: 'swap',
-  variable: '--font-geist-sans',
-});
-
-const geistMono = Geist_Mono({
-  subsets: ['latin'],
-  display: 'swap',
-  preload: false,
-  variable: '--font-geist-mono',
-});
-
-const interTight = Inter_Tight({
-  subsets: ['latin'],
-  display: 'swap',
-  variable: '--font-inter-tight',
-});
-
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   applicationName: siteName,
   title: {
     default: siteTitle,
-    template: `%s | ${siteName}`,
+    template: `%s · ${siteName}`,
   },
   description: siteDescription,
   keywords: [
     'Tharcio Santos',
-    'Desenvolvedor Full Stack',
-    'Desenvolvedor de Software',
-    'Desenvolvedor Web',
-    'Desenvolvedor Júnior',
-    'Estágio Desenvolvimento Web',
-    'APIs REST',
-    'Bancos de Dados',
-    'Portfólio Desenvolvedor',
-    'React',
+    'Desenvolvedor Full Stack Júnior',
+    'ManutFlow',
+    'HelpFlow',
+    'DevLinks',
     'Next.js',
-    'Node.js',
-    'JavaScript',
+    'React',
     'TypeScript',
-    'Tailwind CSS',
-    'Prisma',
+    'PostgreSQL',
     'Supabase',
+    'Prisma',
     'Belo Horizonte',
     'Caeté',
     'Minas Gerais',
-    'Desenvolvedor Belo Horizonte',
-    'Desenvolvedor Caeté',
-    'Desenvolvedor Júnior Belo Horizonte',
-    'Estágio Desenvolvimento Belo Horizonte',
-    'Desenvolvedor Remoto',
-    'Desenvolvedor Full Stack Belo Horizonte',
+    'Remoto',
   ],
   authors: [{ name: 'Tharcio Santos', url: GITHUB_URL }],
   creator: 'Tharcio Santos',
@@ -157,7 +122,7 @@ export const metadata: Metadata = {
         url: '/opengraph-image',
         width: 1200,
         height: 630,
-        alt: 'Portfólio de Tharcio Santos, desenvolvedor full stack',
+        alt: 'Portfólio de Tharcio Santos, desenvolvedor full stack júnior',
       },
     ],
     locale: 'pt_BR',
@@ -206,16 +171,13 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#FFFFFF' },
-    { media: '(prefers-color-scheme: dark)', color: '#09090B' },
-  ],
-  colorScheme: 'light dark',
+  themeColor: '#0b0b0c',
+  colorScheme: 'dark',
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="pt-BR" data-scroll-behavior="smooth" suppressHydrationWarning>
+    <html lang="pt-BR">
       <head>
         <script
           type="application/ld+json"
@@ -224,25 +186,11 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           }}
         />
       </head>
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} ${interTight.variable} min-h-screen bg-page font-sans text-text-primary antialiased`}
-      >
-        <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false}>
-          <LanguageProvider>
-            <ReadingProgressBar />
-            <a href="#conteudo-principal" className="skip-link">
-              Pular para o conteúdo
-            </a>
-            <div className="relative z-10 flex min-h-screen flex-col">
-              <Navbar />
-              <main id="conteudo-principal" className="flex-1">
-                {children}
-              </main>
-              <Footer />
-              <BackToTop />
-            </div>
-          </LanguageProvider>
-        </ThemeProvider>
+      <body>
+        <LanguageProvider>
+          <Navbar />
+          <div id="conteudo-principal">{children}</div>
+        </LanguageProvider>
       </body>
     </html>
   );

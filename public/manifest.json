@@ -1,11 +1,11 @@
 {
-  "name": "Tharcio Santos | Desenvolvedor Full Stack",
-  "short_name": "Tharcio.dev",
-  "description": "Portfólio de Tharcio Santos com aplicações web completas, da interface ao banco de dados, desenvolvidas com foco em usabilidade e boas práticas.",
+  "name": "Tharcio Santos · Desenvolvedor full stack júnior",
+  "short_name": "Tharcio Santos",
+  "description": "Portfólio de Tharcio Santos, desenvolvedor full stack júnior: ManutFlow, HelpFlow e DevLinks.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#FFFFFF",
-  "theme_color": "#FFFFFF",
+  "background_color": "#0b0b0c",
+  "theme_color": "#0b0b0c",
   "icons": [
     {
       "src": "/icons/favicon-16x16.png",

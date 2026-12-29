@@ -2,7 +2,7 @@ import { ImageResponse } from 'next/og';
 import { projects } from '@/data/projects';
 import { SITE_URL } from '@/data/constants';
 
-export const alt = 'Case study de projeto - Tharcio Santos';
+export const alt = 'Estudo de caso - Tharcio Santos';
 export const size = {
   width: 1200,
   height: 630,
@@ -24,8 +24,8 @@ export default async function ProjectOpenGraphImage({
   const project = projects.find((p) => p.slug === slug);
 
   const title = project?.title ?? 'Tharcio Santos';
-  const description = project?.description ?? 'Case study de projeto';
-  const stack = project?.tags.slice(0, 4).join(' · ') ?? 'React · Next.js · Node.js';
+  const description = project?.cardDescription ?? project?.description ?? 'Estudo de caso';
+  const meta = project?.cardMeta ?? 'Next.js · React · PostgreSQL';
 
   return new ImageResponse(
     <div
@@ -35,107 +35,54 @@ export default async function ProjectOpenGraphImage({
         display: 'flex',
         flexDirection: 'column',
         justifyContent: 'space-between',
-        background: '#09090B',
-        color: '#FAFAFA',
+        background: '#0b0b0c',
+        color: '#ededec',
         padding: '64px',
-        fontFamily: 'Arial, sans-serif',
-        position: 'relative',
+        fontFamily: 'system-ui, sans-serif',
       }}
     >
-      <div
-        style={{
-          position: 'absolute',
-          inset: 0,
-          background:
-            'radial-gradient(ellipse 80% 60% at 50% -10%, rgba(239, 68, 68, 0.22), transparent)',
-        }}
-      />
-
       <div
         style={{
           display: 'flex',
           justifyContent: 'space-between',
           alignItems: 'center',
-          position: 'relative',
         }}
       >
+        <div style={{ fontSize: 28, fontWeight: 700, color: '#ededec' }}>Tharcio Santos</div>
         <div
           style={{
-            display: 'flex',
-            alignItems: 'center',
-            gap: '16px',
-            fontSize: 30,
-            fontWeight: 800,
+            border: '1px solid #262628',
+            borderRadius: 99,
+            background: '#111113',
+            color: '#8ff0b5',
+            padding: '10px 20px',
+            fontSize: 20,
+            fontWeight: 600,
           }}
         >
-          <div
-            style={{
-              width: 52,
-              height: 52,
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              borderRadius: 8,
-              background: '#EF4444',
-              color: '#ffffff',
-              fontSize: 28,
-              fontWeight: 900,
-            }}
-          >
-            T
-          </div>
-          <span>
-            Tharcio<span style={{ color: '#A1A1AA' }}>.dev</span>
-          </span>
-        </div>
-        <div
-          style={{
-            border: '1px solid rgba(255, 255, 255, 0.18)',
-            borderRadius: 6,
-            color: '#A1A1AA',
-            padding: '10px 18px',
-            fontSize: 22,
-            fontWeight: 700,
-          }}
-        >
-          Case Study
+          Estudo de caso
         </div>
       </div>
 
-      <div
-        style={{
-          display: 'flex',
-          flexDirection: 'column',
-          gap: '24px',
-          position: 'relative',
-        }}
-      >
-        <div style={{ color: '#A1A1AA', fontSize: 28, fontWeight: 500 }}>{stack}</div>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
+        <div style={{ color: '#8a8a8a', fontSize: 26, fontWeight: 500 }}>{meta}</div>
         <div
           style={{
-            maxWidth: 950,
-            fontSize: 70,
-            lineHeight: 1.06,
-            fontWeight: 500,
-            letterSpacing: '-0.035em',
+            maxWidth: 960,
+            fontSize: 66,
+            lineHeight: 1.08,
+            fontWeight: 700,
+            letterSpacing: '-0.03em',
           }}
         >
           {title}
         </div>
-        <div style={{ maxWidth: 980, color: '#A1A1AA', fontSize: 32, lineHeight: 1.3 }}>
+        <div style={{ maxWidth: 960, color: '#999999', fontSize: 32, lineHeight: 1.35 }}>
           {description}
         </div>
       </div>
 
-      <div
-        style={{
-          display: 'flex',
-          gap: '16px',
-          color: '#A1A1AA',
-          fontSize: 24,
-          position: 'relative',
-        }}
-      >
+      <div style={{ display: 'flex', gap: '16px', color: '#8a8a8a', fontSize: 24 }}>
         <span>{SITE_URL.replace(/^https?:\/\//, '')}</span>
         <span>·</span>
         <span>Projeto publicado</span>

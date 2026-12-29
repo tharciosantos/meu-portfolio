@@ -21,75 +21,11 @@ export function ArrowRightIcon(props: IconProps) {
   );
 }
 
-export function ArrowUpIcon(props: IconProps) {
-  return (
-    <svg {...baseProps} {...props}>
-      <path d="m5 12 7-7 7 7" />
-      <path d="M12 19V5" />
-    </svg>
-  );
-}
-
-export function DocumentIcon(props: IconProps) {
-  return (
-    <svg {...baseProps} {...props}>
-      <path d="M14 2H7a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7z" />
-      <path d="M14 2v5h5" />
-      <path d="M9 13h6" />
-      <path d="M9 17h6" />
-      <path d="M9 9h1" />
-    </svg>
-  );
-}
-
-export function MenuIcon(props: IconProps) {
-  return (
-    <svg {...baseProps} {...props}>
-      <path d="M4 6h16" />
-      <path d="M4 12h16" />
-      <path d="M4 18h16" />
-    </svg>
-  );
-}
-
 export function CloseIcon(props: IconProps) {
   return (
     <svg {...baseProps} {...props}>
       <path d="M18 6 6 18" />
       <path d="m6 6 12 12" />
-    </svg>
-  );
-}
-
-export function SunIcon(props: IconProps) {
-  return (
-    <svg {...baseProps} {...props}>
-      <circle cx="12" cy="12" r="4" />
-      <path d="M12 2v2" />
-      <path d="M12 20v2" />
-      <path d="m4.93 4.93 1.41 1.41" />
-      <path d="m17.66 17.66 1.41 1.41" />
-      <path d="M2 12h2" />
-      <path d="M20 12h2" />
-      <path d="m6.34 17.66-1.41 1.41" />
-      <path d="m19.07 4.93-1.41 1.41" />
-    </svg>
-  );
-}
-
-export function MoonIcon(props: IconProps) {
-  return (
-    <svg {...baseProps} {...props}>
-      <path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5 7 7 0 1 0 20.5 14.5z" />
-    </svg>
-  );
-}
-
-export function MailIcon(props: IconProps) {
-  return (
-    <svg {...baseProps} {...props}>
-      <rect width="18" height="14" x="3" y="5" rx="2" />
-      <path d="m3 7 9 6 9-6" />
     </svg>
   );
 }
@@ -102,48 +38,12 @@ export function GithubIcon(props: IconProps) {
   );
 }
 
-export function LinkedinIcon(props: IconProps) {
-  return (
-    <svg {...baseProps} {...props}>
-      <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" />
-      <rect width="4" height="12" x="2" y="9" />
-      <circle cx="4" cy="4" r="2" />
-    </svg>
-  );
-}
-
-export function WhatsappIcon(props: IconProps) {
-  return (
-    <svg {...baseProps} {...props}>
-      <path d="M3 21l1.65-4.95A8.96 8.96 0 0 1 3.5 11.5a8.5 8.5 0 1 1 3.4 6.68L3 21z" />
-      <path d="M9 8.5c0 3 1.5 5.5 3.5 7 2 1.5 4 .5 4-.5-1-.5-2-1-2.5-1.5l-1.5 1c-1.5-1-2.5-2-3.5-3.5l1-1.5C9.5 8.5 9 8.5 9 8.5z" />
-    </svg>
-  );
-}
-
 export function ExternalLinkIcon(props: IconProps) {
   return (
     <svg {...baseProps} {...props}>
       <path d="M15 3h6v6" />
       <path d="M10 14 21 3" />
       <path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5" />
-    </svg>
-  );
-}
-
-export function CheckIcon(props: IconProps) {
-  return (
-    <svg {...baseProps} {...props}>
-      <path d="m20 6-11 11-5-5" />
-    </svg>
-  );
-}
-
-export function CopyIcon(props: IconProps) {
-  return (
-    <svg {...baseProps} {...props}>
-      <rect width="14" height="14" x="8" y="8" rx="2" />
-      <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
     </svg>
   );
 }

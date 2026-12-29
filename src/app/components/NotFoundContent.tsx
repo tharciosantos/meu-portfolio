@@ -11,24 +11,17 @@ export function NotFoundContent() {
   const { t } = useLanguage();
 
   return (
-    <Section id="not-found" spacing="compact" surface="default">
-      <div className="mx-auto flex max-w-container flex-col justify-center py-6 sm:min-h-[55vh] sm:py-12">
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-[72px_minmax(0,1fr)] lg:items-start lg:gap-10">
-          <span
-            aria-hidden="true"
-            className="hidden font-mono text-metadata text-text-secondary lg:block"
-          >
-            [404]
-          </span>
-
-          <div className="max-w-prose-wide min-w-0 lg:border-l lg:border-border-default lg:pl-8">
+    <main>
+      <Section id="not-found" spacing="compact" surface="default">
+        <div className="mx-auto flex max-w-[1200px] flex-col justify-center py-6 sm:min-h-[55vh] sm:py-12">
+          <div className="max-w-prose-wide min-w-0">
             <p
               aria-hidden="true"
               className="font-mono text-metadata uppercase tracking-wider text-text-secondary"
             >
               404
             </p>
-            <h1 className="mt-3 font-heading text-hero text-text-primary">{t.notFound.title}</h1>
+            <h1 className="mt-3 text-hero text-text-primary">{t.notFound.title}</h1>
             <p className="mt-3 text-body-lg text-text-secondary">{t.notFound.description}</p>
             <div className="mt-6 flex flex-wrap items-center gap-3">
               <Link
@@ -54,7 +47,7 @@ export function NotFoundContent() {
             </div>
           </div>
         </div>
-      </div>
-    </Section>
+      </Section>
+    </main>
   );
 }
