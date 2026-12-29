@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { act, fireEvent, render, screen } from '@testing-library/react';
+import { act, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import Contact from '../Contact';
 import { LanguageProvider } from '../../LanguageProvider';
@@ -102,7 +102,7 @@ describe('Contact', () => {
     ).toBeInTheDocument();
   });
 
-  it('revela o bloco ao entrar no viewport, ativa brilho sutil no mouse e limpa o observer', () => {
+  it('revela o bloco ao entrar no viewport, pausa a deriva fora da tela ou com aba oculta e limpa recursos', () => {
     const { container, unmount } = render(
       <LanguageProvider>
         <Contact />
@@ -111,31 +111,37 @@ describe('Contact', () => {
 
     const cta = container.querySelector<HTMLDivElement>('.cta')!;
     expect(cta).toHaveClass('wait');
+    expect(cta).toHaveAttribute('data-ambient', 'paused');
 
     act(() => {
       intersectionCallback?.([{ isIntersecting: true }]);
     });
     expect(cta).not.toHaveClass('wait');
+    expect(cta).toHaveAttribute('data-ambient', 'running');
 
-    vi.spyOn(cta, 'getBoundingClientRect').mockReturnValue({
-      left: 0,
-      top: 0,
-      right: 600,
-      bottom: 300,
-      width: 600,
-      height: 300,
-      x: 0,
-      y: 0,
-      toJSON: () => ({}),
+    Object.defineProperty(document, 'visibilityState', {
+      configurable: true,
+      value: 'hidden',
     });
+    act(() => {
+      document.dispatchEvent(new Event('visibilitychange'));
+    });
+    expect(cta).toHaveAttribute('data-ambient', 'paused');
 
-    fireEvent.pointerMove(cta, { clientX: 250, clientY: 120, pointerType: 'mouse' });
-    expect(cta).toHaveAttribute('data-glow', 'true');
-    expect(cta.style.getPropertyValue('--cx')).toBe('250px');
-    expect(cta.style.getPropertyValue('--cy')).toBe('120px');
+    Object.defineProperty(document, 'visibilityState', {
+      configurable: true,
+      value: 'visible',
+    });
+    act(() => {
+      document.dispatchEvent(new Event('visibilitychange'));
+    });
+    expect(cta).toHaveAttribute('data-ambient', 'running');
 
-    fireEvent.pointerLeave(cta);
-    expect(cta).not.toHaveAttribute('data-glow');
+    act(() => {
+      intersectionCallback?.([{ isIntersecting: false }]);
+    });
+    expect(cta).not.toHaveClass('wait');
+    expect(cta).toHaveAttribute('data-ambient', 'paused');
 
     unmount();
     expect(disconnectMock).toHaveBeenCalled();

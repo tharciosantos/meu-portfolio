@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState, useSyncExternalStore, type PointerEvent } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { EMAIL, GITHUB_URL, LINKEDIN_URL } from '@/data/constants';
 import { useLanguage } from '@/app/hooks/useLanguage';
 import { cn } from '@/lib/utils';
@@ -42,6 +42,8 @@ const Contact = () => {
   const [copyState, setCopyState] = useState<CopyState>('idle');
   const [buttonCopied, setButtonCopied] = useState(false);
   const [revealed, setRevealed] = useState(reducedMotion);
+  const [inView, setInView] = useState(false);
+  const [pageVisible, setPageVisible] = useState(true);
 
   useEffect(() => {
     return () => {
@@ -60,9 +62,10 @@ const Contact = () => {
     const observer = new IntersectionObserver(
       (entries) => {
         const entry = entries[0];
-        if (entry?.isIntersecting) {
+        const visible = Boolean(entry?.isIntersecting);
+        setInView(visible);
+        if (visible) {
           setRevealed(true);
-          observer.unobserve(element);
         }
       },
       { threshold: 0.05 }
@@ -70,23 +73,17 @@ const Contact = () => {
 
     observer.observe(element);
 
+    const handleVisibilityChange = () => {
+      setPageVisible(document.visibilityState !== 'hidden');
+    };
+
+    document.addEventListener('visibilitychange', handleVisibilityChange);
+
     return () => {
       observer.disconnect();
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
     };
   }, [reducedMotion]);
-
-  const handlePointerMove = (event: PointerEvent<HTMLDivElement>) => {
-    if (reducedMotion || event.pointerType !== 'mouse' || !ctaRef.current) return;
-    const rect = ctaRef.current.getBoundingClientRect();
-    ctaRef.current.style.setProperty('--cx', `${event.clientX - rect.left}px`);
-    ctaRef.current.style.setProperty('--cy', `${event.clientY - rect.top}px`);
-    ctaRef.current.setAttribute('data-glow', 'true');
-  };
-
-  const handlePointerLeave = () => {
-    if (!ctaRef.current) return;
-    ctaRef.current.removeAttribute('data-glow');
-  };
 
   const handleCopy = async () => {
     try {
@@ -114,16 +111,12 @@ const Contact = () => {
         : EMAIL;
 
   const showWait = !reducedMotion && !revealed;
+  const ambientState = !reducedMotion && inView && pageVisible ? 'running' : 'paused';
 
   return (
     <section className="list" id="contato">
       <h2>{t.contact.title}</h2>
-      <div
-        ref={ctaRef}
-        className={cn('cta', showWait && 'wait')}
-        onPointerMove={handlePointerMove}
-        onPointerLeave={handlePointerLeave}
-      >
+      <div ref={ctaRef} className={cn('cta', showWait && 'wait')} data-ambient={ambientState}>
         <h3>{t.contact.heading}</h3>
         <p>{t.contact.availability}</p>
         <div className="g">
