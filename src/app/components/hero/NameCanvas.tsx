@@ -3,41 +3,161 @@
 import { useEffect, useRef } from 'react';
 import { useLanguage } from '@/app/hooks/useLanguage';
 
-const MIN_DOT_COUNT = 740;
-
-function sampleCellAlpha(
-  imageData: Uint8ClampedArray,
-  imgWidth: number,
-  imgHeight: number,
-  cx: number,
-  cy: number,
-  step: number
-): number {
-  const offset = step * 0.25;
-  const offsets: ReadonlyArray<readonly [number, number]> = [
-    [0, 0],
-    [-offset, -offset],
-    [offset, -offset],
-    [-offset, offset],
-    [offset, offset],
-  ];
-  let sum = 0;
-
-  for (const [ox, oy] of offsets) {
-    const sx = Math.max(0, Math.min(imgWidth - 1, Math.floor(cx + ox)));
-    const sy = Math.max(0, Math.min(imgHeight - 1, Math.floor(cy + oy)));
-    sum += imageData[(sy * imgWidth + sx) * 4 + 3];
-  }
-
-  return sum / offsets.length;
-}
-
 type DotPoint = {
   x?: number;
   y?: number;
   tx: number;
   ty: number;
 };
+
+const GLYPHS: Record<string, readonly string[]> = {
+  T: [
+    '########',
+    '########',
+    '...##...',
+    '...##...',
+    '...##...',
+    '...##...',
+    '...##...',
+    '...##...',
+    '...##...',
+    '...##...',
+    '...##...',
+  ],
+  H: [
+    '##....##',
+    '##....##',
+    '##....##',
+    '##....##',
+    '########',
+    '########',
+    '##....##',
+    '##....##',
+    '##....##',
+    '##....##',
+    '##....##',
+  ],
+  A: [
+    '....##....',
+    '...####...',
+    '..##..##..',
+    '..##..##..',
+    '.##....##.',
+    '.##....##.',
+    '.########.',
+    '##########',
+    '##......##',
+    '##......##',
+    '##......##',
+  ],
+  R: [
+    '######..',
+    '#######.',
+    '##...###',
+    '##....##',
+    '##...###',
+    '#######.',
+    '######..',
+    '##..##..',
+    '##...##.',
+    '##....##',
+    '##....##',
+  ],
+  C: [
+    '..#####.',
+    '.#######',
+    '###...##',
+    '##......',
+    '##......',
+    '##......',
+    '##......',
+    '##......',
+    '###...##',
+    '.#######',
+    '..#####.',
+  ],
+  I: ['##', '##', '##', '##', '##', '##', '##', '##', '##', '##', '##'],
+  O: [
+    '..#####..',
+    '.#######.',
+    '###...###',
+    '##.....##',
+    '##.....##',
+    '##.....##',
+    '##.....##',
+    '##.....##',
+    '###...###',
+    '.#######.',
+    '..#####..',
+  ],
+  S: [
+    '..#####.',
+    '.#######',
+    '###...##',
+    '##......',
+    '.#####..',
+    '..####..',
+    '..#####.',
+    '......##',
+    '##...###',
+    '#######.',
+    '.#####..',
+  ],
+  N: [
+    '###....##',
+    '###....##',
+    '####...##',
+    '##.##..##',
+    '##.##..##',
+    '##.###.##',
+    '##..##.##',
+    '##..##.##',
+    '##...####',
+    '##....###',
+    '##....###',
+  ],
+};
+
+const LINES = ['THARCIO', 'SANTOS'] as const;
+const LETTER_GAP = 2;
+const LINE_GAP = 3;
+const GLYPH_HEIGHT = 11;
+
+function buildNameGrid(): { cells: Array<[number, number]>; cols: number; rows: number } {
+  const cells: Array<[number, number]> = [];
+  let maxCols = 0;
+
+  LINES.forEach((line, lineIndex) => {
+    let colOffset = 0;
+    const rowOffset = lineIndex * (GLYPH_HEIGHT + LINE_GAP);
+
+    for (let i = 0; i < line.length; i += 1) {
+      const glyph = GLYPHS[line[i]];
+      if (!glyph) continue;
+      if (i > 0) colOffset += LETTER_GAP;
+
+      for (let row = 0; row < glyph.length; row += 1) {
+        const pattern = glyph[row];
+        for (let col = 0; col < pattern.length; col += 1) {
+          if (pattern[col] === '#') {
+            cells.push([colOffset + col, rowOffset + row]);
+          }
+        }
+      }
+
+      colOffset += glyph[0].length;
+    }
+
+    if (colOffset > maxCols) {
+      maxCols = colOffset;
+    }
+  });
+
+  const rows = LINES.length * GLYPH_HEIGHT + (LINES.length - 1) * LINE_GAP;
+  return { cells, cols: maxCols, rows };
+}
+
+const NAME_GRID = buildNameGrid();
 
 export function NameCanvas() {
   const { t } = useLanguage();
@@ -137,46 +257,16 @@ export function NameCanvas() {
 
       if (!width || !height) return;
 
-      const offscreen = document.createElement('canvas');
-      offscreen.width = width;
-      offscreen.height = height;
-      const offCtx = offscreen.getContext('2d');
-      if (!offCtx) return;
+      const step = Math.min((width - 8) / NAME_GRID.cols, (height - 16) / NAME_GRID.rows);
+      dotRadius = Math.max(1.3, step * 0.36);
 
-      const setFont = (size: number) => {
-        offCtx.font = `900 ${size}px system-ui, sans-serif`;
-      };
+      const gridHeight = NAME_GRID.rows * step;
+      const offsetX = 4 + step / 2;
+      const offsetY = (height - gridHeight) / 2 + step / 2;
 
-      setFont(100);
-      const measured = offCtx.measureText('THARCIO').width || 1;
-      const fontSize = Math.min(((width - 8) * 100) / measured, height * 0.47);
-      setFont(fontSize);
-      offCtx.textBaseline = 'middle';
-      offCtx.fillText('THARCIO', 2, height / 2 - fontSize * 0.48);
-      offCtx.fillText('SANTOS', 2, height / 2 + fontSize * 0.48);
-
-      const imageData = offCtx.getImageData(0, 0, offscreen.width, offscreen.height).data;
-      let step = 18;
-      let sampled: Array<[number, number]> = [];
-
-      while (step > 2) {
-        sampled = [];
-        for (let y = step / 2; y < offscreen.height; y += step) {
-          for (let x = step / 2; x < offscreen.width; x += step) {
-            if (sampleCellAlpha(imageData, offscreen.width, offscreen.height, x, y, step) >= 150) {
-              sampled.push([x, y]);
-            }
-          }
-        }
-        if (sampled.length >= MIN_DOT_COUNT) break;
-        step -= 0.25;
-      }
-
-      if (sampled.length === 0) return;
-
-      dotRadius = Math.max(1.3, step * 0.34);
-
-      points = sampled.map(([tx, ty], index) => {
+      points = NAME_GRID.cells.map(([col, row], index) => {
+        const tx = offsetX + col * step;
+        const ty = offsetY + row * step;
         const prev = points[index];
         return {
           tx,
