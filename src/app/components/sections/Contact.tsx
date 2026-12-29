@@ -1,44 +1,19 @@
 'use client';
 
-import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { EMAIL, GITHUB_URL, LINKEDIN_URL } from '@/data/constants';
 import { useLanguage } from '@/app/hooks/useLanguage';
+import { useReducedMotion } from '@/app/hooks/useReducedMotion';
 import { cn } from '@/lib/utils';
 import Footer from '../Footer';
 
 type CopyState = 'idle' | 'copied' | 'fallback';
 
-function subscribeReducedMotion(callback: () => void) {
-  if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
-    return () => {};
-  }
-  const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-  mediaQuery.addEventListener('change', callback);
-  return () => {
-    mediaQuery.removeEventListener('change', callback);
-  };
-}
-
-function getReducedMotionSnapshot() {
-  if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
-    return false;
-  }
-  return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-}
-
-function getReducedMotionServerSnapshot() {
-  return false;
-}
-
 const Contact = () => {
   const { t } = useLanguage();
   const ctaRef = useRef<HTMLDivElement | null>(null);
   const copyTimerRef = useRef<number | null>(null);
-  const reducedMotion = useSyncExternalStore(
-    subscribeReducedMotion,
-    getReducedMotionSnapshot,
-    getReducedMotionServerSnapshot
-  );
+  const reducedMotion = useReducedMotion();
   const [copyState, setCopyState] = useState<CopyState>('idle');
   const [buttonCopied, setButtonCopied] = useState(false);
   const [revealed, setRevealed] = useState(reducedMotion);

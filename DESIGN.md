@@ -11,10 +11,10 @@ Este documento define a linguagem visual, a paleta escura única, a tipografia n
 - **Identidade:** Portfólio compacto em tema escuro único, focado em demonstração direta de projetos, interatividade leve em Canvas 2D puro e leitura rápida.
 - **Estrutura definitiva da Home:**
   1. **Topo (`.top`):** links `Projetos`, `Sobre`, `Contato` e botão único de idioma `EN`/`PT`.
-  2. **Hero (`.hero`):** nome em 637 pontos decorativos que fogem do cursor (`NameCanvas`), subtítulo, descrição dinâmica (`#say`), filtros `ManutFlow`/`HelpFlow` com links de demo/código (`#proj`), CTAs (`Baixar currículo`, `GitHub`, `LinkedIn`) e globo 3D de ferramentas (`ToolsGlobeCanvas`) com arraste, clique e lista acessível por teclado.
+  2. **Hero (`.hero`):** ocupa toda a dobra inicial (`min-height: calc(100svh - 52px)`), com nome em matriz binária fixa de 15 linhas que foge do cursor (`NameCanvas`), subtítulo, descrição dinâmica (`#say`), filtros `ManutFlow`/`HelpFlow` com links de demo/código (`#proj`), CTAs (`Baixar currículo`, `GitHub`, `LinkedIn`) e globo 3D de ferramentas (`ToolsGlobeCanvas`) com arraste, destaque no hover/seleção e lista acessível por teclado.
   3. **Projetos (`#projetos`):** ManutFlow e HelpFlow lado a lado em `.cards`, DevLinks em faixa menor (`.card.wide`) e linha de texto citando Portfólio pessoal, Lista de Mercado e Crypto Dashboard.
-  4. **Sobre (`#sobre`):** foto `4:5` (800×1000 px reservado), frase principal, linha do tempo horizontal em 3 colunas (Komaq 2022, EPOS 2023, Autônomo 2024 · hoje) e caixa de formação/idiomas.
-  5. **Contato (`#contato`):** card pontilhado `.cta` (`Vamos conversar?`, copiar e-mail com fallback, LinkedIn, GitHub, `#mail`) e rodapé com ano automático.
+  4. **Sobre (`#sobre`):** foto circular `1:1`, frase principal, linha do tempo horizontal em 3 colunas (Komaq 2022, EPOS 2023, Autônomo 2024 · hoje) e caixa de formação/idiomas.
+  5. **Contato (`#contato`):** card pontilhado `.cta` com deriva ambiente suave na malha de pontos (`Vamos conversar?`, copiar e-mail com fallback, LinkedIn, GitHub, `#mail`) e rodapé com ano automático.
 - **Estudos de caso (`/projetos/manutflow` e `/projetos/helpflow`):** reutilizam a mesma paleta escura em `:root` e `system-ui, sans-serif`, com carrossel + lightbox (`ProjectScreenShowcase`) e ledger de engenharia.
 
 ---
@@ -54,18 +54,19 @@ Todas as cores vivem em `src/app/globals.css`:
 - **Breakpoint único (`820px`):** `.hero`, `.cards`, `.wide`, `.a-top` e `.a-line` empilham em 1 coluna sem rolagem horizontal até `360px`.
 - **Imagens com `next/image`:**
   - Cards de projeto: proporção `16:10` (espaço reservado `.slot.shot` de `1600 × 1000 px` quando sem imagem).
-  - Foto em Sobre: proporção `4:5` (espaço reservado `.slot.photo` de `800 × 1000 px` quando sem imagem).
+  - Foto em Sobre: proporção circular `1:1` (`border-radius: 9999px`).
 
 ---
 
 ## 5. Movimento, Canvas e Acessibilidade
 
-- **Canvas 2D nativo sem bibliotecas 3D:**
+- **Canvas 2D nativo e animações controladas:**
   - `touch-action: pan-y` em `#name` e `#globe`; gestos verticais no touch liberam a rolagem da página.
-  - Pausa automática via `IntersectionObserver` (fora da tela) e `visibilitychange` (aba oculta), com cleanup completo de `cancelAnimationFrame` e observers ao desmontar.
-- **`prefers-reduced-motion: reduce`:**
+  - Pausa automática via `IntersectionObserver` (fora da tela) e `visibilitychange` (aba oculta) nos canvas e na deriva ambiente do `.cta`, com cleanup completo ao desmontar.
+  - Hover e seleção no globo destacam visualmente a ferramenta ativa com contorno e cursor `pointer`.
+- **`prefers-reduced-motion: reduce` (via hook compartilhado `useReducedMotion`):**
   - Nenhum loop `requestAnimationFrame` roda sozinho; pontos do nome iniciam nas posições finais e o globo só redesenha em resposta à interação.
-  - Cards não aplicam reveal `.wait` nem tilt 3D; `html { scroll-behavior: auto }`.
+  - Cards não aplicam reveal `.wait` nem tilt 3D; `.cta` congela a deriva ambiente; `html { scroll-behavior: auto }`.
 - **Teclado:**
   - Todas as 13 ferramentas do globo ficam acessíveis em `.globe-tools` (lista de botões focáveis que aparece no `:focus-within`), atualizando `#tool` (`aria-live="polite"`) e girando o globo até a ferramenta selecionada.
   - Todos os textos dinâmicos e `aria-label`s seguem o idioma ativo (`PT`/`EN`).

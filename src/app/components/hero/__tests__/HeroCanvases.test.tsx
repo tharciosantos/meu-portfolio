@@ -22,6 +22,7 @@ function createMockCanvasContext() {
     clearRect: vi.fn(),
     fillText: vi.fn(),
     fillRect: vi.fn(),
+    strokeRect: vi.fn(),
     beginPath: vi.fn(),
     arc: vi.fn(),
     fill: vi.fn(),
@@ -35,6 +36,8 @@ function createMockCanvasContext() {
     }),
     globalAlpha: 1,
     fillStyle: '#ededec',
+    strokeStyle: '#8ff0b5',
+    lineWidth: 1,
     font: '',
     textBaseline: 'middle',
     textAlign: 'center',
@@ -387,8 +390,18 @@ describe('HeroCanvases (NameCanvas e ToolsGlobeCanvas)', () => {
     expect(globeCanvas).not.toHaveAttribute('data-dragging', 'true');
     fireEvent.pointerCancel(globeCanvas, { pointerId: 3, pointerType: 'touch' });
 
-    // Clique simples próximo ao centro (onde há tags após selecionar uma ferramenta)
+    // Hover e clique simples próximo ao centro (onde há tags após selecionar uma ferramenta)
     fireEvent.click(screen.getByRole('button', { name: 'React' }));
+    fireEvent.pointerMove(globeCanvas, {
+      clientX: 200,
+      clientY: 200,
+      pointerId: 4,
+      pointerType: 'mouse',
+    });
+    expect(globeCanvas).toHaveAttribute('data-hovering', 'true');
+    fireEvent.pointerLeave(globeCanvas);
+    expect(globeCanvas).not.toHaveAttribute('data-hovering');
+
     fireEvent.pointerDown(globeCanvas, {
       clientX: 200,
       clientY: 200,
