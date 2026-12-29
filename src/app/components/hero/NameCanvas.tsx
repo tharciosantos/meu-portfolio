@@ -3,7 +3,33 @@
 import { useEffect, useRef } from 'react';
 import { useLanguage } from '@/app/hooks/useLanguage';
 
-const MIN_DOT_COUNT = 637;
+const MIN_DOT_COUNT = 740;
+
+function sampleCellAlpha(
+  imageData: Uint8ClampedArray,
+  imgWidth: number,
+  imgHeight: number,
+  cx: number,
+  cy: number,
+  step: number
+): number {
+  const offset = step * 0.25;
+  const offsets: ReadonlyArray<readonly [number, number]> = [
+    [-offset, -offset],
+    [offset, -offset],
+    [-offset, offset],
+    [offset, offset],
+  ];
+  let sum = 0;
+
+  for (const [ox, oy] of offsets) {
+    const sx = Math.max(0, Math.min(imgWidth - 1, Math.floor(cx + ox)));
+    const sy = Math.max(0, Math.min(imgHeight - 1, Math.floor(cy + oy)));
+    sum += imageData[(sy * imgWidth + sx) * 4 + 3];
+  }
+
+  return sum / offsets.length;
+}
 
 type DotPoint = {
   x?: number;
@@ -136,8 +162,7 @@ export function NameCanvas() {
         sampled = [];
         for (let y = step / 2; y < offscreen.height; y += step) {
           for (let x = step / 2; x < offscreen.width; x += step) {
-            const alphaIndex = (Math.floor(y) * offscreen.width + Math.floor(x)) * 4 + 3;
-            if (imageData[alphaIndex] > 120) {
+            if (sampleCellAlpha(imageData, offscreen.width, offscreen.height, x, y, step) >= 115) {
               sampled.push([x, y]);
             }
           }
