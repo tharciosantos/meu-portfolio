@@ -17,13 +17,22 @@ const Hero = () => {
 
   const sayText = focus ? t.hero.say[focus] : t.hero.say.all;
   const focusedProject = focus ? GLOBE_PROJECT_LINKS[focus] : null;
+  const [roleTitle, roleLocation] = t.hero.role.split(' · ');
 
   return (
     <main className="hero">
       <section>
         <h1 className="sr-title">{t.hero.name}</h1>
         <NameCanvas />
-        <p className="role">{t.hero.role}</p>
+        <p className="role">
+          {roleTitle}
+          {roleLocation && (
+            <>
+              {' · '}
+              <span className="nowrap">{roleLocation}</span>
+            </>
+          )}
+        </p>
         <p className="dim" id="say" aria-live="polite">
           {sayText}
         </p>

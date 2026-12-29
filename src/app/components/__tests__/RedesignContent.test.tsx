@@ -49,7 +49,9 @@ describe('conteúdo do portfólio compacto', () => {
     );
 
     expect(screen.getByRole('heading', { level: 1, name: 'Tharcio Santos' })).toBeInTheDocument();
-    expect(screen.getByText('Desenvolvedor full stack júnior · Caeté, MG')).toBeInTheDocument();
+    const roleEl = document.querySelector('.role');
+    expect(roleEl).toHaveTextContent('Desenvolvedor full stack júnior · Caeté, MG');
+    expect(screen.getByText('Caeté, MG')).toHaveClass('nowrap');
     expect(
       screen.getByText(
         'Construo aplicações web com controle de acesso, banco relacional e testes automatizados.'
@@ -196,7 +198,10 @@ describe('conteúdo do portfólio compacto', () => {
 
     await user.click(screen.getByRole('button', { name: 'Switch to English' }));
 
-    expect(screen.getByText('Junior full stack developer · Caeté, Brazil')).toBeInTheDocument();
+    expect(document.querySelector('.role')).toHaveTextContent(
+      'Junior full stack developer · Caeté, Brazil'
+    );
+    expect(screen.getByText('Caeté, Brazil')).toHaveClass('nowrap');
     expect(screen.getByRole('link', { name: 'Download resume' })).toBeInTheDocument();
     expect(screen.getAllByRole('link', { name: 'Case study' })).toHaveLength(2);
     expect(screen.queryByRole('link', { name: /Case study \(PT\/EN\)/ })).not.toBeInTheDocument();
