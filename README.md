@@ -23,7 +23,7 @@ A interface segue um layout compacto em tema escuro único (`#0b0b0c`) com tipog
 ## Estrutura do Portfólio
 
 1. **Navegação superior (`.top`):** links diretos para Projetos, Sobre, Contato e botão único `EN`/`PT`.
-2. **Hero:** nome em 637 pontos decorativos que reagem ao cursor (`NameCanvas`), globo interativo de ferramentas (`ToolsGlobeCanvas`) com arraste, clique e lista focável por teclado, filtros `ManutFlow`/`HelpFlow` que destacam ferramentas no globo e exibem demo e código, além de download do currículo (`/curriculo-tharcio-santos.pdf`), GitHub e LinkedIn.
+2. **Hero:** nome em matriz fixa de pontos que reagem ao cursor (`NameCanvas`), globo interativo de ferramentas (`ToolsGlobeCanvas`) com arraste, clique e lista focável por teclado, filtros `ManutFlow`/`HelpFlow` que destacam ferramentas no globo e exibem demo e código, além de download do currículo (`/curriculo-tharcio-santos.pdf`), GitHub e LinkedIn.
 3. **Projetos (`#projetos`):**
    - **ManutFlow:** ordens de manutenção com indicadores de SLA e histórico (`Next.js · TypeScript · Supabase RLS · 306 testes`), com estudo de caso em `/projetos/manutflow`.
    - **HelpFlow:** service desk multiempresa com dados isolados por empresa (`Next.js · Prisma · NextAuth · 331 testes + 55 E2E`), com estudo de caso em `/projetos/helpflow`.
@@ -42,7 +42,7 @@ A interface segue um layout compacto em tema escuro único (`#0b0b0c`) com tipog
 - **Internacionalização PT/EN sem dependências:** `LanguageProvider`, `useLanguage` e dicionários em `src/data/i18n/` + `src/data/globe.ts` trocam todo o conteúdo, textos dinâmicos e `aria-label`s com persistência em `localStorage`.
 - **Estudos de caso estáticos:** `/projetos/manutflow` e `/projetos/helpflow` são pré-renderizados via `generateStaticParams`, com `ProjectScreenShowcase` (carrossel + lightbox acessível) e imagens Open Graph dinâmicas.
 - **Tema escuro único e tipografia nativa:** `#0b0b0c`, `#111113`, `#262628`, `#ededec` e `system-ui, sans-serif`, sem `next-themes` nem carregamento de fontes externas.
-- **Qualidade e CI:** Vitest, Testing Library (78 testes automatizados), ESLint, Prettier, TypeScript `strict`, Husky e GitHub Actions.
+- **Qualidade e CI:** Vitest, Testing Library (80 testes automatizados), ESLint, Prettier, TypeScript `strict`, Husky e GitHub Actions.
 
 ---
 
