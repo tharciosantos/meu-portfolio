@@ -28,8 +28,10 @@ const Hero = () => {
           {roleTitle}
           {roleLocation && (
             <>
-              {' · '}
-              <span className="nowrap">{roleLocation}</span>
+              <span className="role-sep" aria-hidden="true">
+                {' · '}
+              </span>
+              <span className="nowrap role-loc">{roleLocation}</span>
             </>
           )}
         </p>

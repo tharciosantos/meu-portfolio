@@ -78,7 +78,10 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     document.documentElement.lang = language === 'pt' ? 'pt-BR' : 'en';
-  }, [language]);
+    if (window.location.pathname === '/') {
+      document.title = t.meta.title;
+    }
+  }, [language, t.meta.title]);
 
   const value = useMemo(() => ({ language, setLanguage, t }), [language, setLanguage, t]);
 

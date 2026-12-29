@@ -52,6 +52,7 @@ describe('LanguageSwitcher', () => {
     expect(toPtButton).toHaveTextContent('PT');
     expect(toPtButton).toHaveAttribute('lang', 'pt-BR');
     expect(document.documentElement.lang).toBe('en');
+    expect(document.title).toBe('Tharcio Santos · Junior full stack developer');
     expect(window.localStorage.getItem('tharcio-language')).toBe('en');
 
     await user.click(toPtButton);
@@ -59,5 +60,6 @@ describe('LanguageSwitcher', () => {
       'Desenvolvedor full stack júnior · Caeté, MG'
     );
     expect(document.documentElement.lang).toBe('pt-BR');
+    expect(document.title).toBe('Tharcio Santos · Desenvolvedor full stack júnior');
   });
 });

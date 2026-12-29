@@ -186,6 +186,16 @@
   white-space: nowrap;
 }
 
+@media (max-width: 460px) {
+  .role-sep {
+    display: none;
+  }
+
+  .role-loc {
+    display: block;
+  }
+}
+
 .dim {
   color: #999;
   margin: 0;

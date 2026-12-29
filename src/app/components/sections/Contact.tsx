@@ -33,13 +33,23 @@ function getReducedMotionServerSnapshot() {
 const Contact = () => {
   const { t } = useLanguage();
   const ctaRef = useRef<HTMLDivElement | null>(null);
+  const copyTimerRef = useRef<number | null>(null);
   const reducedMotion = useSyncExternalStore(
     subscribeReducedMotion,
     getReducedMotionSnapshot,
     getReducedMotionServerSnapshot
   );
   const [copyState, setCopyState] = useState<CopyState>('idle');
+  const [buttonCopied, setButtonCopied] = useState(false);
   const [revealed, setRevealed] = useState(reducedMotion);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current !== null) {
+        window.clearTimeout(copyTimerRef.current);
+      }
+    };
+  }, []);
 
   useEffect(() => {
     const element = ctaRef.current;
@@ -55,7 +65,7 @@ const Contact = () => {
           observer.unobserve(element);
         }
       },
-      { threshold: 0.15 }
+      { threshold: 0.05 }
     );
 
     observer.observe(element);
@@ -82,8 +92,17 @@ const Contact = () => {
     try {
       await navigator.clipboard.writeText(EMAIL);
       setCopyState('copied');
+      setButtonCopied(true);
+      if (copyTimerRef.current !== null) {
+        window.clearTimeout(copyTimerRef.current);
+      }
+      copyTimerRef.current = window.setTimeout(() => {
+        setButtonCopied(false);
+        copyTimerRef.current = null;
+      }, 2000);
     } catch {
       setCopyState('fallback');
+      setButtonCopied(false);
     }
   };
 
@@ -109,7 +128,7 @@ const Contact = () => {
         <p>{t.contact.availability}</p>
         <div className="g">
           <button type="button" className="btn main" id="copy" onClick={handleCopy}>
-            {t.contact.copyEmail}
+            {buttonCopied ? t.contact.copied : t.contact.copyEmail}
           </button>
           <a className="btn" href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">
             {t.contact.linkedin}

@@ -1,4 +1,7 @@
 const pt = {
+  meta: {
+    title: 'Tharcio Santos · Desenvolvedor full stack júnior',
+  },
   nav: {
     ariaMain: 'Principal',
     skipToContent: 'Pular para o conteúdo',
@@ -94,6 +97,7 @@ const pt = {
     heading: 'Vamos conversar?',
     availability: 'Estágio ou vaga júnior: presencial ou híbrido em BH e região, ou remoto.',
     copyEmail: 'Copiar e-mail',
+    copied: 'Copiado',
     emailCopied: 'E-mail copiado.',
     copyFallback: 'Selecione e copie: ',
     linkedin: 'LinkedIn',
@@ -117,6 +121,9 @@ const pt = {
 };
 
 const en: typeof pt = {
+  meta: {
+    title: 'Tharcio Santos · Junior full stack developer',
+  },
   nav: {
     ariaMain: 'Main navigation',
     skipToContent: 'Skip to content',
@@ -213,6 +220,7 @@ const en: typeof pt = {
     availability:
       'Internship or junior role: on-site or hybrid in the Belo Horizonte area, or remote.',
     copyEmail: 'Copy email',
+    copied: 'Copied',
     emailCopied: 'Email copied.',
     copyFallback: 'Select and copy: ',
     linkedin: 'LinkedIn',
