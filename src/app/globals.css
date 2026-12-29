@@ -338,9 +338,10 @@
 }
 
 .photo {
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 1 / 1;
   width: 180px;
   margin-bottom: 20px;
+  border-radius: 9999px;
 }
 
 .cards {
@@ -477,16 +478,16 @@
 
 .photo-frame {
   position: relative;
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 1 / 1;
   overflow: hidden;
-  border-radius: 12px;
+  border-radius: 9999px;
   border: 1px solid #262628;
   background: #111113;
 }
 
 .photo-img {
   object-fit: cover;
-  object-position: top center;
+  object-position: center;
 }
 
 .lead {
