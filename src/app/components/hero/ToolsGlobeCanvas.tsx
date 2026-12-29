@@ -57,16 +57,24 @@ export function ToolsGlobeCanvas({ focus }: ToolsGlobeCanvasProps) {
   const { language, t } = useLanguage();
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const focusRef = useRef<GlobeFocus | null>(focus);
+  const selectedToolRef = useRef<GlobeToolId | null>(null);
+  const hoveredToolRef = useRef<GlobeToolId | null>(null);
   const rotateToToolRef = useRef<((tool: GlobeToolId) => void) | null>(null);
   const drawNowRef = useRef<(() => void) | null>(null);
 
   const [selectedTool, setSelectedTool] = useState<GlobeToolId | null>(null);
   const [isDragging, setIsDragging] = useState(false);
+  const [isHoveringTag, setIsHoveringTag] = useState(false);
 
   useEffect(() => {
     focusRef.current = focus;
     drawNowRef.current?.();
   }, [focus]);
+
+  useEffect(() => {
+    selectedToolRef.current = selectedTool;
+    drawNowRef.current?.();
+  }, [selectedTool]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -149,19 +157,31 @@ export function ToolsGlobeCanvas({ focus }: ToolsGlobeCanvasProps) {
 
       const activeFocus = focusRef.current;
       const highlightedTools = activeFocus ? GLOBE_PROJECT_TOOLS[activeFocus] : null;
+      const currentSelected = selectedToolRef.current;
+      const currentHovered = hoveredToolRef.current;
 
       [...tags]
         .sort((a, b) => a.z - b.z)
         .forEach((tag) => {
+          const isSelected = currentSelected === tag.name;
+          const isHovered = currentHovered === tag.name;
           const isHighlighted = !highlightedTools || highlightedTools.includes(tag.name);
-          ctx.globalAlpha = isHighlighted ? 0.6 + (0.4 * (tag.z + 1)) / 2 : 0.14;
+          const emphasize = isSelected || isHovered;
+          ctx.globalAlpha = emphasize ? 1 : isHighlighted ? 0.6 + (0.4 * (tag.z + 1)) / 2 : 0.14;
           ctx.font = `600 ${12 + (tag.z + 1) * 4}px system-ui, sans-serif`;
           ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
           const boxWidth = ctx.measureText(tag.name).width + 14;
+          const boxX = tag.screenX - boxWidth / 2;
+          const boxY = tag.screenY - 13;
           ctx.fillStyle = '#0b0b0c';
-          ctx.fillRect(tag.screenX - boxWidth / 2, tag.screenY - 13, boxWidth, 26);
-          ctx.fillStyle = activeFocus && isHighlighted ? '#8ff0b5' : '#fff';
+          ctx.fillRect(boxX, boxY, boxWidth, 26);
+          if (isSelected || isHovered) {
+            ctx.strokeStyle = isSelected ? '#8ff0b5' : '#555558';
+            ctx.lineWidth = isSelected ? 1.25 : 1;
+            ctx.strokeRect(boxX + 0.5, boxY + 0.5, boxWidth - 1, 25);
+          }
+          ctx.fillStyle = isSelected || (activeFocus && isHighlighted) ? '#8ff0b5' : '#fff';
           ctx.fillText(tag.name, tag.screenX, tag.screenY);
         });
     };
@@ -228,9 +248,25 @@ export function ToolsGlobeCanvas({ focus }: ToolsGlobeCanvasProps) {
       return [event.clientX - rect.left, event.clientY - rect.top];
     };
 
+    const findHitTag = (px: number, py: number): GlobeTag | undefined =>
+      tags
+        .filter((tag) => Math.abs(tag.screenX - px) < 50 && Math.abs(tag.screenY - py) < 20)
+        .sort((a, b) => b.z - a.z)[0];
+
+    const clearHover = () => {
+      if (hoveredToolRef.current !== null) {
+        hoveredToolRef.current = null;
+        setIsHoveringTag(false);
+        if (reducedMotion) {
+          drawFrame();
+        }
+      }
+    };
+
     const handlePointerDown = (event: PointerEvent) => {
       const [px, py] = getLocalPoint(event);
       const isTouch = event.pointerType === 'touch';
+      clearHover();
       drag = {
         x: px,
         y: py,
@@ -255,8 +291,22 @@ export function ToolsGlobeCanvas({ focus }: ToolsGlobeCanvasProps) {
     };
 
     const handlePointerMove = (event: PointerEvent) => {
-      if (!drag) return;
       const [px, py] = getLocalPoint(event);
+
+      if (!drag) {
+        if (event.pointerType === 'touch') return;
+        const hit = findHitTag(px, py);
+        const nextHover = hit?.name ?? null;
+        if (hoveredToolRef.current !== nextHover) {
+          hoveredToolRef.current = nextHover;
+          setIsHoveringTag(nextHover !== null);
+          if (reducedMotion) {
+            drawFrame();
+          }
+        }
+        return;
+      }
+
       const dx = px - drag.x;
       const dy = py - drag.y;
 
@@ -303,9 +353,7 @@ export function ToolsGlobeCanvas({ focus }: ToolsGlobeCanvasProps) {
       if (!currentDrag || currentDrag.moved > 6) return;
 
       const [px, py] = getLocalPoint(event);
-      const hit = tags
-        .filter((tag) => Math.abs(tag.screenX - px) < 50 && Math.abs(tag.screenY - py) < 20)
-        .sort((a, b) => b.z - a.z)[0];
+      const hit = findHitTag(px, py);
 
       if (hit) {
         setSelectedTool(hit.name);
@@ -315,6 +363,11 @@ export function ToolsGlobeCanvas({ focus }: ToolsGlobeCanvasProps) {
     const handlePointerCancel = () => {
       drag = null;
       setIsDragging(false);
+      clearHover();
+    };
+
+    const handlePointerLeave = () => {
+      clearHover();
     };
 
     const handleVisibilityChange = () => {
@@ -331,6 +384,7 @@ export function ToolsGlobeCanvas({ focus }: ToolsGlobeCanvasProps) {
     canvas.addEventListener('pointermove', handlePointerMove);
     canvas.addEventListener('pointerup', handlePointerUp);
     canvas.addEventListener('pointercancel', handlePointerCancel);
+    canvas.addEventListener('pointerleave', handlePointerLeave);
     document.addEventListener('visibilitychange', handleVisibilityChange);
     motionQuery?.addEventListener('change', handleMotionChange);
 
@@ -366,6 +420,7 @@ export function ToolsGlobeCanvas({ focus }: ToolsGlobeCanvasProps) {
       canvas.removeEventListener('pointermove', handlePointerMove);
       canvas.removeEventListener('pointerup', handlePointerUp);
       canvas.removeEventListener('pointercancel', handlePointerCancel);
+      canvas.removeEventListener('pointerleave', handlePointerLeave);
       document.removeEventListener('visibilitychange', handleVisibilityChange);
       motionQuery?.removeEventListener('change', handleMotionChange);
     };
@@ -388,6 +443,7 @@ export function ToolsGlobeCanvas({ focus }: ToolsGlobeCanvasProps) {
         ref={canvasRef}
         role="img"
         aria-label={t.hero.globeAria}
+        data-hovering={isHoveringTag ? 'true' : undefined}
         data-dragging={isDragging ? 'true' : undefined}
       />
       <ul className="globe-tools" aria-label={t.hero.globeToolsListAria}>
