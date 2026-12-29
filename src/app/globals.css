@@ -139,7 +139,8 @@
 
 .hero {
   width: 100%;
-  min-height: 85vh;
+  min-height: calc(100vh - 52px);
+  min-height: calc(100svh - 52px);
   max-width: 1200px;
   margin: 0 auto;
   padding: 24px 20px;
