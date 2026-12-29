@@ -1,5 +1,6 @@
 'use client';
 
+import { useEffect } from 'react';
 import Link from 'next/link';
 import { getProjects } from '@/data/projects';
 import { buttonVariants } from '../ui/Button';
@@ -19,6 +20,12 @@ export function ProjectCaseStudy({ slug }: ProjectCaseStudyProps) {
   const projectIndex = featuredProjects.findIndex((p) => p.slug === slug);
   const project = projectIndex >= 0 ? featuredProjects[projectIndex] : undefined;
 
+  useEffect(() => {
+    if (project) {
+      document.title = `${project.title} · Tharcio Santos`;
+    }
+  }, [project]);
+
   if (!project) return null;
 
   const indexLabel = `0${projectIndex + 1}`;
@@ -27,7 +34,7 @@ export function ProjectCaseStudy({ slug }: ProjectCaseStudyProps) {
   const nextIndexLabel = `0${nextIndex + 1}`;
 
   return (
-    <article className="mx-auto w-full max-w-container min-w-0">
+    <article className="w-full min-w-0">
       {/* Navegação de retorno */}
       <div className="mb-8 flex flex-wrap items-center justify-between gap-4 border-b border-border-default pb-4">
         <Link

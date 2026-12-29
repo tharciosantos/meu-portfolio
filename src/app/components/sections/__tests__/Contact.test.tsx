@@ -68,7 +68,7 @@ describe('Contact', () => {
     expect(footer).toHaveTextContent(`© ${new Date().getFullYear()} Tharcio Santos · Caeté, MG`);
   });
 
-  it('copia o e-mail e exibe confirmação acessível', async () => {
+  it('copia o e-mail, atualiza o botão temporariamente e exibe confirmação acessível', async () => {
     const user = userEvent.setup();
     render(
       <LanguageProvider>
@@ -76,8 +76,10 @@ describe('Contact', () => {
       </LanguageProvider>
     );
 
-    await user.click(screen.getByRole('button', { name: 'Copiar e-mail' }));
+    const copyBtn = screen.getByRole('button', { name: 'Copiar e-mail' });
+    await user.click(copyBtn);
 
+    expect(copyBtn).toHaveTextContent('Copiado');
     const feedback = await screen.findByText('E-mail copiado.');
     expect(feedback).toBeInTheDocument();
     expect(feedback).toHaveClass('cta-copied');

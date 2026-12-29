@@ -31,7 +31,7 @@ export function ProjectCard({ project, reducedMotion }: ProjectCardProps) {
           observer.unobserve(element);
         }
       },
-      { threshold: 0.15 }
+      { threshold: 0.05 }
     );
 
     observer.observe(element);
