@@ -3,14 +3,100 @@
 import { useEffect, useRef } from 'react';
 import { useLanguage } from '@/app/hooks/useLanguage';
 
-const DOT_COUNT = 637;
-
 type DotPoint = {
   x?: number;
   y?: number;
   tx: number;
   ty: number;
 };
+
+export const NAME_GLYPHS: Record<string, readonly string[]> = {
+  T: '11111111111 11111111111 11111111111 00001110000 00001110000 00001110000 00001110000 00001110000 00001110000 00001110000 00001110000 00001110000 00001110000 00001110000 00001110000'.split(
+    ' '
+  ),
+  H: '11100000111 11100000111 11100000111 11100000111 11100000111 11100000111 11111111111 11111111111 11111111111 11100000111 11100000111 11100000111 11100000111 11100000111 11100000111'.split(
+    ' '
+  ),
+  A: '11111111111 11111111111 11111111111 11100000111 11100000111 11100000111 11111111111 11111111111 11111111111 11100000111 11100000111 11100000111 11100000111 11100000111 11100000111'.split(
+    ' '
+  ),
+  R: '11111111111 11111111111 11111111111 11100000111 11100000111 11100000111 11111111111 11111111111 11111111111 11101110000 11100111000 11100011100 11100001110 11100000111 11100000011'.split(
+    ' '
+  ),
+  C: '11111111111 11111111111 11111111111 11100000000 11100000000 11100000000 11100000000 11100000000 11100000000 11100000000 11100000000 11100000000 11111111111 11111111111 11111111111'.split(
+    ' '
+  ),
+  I: '1111111 1111111 1111111 0011100 0011100 0011100 0011100 0011100 0011100 0011100 0011100 0011100 1111111 1111111 1111111'.split(
+    ' '
+  ),
+  O: '11111111111 11111111111 11111111111 11100000111 11100000111 11100000111 11100000111 11100000111 11100000111 11100000111 11100000111 11100000111 11111111111 11111111111 11111111111'.split(
+    ' '
+  ),
+  S: '11111111111 11111111111 11111111111 11100000000 11100000000 11100000000 11111111111 11111111111 11111111111 00000000111 00000000111 00000000111 11111111111 11111111111 11111111111'.split(
+    ' '
+  ),
+  N: '11111000111 11111000111 11111100111 11111100111 11111100111 11111100111 11101110111 11101110111 11101110111 11100111111 11100111111 11100111111 11100111111 11100011111 11100011111'.split(
+    ' '
+  ),
+};
+
+const LINES = ['THARCIO', 'SANTOS'] as const;
+const LETTER_GAP = 2;
+const LINE_GAP = 4;
+const GLYPH_HEIGHT = 15;
+
+export type NameGridCell = {
+  col: number;
+  row: number;
+  lineCols: number;
+};
+
+export function buildNameGrid(): {
+  cells: NameGridCell[];
+  maxCols: number;
+  rows: number;
+  lineWidths: number[];
+} {
+  const cells: NameGridCell[] = [];
+  const lineWidths: number[] = [];
+
+  LINES.forEach((line, lineIndex) => {
+    let lineCols = 0;
+    for (let i = 0; i < line.length; i += 1) {
+      const glyph = NAME_GLYPHS[line[i]];
+      if (!glyph) continue;
+      if (i > 0) lineCols += LETTER_GAP;
+      lineCols += glyph[0].length;
+    }
+    lineWidths.push(lineCols);
+
+    let colOffset = 0;
+    const rowOffset = lineIndex * (GLYPH_HEIGHT + LINE_GAP);
+
+    for (let i = 0; i < line.length; i += 1) {
+      const glyph = NAME_GLYPHS[line[i]];
+      if (!glyph) continue;
+      if (i > 0) colOffset += LETTER_GAP;
+
+      for (let row = 0; row < glyph.length; row += 1) {
+        const pattern = glyph[row];
+        for (let col = 0; col < pattern.length; col += 1) {
+          if (pattern[col] === '1') {
+            cells.push({ col: colOffset + col, row: rowOffset + row, lineCols });
+          }
+        }
+      }
+
+      colOffset += glyph[0].length;
+    }
+  });
+
+  const maxCols = Math.max(...lineWidths);
+  const rows = LINES.length * GLYPH_HEIGHT + (LINES.length - 1) * LINE_GAP;
+  return { cells, maxCols, rows, lineWidths };
+}
+
+export const NAME_GRID = buildNameGrid();
 
 export function NameCanvas() {
   const { t } = useLanguage();
@@ -22,7 +108,7 @@ export function NameCanvas() {
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    const points: DotPoint[] = Array.from({ length: DOT_COUNT }, () => ({ tx: 0, ty: 0 }));
+    let points: DotPoint[] = [];
     let width = 0;
     let height = 0;
     let dotRadius = 0;
@@ -110,58 +196,38 @@ export function NameCanvas() {
 
       if (!width || !height) return;
 
-      const offscreen = document.createElement('canvas');
-      offscreen.width = width;
-      offscreen.height = height;
-      const offCtx = offscreen.getContext('2d');
-      if (!offCtx) return;
+      const horizontalPadding = 8;
+      const verticalPadding = 12;
+      const step = Math.min(
+        (width - horizontalPadding) / NAME_GRID.maxCols,
+        (height - verticalPadding) / NAME_GRID.rows
+      );
+      if (step <= 0) return;
 
-      const setFont = (size: number) => {
-        offCtx.font = `900 ${size}px system-ui, sans-serif`;
-      };
+      dotRadius = Math.max(1, step * 0.4);
 
-      setFont(100);
-      const measured = offCtx.measureText('THARCIO').width || 1;
-      const fontSize = Math.min(((width - 8) * 100) / measured, height * 0.47);
-      setFont(fontSize);
-      offCtx.textBaseline = 'middle';
-      offCtx.fillText('THARCIO', 2, height / 2 - fontSize * 0.48);
-      offCtx.fillText('SANTOS', 2, height / 2 + fontSize * 0.48);
+      const gridHeight = NAME_GRID.rows * step;
+      const offsetY = (height - gridHeight) / 2 + step / 2;
 
-      const imageData = offCtx.getImageData(0, 0, offscreen.width, offscreen.height).data;
-      let step = 18;
-      let sampled: Array<[number, number]> = [];
-
-      while (step > 2) {
-        sampled = [];
-        for (let y = step / 2; y < offscreen.height; y += step) {
-          for (let x = step / 2; x < offscreen.width; x += step) {
-            const alphaIndex = (Math.floor(y) * offscreen.width + Math.floor(x)) * 4 + 3;
-            if (imageData[alphaIndex] > 128) {
-              sampled.push([x, y]);
-            }
-          }
-        }
-        if (sampled.length >= DOT_COUNT) break;
-        step -= 0.2;
-      }
-
-      if (sampled.length === 0) return;
-
-      dotRadius = Math.max(1.3, step * 0.34);
-
-      points.forEach((point, index) => {
-        const [tx, ty] = sampled[Math.floor((index * sampled.length) / DOT_COUNT)];
-        point.tx = tx;
-        point.ty = ty;
-        if (point.x === undefined || point.y === undefined) {
-          point.x = reducedMotion ? tx : Math.random() * width;
-          point.y = reducedMotion ? ty : Math.random() * height;
-        }
+      points = NAME_GRID.cells.map(({ col, row, lineCols }, index) => {
+        const lineOffsetX = (width - lineCols * step) / 2 + step / 2;
+        const tx = lineOffsetX + col * step;
+        const ty = offsetY + row * step;
+        const prev = points[index];
+        return {
+          tx,
+          ty,
+          x: prev?.x ?? (reducedMotion ? tx : Math.random() * width),
+          y: prev?.y ?? (reducedMotion ? ty : Math.random() * height),
+        };
       });
 
       drawFrame();
-      syncLoop();
+      if (reducedMotion) {
+        stopLoop();
+      } else {
+        syncLoop();
+      }
     };
 
     const getLocalPoint = (event: PointerEvent): [number, number] => {
