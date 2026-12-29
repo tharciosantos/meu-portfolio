@@ -16,7 +16,7 @@ Apresentar a trajetória, os projetos próprios publicados, o código-fonte, dec
 
 ## Positioning
 
-Desenvolvedor Full Stack Júnior em busca de estágio ou vaga júnior, com projetos próprios publicados, com demo: aplicações completas, APIs, bancos de dados relacionais, controles de acesso e testes automatizados. Os principais são HelpFlow e ManutFlow.
+Desenvolvedor de Software Full Stack (aberto a posições Júnior e Estágio · presencial/híbrido em BH e região metropolitana, ou remoto), com projetos próprios publicados, com demo: aplicações completas, APIs, bancos de dados relacionais, controles de acesso e testes automatizados. Os principais são ManutFlow e HelpFlow.
 
 ## Operating Context
 
@@ -40,7 +40,7 @@ Desenvolvedor Full Stack Júnior em busca de estágio ou vaga júnior, com proje
 
 ## Evidence on Hand
 
-- **HelpFlow:** Sistema de help desk Full Stack com autenticação por credenciais e GitHub, recuperação de senha, RBAC, PostgreSQL, Supabase, Prisma, 316 testes Vitest em 25 suítes e 55 cenários E2E no Cypress (link da aplicação e repositório GitHub).
+- **HelpFlow:** Sistema de help desk Full Stack com autenticação por credenciais e GitHub, recuperação de senha, RBAC, PostgreSQL, Supabase, Prisma, 331 testes Vitest em 26 suítes e 55 cenários E2E no Cypress (link da aplicação e repositório GitHub).
 - **ManutFlow:** Sistema de gestão de manutenção, projeto próprio publicado com demo, 296 testes automatizados em 30 arquivos e 3 camadas de segurança (proxy.ts, getUser, RLS) (link da aplicação e repositório GitHub).
 - **Projetos complementares:** DevLinks (frontend React + API Express com Cloudinary/MongoDB, TanStack Query, E2E Cypress no fluxo de login/links), Lista de Mercado (PWA mobile-first offline), Crypto Dashboard (CoinGecko API).
 - **Currículo PDF:** Disponível em `/curriculo-tharcio-santos.pdf`.
