@@ -25,7 +25,7 @@ npm run build          # 5. Build Next.js
 
 - **Não alterar sem autorização:** `tsconfig.json`, `tailwind.config.js`, `next.config.mjs`, `eslint.config.mjs`, `.github/workflows/ci.yml`, `.husky/pre-commit`, `vitest.config.ts`.
 - **Não rodar sem autorização:** `npm install`, `npm uninstall`, `npm audit fix`.
-- **Git:** nunca commitar direto na `main`, nunca usar `--force` / `--force-with-lease`.
+- **Git:** nunca commitar direto na `main`, nunca usar `--force` / `--force-with-lease`; mensagens de commit e títulos/descrições de PR devem ser sempre em **português (PT-BR)** com acentuação correta.
 - **ESLint:** `eslint-config-next@16` usa flat config nativa (`FlatCompat` não funciona aqui).
 
 ## Convenções do Projeto
