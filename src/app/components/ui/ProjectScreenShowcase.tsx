@@ -330,7 +330,7 @@ export function ProjectScreenShowcase({
                   e.stopPropagation();
                   prevSlide();
                 }}
-                className="absolute left-2.5 top-1/2 z-20 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-control border border-border-default bg-btn-outline text-btn-outline-fg opacity-85 transition-[background-color,border-color,opacity,transform] duration-150 hover:border-border-hover hover:bg-btn-outline-hover hover:opacity-100 active:bg-btn-outline-active sm:h-8 sm:w-8 sm:opacity-70 sm:group-hover/showcase:opacity-100 focus-visible:opacity-100"
+                className="absolute left-2.5 top-1/2 z-20 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-control border border-border-hover bg-btn-outline text-btn-outline-fg opacity-95 shadow-card transition-[background-color,border-color,opacity,transform] duration-150 hover:border-text-secondary hover:bg-btn-outline-hover hover:opacity-100 active:bg-btn-outline-active sm:h-8 sm:w-8 sm:opacity-90 sm:group-hover/showcase:opacity-100 focus-visible:opacity-100"
                 aria-label={t.showcase.prev}
               >
                 <ChevronLeftIcon className="h-4 w-4" />
@@ -341,7 +341,7 @@ export function ProjectScreenShowcase({
                   e.stopPropagation();
                   nextSlide();
                 }}
-                className="absolute right-2.5 top-1/2 z-20 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-control border border-border-default bg-btn-outline text-btn-outline-fg opacity-85 transition-[background-color,border-color,opacity,transform] duration-150 hover:border-border-hover hover:bg-btn-outline-hover hover:opacity-100 active:bg-btn-outline-active sm:h-8 sm:w-8 sm:opacity-70 sm:group-hover/showcase:opacity-100 focus-visible:opacity-100"
+                className="absolute right-2.5 top-1/2 z-20 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-control border border-border-hover bg-btn-outline text-btn-outline-fg opacity-95 shadow-card transition-[background-color,border-color,opacity,transform] duration-150 hover:border-text-secondary hover:bg-btn-outline-hover hover:opacity-100 active:bg-btn-outline-active sm:h-8 sm:w-8 sm:opacity-90 sm:group-hover/showcase:opacity-100 focus-visible:opacity-100"
                 aria-label={t.showcase.next}
               >
                 <ChevronRightIcon className="h-4 w-4" />
