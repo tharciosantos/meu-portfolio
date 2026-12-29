@@ -1,19 +1,14 @@
 import { describe, expect, it } from 'vitest';
 import { getDictionary } from '../i18n';
 import { getProjects, projects, projectsEn } from '../projects';
-import { getCapabilities, capabilitiesEn } from '../capabilities';
-import { getCompetenciasAplicadas, getExperiencias } from '../experience';
+import { getExperiencias } from '../experience';
+import { GLOBE_TOOLS, GLOBE_TOOL_DESCRIPTIONS } from '../globe';
 
 describe('i18n (pt/en)', () => {
   it('retorna o dicionário correto por idioma', () => {
-    const ptHero = getDictionary('pt').hero;
-    expect(`${ptHero.headlineStart}${ptHero.headlineEm}${ptHero.headlineEnd}`).toBe(
-      'Desenvolvo sistemas completos, da interface aos dados.'
-    );
-    const enHero = getDictionary('en').hero;
-    expect(`${enHero.headlineStart}${enHero.headlineEm}${enHero.headlineEnd}`).toBe(
-      'I build complete systems, from interface to data.'
-    );
+    expect(getDictionary('pt').hero.role).toBe('Desenvolvedor full stack júnior · Caeté, MG');
+    expect(getDictionary('en').hero.role).toBe('Junior full stack developer · Caeté, Brazil');
+    expect(getDictionary('en').projects.caseStudyLink).toBe('Case study');
   });
 
   it('mantém a mesma estrutura de chaves entre pt e en', () => {
@@ -39,40 +34,23 @@ describe('i18n (pt/en)', () => {
     );
   });
 
-  it('declara os idiomas nos dois dicionários', () => {
-    const pt = getDictionary('pt').about;
-    const en = getDictionary('en').about;
-
-    expect(pt.languagesLabel).toBe('Idiomas');
-    expect(pt.languageEnglishShort).toContain('Básico');
-
-    expect(en.languagesLabel).toBe('Languages');
-    expect(en.languageEnglishShort).toContain('Basic');
-
-    expect(pt.languageEnglishShort).not.toBe(en.languageEnglishShort);
+  it('mantém descrições do globo para todas as ferramentas em PT e EN', () => {
+    expect(Object.keys(GLOBE_TOOL_DESCRIPTIONS.pt)).toEqual([...GLOBE_TOOLS]);
+    expect(Object.keys(GLOBE_TOOL_DESCRIPTIONS.en)).toEqual([...GLOBE_TOOLS]);
   });
 
   it('seleciona projetos em inglês quando solicitado', () => {
     expect(getProjects('pt')).toEqual(projects);
     expect(getProjects('en')).toEqual(projectsEn);
     expect(getProjects('en')[0].shortTitle).toBe('ManutFlow');
-    expect(getProjects('en').find((p) => p.shortTitle === 'Grocery List')).toBeTruthy();
-    expect(getProjects('en')[0].description).not.toBe(getProjects('pt')[0].description);
+    expect(getProjects('en')[0].cardDescription).not.toBe(getProjects('pt')[0].cardDescription);
   });
 
-  it('seleciona capacidades em inglês quando solicitado', () => {
-    expect(getCapabilities('en')).toEqual(capabilitiesEn);
-    expect(getCapabilities('en')[1].title).toBe('Backend & Security');
-    expect(getCapabilities('en').every((c) => c.id)).toBe(true);
-  });
-
-  it('seleciona experiências e competências em inglês quando solicitado', () => {
-    expect(getExperiencias('en')[0].role).toBe('IT Support and Maintenance Technician');
-    expect(getCompetenciasAplicadas('en')[0].title).toBe('Problem investigation and solving');
-    expect(getCompetenciasAplicadas('pt')).toHaveLength(4);
-    expect(getCompetenciasAplicadas('pt').every((item) => item.title && item.description)).toBe(
-      true
-    );
+  it('seleciona experiências em inglês na mesma ordem cronológica', () => {
+    const pt = getExperiencias('pt');
+    const en = getExperiencias('en');
+    expect(pt.map((item) => item.org)).toEqual(['Komaq', 'EPOS', 'Autônomo']);
+    expect(en.map((item) => item.org)).toEqual(['Komaq', 'EPOS', 'Self-employed']);
   });
 
   it('mantém slugs únicos e estáveis entre os idiomas', () => {

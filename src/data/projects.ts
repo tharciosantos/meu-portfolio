@@ -1,4 +1,5 @@
 import type { Language } from './i18n/types';
+import { TEST_COUNTS } from './testCounts';
 
 export type ProjectScreen = {
   label: string;
@@ -17,8 +18,12 @@ export type Project = {
   shortTitle: string;
   slug: string;
   description: string;
+  cardDescription: string;
+  cardMeta: string;
+  cardLayout?: 'wide';
   imageUrl?: string;
   imageAlt?: string;
+  cardImageAlt?: string;
   screens?: ProjectScreen[];
   githubUrl: string;
   demoUrl?: string;
@@ -46,18 +51,18 @@ export const projects: Project[] = [
     status: 'production',
     description:
       'Sistema completo para cadastro de equipamentos, abertura de ordens de serviço e dashboard com indicadores de status e prioridade.',
+    cardDescription: 'Ordens de manutenção, com indicadores de SLA e histórico.',
+    cardMeta: `Next.js · TypeScript · Supabase RLS · ${TEST_COUNTS.manutflow.total} testes`,
     responsibility:
       'Modelagem e implementação do sistema de equipamentos, ordens de serviço e indicadores operacionais. A experiência prática com suporte e manutenção de TI ajudou a aproximar o produto de rotinas reais de equipamentos e manutenção.',
     challenge:
       'Garantir que cada usuário acesse apenas seus próprios equipamentos e ordens de manutenção.',
     decision:
       'Aplicar proteção em três camadas com proxy, getUser() na API e Row Level Security no banco.',
-    outcome:
-      'Sistema publicado em produção com isolamento de dados garantido em 3 camadas (proxy, API getUser e RLS), 296 testes automatizados em 30 suítes e acesso demo imediato sem fricção de cadastro.',
-    technicalHighlight:
-      'Segurança em três camadas (Proxy, API getUser e Supabase RLS), modelagem PostgreSQL e suíte de 296 testes unitários no Vitest.',
+    outcome: `Sistema publicado em produção com isolamento de dados garantido em 3 camadas (proxy, API getUser e RLS), ${TEST_COUNTS.manutflow.total} testes automatizados e acesso demo imediato sem fricção de cadastro.`,
+    technicalHighlight: `Segurança em três camadas (Proxy, API getUser e Supabase RLS), modelagem PostgreSQL e suíte de ${TEST_COUNTS.manutflow.total} testes unitários no Vitest.`,
     evidence: [
-      '296 testes automatizados em 30 arquivos',
+      `${TEST_COUNTS.manutflow.total} testes automatizados`,
       'CRUD completo com busca, filtros, paginação e histórico',
       'Proteção em camadas com sessão, user_id e RLS',
       'Acesso de demonstração com 1-clique e dados pré-carregados',
@@ -65,7 +70,11 @@ export const projects: Project[] = [
     ],
     demoNote:
       'Inclui simulador interativo de ordens e acesso demo com 1-clique com equipamentos pré-cadastrados.',
-    metrics: ['296 testes automatizados', 'Simulador Industrial', 'Supabase RLS'],
+    metrics: [
+      `${TEST_COUNTS.manutflow.total} testes automatizados`,
+      'Simulador Industrial',
+      'Supabase RLS',
+    ],
     architectureLinks: [
       {
         label: 'Segurança RLS e Proxy',
@@ -73,7 +82,7 @@ export const projects: Project[] = [
         badge: 'Supabase RLS',
       },
       {
-        label: '296 Testes Automatizados (30 Suítes)',
+        label: `${TEST_COUNTS.manutflow.total} Testes Automatizados`,
         url: 'https://github.com/tharciosantos/manutflow/tree/main/src',
         badge: 'Vitest',
       },
@@ -83,6 +92,7 @@ export const projects: Project[] = [
     imageUrl: '/images/manutflow-screenshot.webp',
     imageAlt:
       'Dashboard do ManutFlow em tema escuro com prazos de SLA, ordens urgentes, prioridades e indicadores de equipamentos',
+    cardImageAlt: 'Tela principal do ManutFlow',
     screens: [
       {
         label: 'Início',
@@ -118,14 +128,15 @@ export const projects: Project[] = [
     status: 'production',
     description:
       'Sistema full stack para abertura, acompanhamento e gerenciamento de chamados internos.',
+    cardDescription: 'Service desk multiempresa, com dados isolados por empresa.',
+    cardMeta: `Next.js · Prisma · NextAuth · ${TEST_COUNTS.helpflow.unit} testes + ${TEST_COUNTS.helpflow.e2e} E2E`,
     responsibility:
       'Desenvolvimento do produto como projeto próprio, da interface e das regras de negócio à persistência e ao deploy.',
     challenge:
       'Organizar autenticação, permissões, regras de negócio e histórico sem comprometer a clareza do fluxo.',
     decision:
       'Separar acessos com roles CLIENT/AGENT e centralizar validação com Zod e persistência com Prisma.',
-    outcome:
-      'Plataforma publicada em produção com autenticação multi-provedor, autorização RBAC (Client/Agent), isolamento entre empresas e cobertura de 331 testes Vitest em 26 suítes mais 55 cenários E2E no Cypress.',
+    outcome: `Plataforma publicada em produção com autenticação multi-provedor, autorização RBAC (Client/Agent), isolamento entre empresas e cobertura de ${TEST_COUNTS.helpflow.unit} testes unitários no Vitest mais ${TEST_COUNTS.helpflow.e2e} cenários E2E no Cypress.`,
     technicalHighlight:
       'Autorização RBAC (Client/Agent) com NextAuth e JWT, validações centralizadas com Zod e persistência relacional com Prisma ORM.',
     evidence: [
@@ -133,11 +144,15 @@ export const projects: Project[] = [
       'Controle de acesso por perfil, isolamento entre empresas e propriedade de chamados',
       'Acesso de demonstração com 1-clique (visões Client e Agent)',
       'CRUD paginado de tickets com status e prioridades',
-      '331 testes Vitest em 26 suítes + 55 cenários E2E no Cypress',
+      `${TEST_COUNTS.helpflow.unit} testes unitários no Vitest + ${TEST_COUNTS.helpflow.e2e} cenários E2E no Cypress`,
     ],
     demoNote:
       'Inclui simulador interativo na tela inicial e acesso demo com 1-clique para Solicitante e Agente.',
-    metrics: ['Simulador Interativo', 'RBAC (Client/Agent)', 'NextAuth + JWT'],
+    metrics: [
+      `${TEST_COUNTS.helpflow.unit} testes + ${TEST_COUNTS.helpflow.e2e} E2E`,
+      'RBAC (Client/Agent)',
+      'NextAuth + JWT',
+    ],
     architectureLinks: [
       {
         label: 'Modelagem Prisma & PostgreSQL',
@@ -160,6 +175,7 @@ export const projects: Project[] = [
     imageUrl: '/images/helpflow-screenshot.webp',
     imageAlt:
       'Painel da equipe de TI no HelpFlow com interface clara e minimalista, KPIs horizontais no topo, métricas de atendimento e fila de chamados filtrável',
+    cardImageAlt: 'Tela principal do HelpFlow',
     screens: [
       {
         label: 'Início',
@@ -188,9 +204,9 @@ export const projects: Project[] = [
       },
     ],
     githubUrl: 'https://github.com/tharciosantos/helpflow',
-    demoUrl: 'https://helpflow.vercel.app/',
+    demoUrl: 'https://helpflow.vercel.app',
     demoLabel: 'Acessar aplicação',
-    tags: ['Next.js 16', 'React', 'JavaScript', 'Prisma', 'Supabase', 'NextAuth', 'Sonner'],
+    tags: ['Next.js', 'React', 'JavaScript', 'Prisma', 'Supabase', 'NextAuth', 'Zod'],
     kind: 'featured',
   },
   {
@@ -200,45 +216,16 @@ export const projects: Project[] = [
     status: 'demo',
     description:
       'Plataforma full-stack de links estilo Linktree com frontend e API em repositórios separados, autenticação JWT, upload de avatar via Cloudinary e perfil público.',
-    outcome: 'Upload · sincronização · testes E2E',
-    imageUrl: '/images/screenshot-devlinks.webp',
+    cardDescription: 'Perfil público de links, com API REST própria.',
+    cardMeta: `React · Express · MongoDB · ${TEST_COUNTS.devlinks.api} testes de API + E2E`,
+    cardLayout: 'wide',
+    imageUrl: '/images/devlinks/tela-dashboard.webp',
     imageAlt: 'Dashboard do DevLinks com gerenciamento de links e perfil público',
+    cardImageAlt: 'Tela principal do DevLinks',
     githubUrl: 'https://github.com/tharciosantos/devlinks-web',
-    demoUrl: 'https://devlinks-web-api.vercel.app/',
+    demoUrl: 'https://devlinks-web-api.vercel.app',
     demoLabel: 'Acessar aplicação',
-    tags: ['React', 'TanStack Query', 'Express', 'MongoDB', 'Cloudinary', 'Cypress'],
-    kind: 'secondary',
-  },
-  {
-    title: 'Lista de Mercado: PWA',
-    shortTitle: 'Lista de Mercado',
-    slug: 'lista-de-mercado',
-    status: 'demo',
-    description:
-      'Aplicação web progressiva para organizar compras por corredores, calcular o progresso da compra em tempo real, auto-categorizar produtos e compartilhar no WhatsApp.',
-    outcome: 'PWA · 220 itens · 100% offline',
-    imageUrl: '/images/lista-mercado-screenshot.webp',
-    imageAlt: 'Interface do Lista de Mercado com lista de produtos e setores',
-    githubUrl: 'https://github.com/tharciosantos/lista-mercado',
-    demoUrl: 'https://lista-mercado-sage.vercel.app/',
-    demoLabel: 'Acessar PWA',
-    tags: ['React', 'Vite', 'PWA', 'Tailwind CSS', 'Offline-First'],
-    kind: 'secondary',
-  },
-  {
-    title: 'Crypto Dashboard',
-    shortTitle: 'Crypto Dashboard',
-    slug: 'crypto-dashboard',
-    status: 'demo',
-    description:
-      'Painel financeiro para consulta de cotações, variações de 24h, indicadores de mercado e páginas dinâmicas detalhadas por ativo.',
-    outcome: 'Painel de criptomoedas · CoinGecko API · rotas dinâmicas',
-    imageUrl: '/images/screenshot-crypto.webp',
-    imageAlt: 'Dashboard de criptomoedas com cotações, KPIs e filtros',
-    githubUrl: 'https://github.com/tharciosantos/crypto-dashboard',
-    demoUrl: 'https://crypto-dashboard-five-sandy.vercel.app/',
-    demoLabel: 'Acessar dashboard',
-    tags: ['Next.js', 'React', 'CoinGecko API', 'Tailwind CSS', 'Criptomoedas'],
+    tags: ['React', 'Express', 'MongoDB', 'Cloudinary', 'Cypress'],
     kind: 'secondary',
   },
 ];
@@ -251,17 +238,17 @@ export const projectsEn: Project[] = [
     status: 'production',
     description:
       'A complete system for registering equipment, opening service orders, and a dashboard with status and priority indicators.',
+    cardDescription: 'Maintenance work orders, with SLA indicators and history.',
+    cardMeta: `Next.js · TypeScript · Supabase RLS · ${TEST_COUNTS.manutflow.total} tests`,
     responsibility:
       'Modeling and implementation of the equipment system, service orders, and operational indicators. Hands-on experience with IT support and maintenance helped bring the product closer to real equipment and maintenance routines.',
     challenge: 'Ensuring each user accesses only their own equipment and maintenance orders.',
     decision:
       'Applying three-layer protection with a proxy, getUser() in the API, and Row Level Security in the database.',
-    outcome:
-      'Live in production with three-layer data isolation (proxy, API getUser, and RLS), 296 automated tests across 30 suites, and instant 1-click demo access with zero signup friction.',
-    technicalHighlight:
-      'Three-layer security (Proxy, API getUser, and Supabase RLS), PostgreSQL modeling, and a suite of 296 unit tests in Vitest.',
+    outcome: `Live in production with three-layer data isolation (proxy, API getUser, and RLS), ${TEST_COUNTS.manutflow.total} automated tests, and instant 1-click demo access with zero signup friction.`,
+    technicalHighlight: `Three-layer security (Proxy, API getUser, and Supabase RLS), PostgreSQL modeling, and a suite of ${TEST_COUNTS.manutflow.total} unit tests in Vitest.`,
     evidence: [
-      '296 automated tests in 30 files',
+      `${TEST_COUNTS.manutflow.total} automated tests`,
       'Full CRUD with search, filters, pagination, and history',
       'Layered protection with session, user_id, and RLS',
       '1-click demo access with preloaded data',
@@ -269,7 +256,11 @@ export const projectsEn: Project[] = [
     ],
     demoNote:
       'Includes an interactive order simulator and 1-click demo access with pre-registered equipment.',
-    metrics: ['296 automated tests', 'Industrial Simulator', 'Supabase RLS'],
+    metrics: [
+      `${TEST_COUNTS.manutflow.total} automated tests`,
+      'Industrial Simulator',
+      'Supabase RLS',
+    ],
     architectureLinks: [
       {
         label: 'RLS and Proxy Security',
@@ -277,7 +268,7 @@ export const projectsEn: Project[] = [
         badge: 'Supabase RLS',
       },
       {
-        label: '296 Automated Tests (30 Suites)',
+        label: `${TEST_COUNTS.manutflow.total} Automated Tests`,
         url: 'https://github.com/tharciosantos/manutflow/tree/main/src',
         badge: 'Vitest',
       },
@@ -286,6 +277,7 @@ export const projectsEn: Project[] = [
     imageUrl: '/images/manutflow-screenshot.webp',
     imageAlt:
       'ManutFlow dark-mode dashboard with SLA deadlines, urgent orders, priorities, and equipment indicators',
+    cardImageAlt: 'ManutFlow main screen',
     screens: [
       {
         label: 'Home',
@@ -320,14 +312,15 @@ export const projectsEn: Project[] = [
     slug: 'helpflow',
     status: 'production',
     description: 'Full-stack system for opening, tracking, and managing internal tickets.',
+    cardDescription: 'Multi-tenant service desk, with data isolated per company.',
+    cardMeta: `Next.js · Prisma · NextAuth · ${TEST_COUNTS.helpflow.unit} tests + ${TEST_COUNTS.helpflow.e2e} E2E`,
     responsibility:
       'Product development as a personal project, from interface and business rules to persistence and deploy.',
     challenge:
       'Organizing authentication, permissions, business rules, and history without compromising flow clarity.',
     decision:
       'Separating access with CLIENT/AGENT roles and centralizing validation with Zod and persistence with Prisma.',
-    outcome:
-      'Live in production with multi-provider authentication, RBAC authorization (Client/Agent), tenant isolation, and 331 Vitest tests across 26 suites plus 55 Cypress E2E scenarios.',
+    outcome: `Live in production with multi-provider authentication, RBAC authorization (Client/Agent), tenant isolation, and ${TEST_COUNTS.helpflow.unit} Vitest unit tests plus ${TEST_COUNTS.helpflow.e2e} Cypress E2E scenarios.`,
     technicalHighlight:
       'RBAC authorization (Client/Agent) with NextAuth and JWT, centralized validation with Zod, and relational persistence with Prisma ORM.',
     evidence: [
@@ -335,11 +328,15 @@ export const projectsEn: Project[] = [
       'Access control by role, tenant isolation, and ticket ownership',
       '1-click demo access (Client and Agent views)',
       'Paginated ticket CRUD with status and priorities',
-      '331 Vitest tests in 26 suites + 55 Cypress E2E scenarios',
+      `${TEST_COUNTS.helpflow.unit} Vitest unit tests + ${TEST_COUNTS.helpflow.e2e} Cypress E2E scenarios`,
     ],
     demoNote:
       'Includes an interactive simulator on the home screen and 1-click demo access for Requester and Agent.',
-    metrics: ['Interactive Simulator', 'RBAC (Client/Agent)', 'NextAuth + JWT'],
+    metrics: [
+      `${TEST_COUNTS.helpflow.unit} tests + ${TEST_COUNTS.helpflow.e2e} E2E`,
+      'RBAC (Client/Agent)',
+      'NextAuth + JWT',
+    ],
     architectureLinks: [
       {
         label: 'Prisma & PostgreSQL Modeling',
@@ -361,6 +358,7 @@ export const projectsEn: Project[] = [
     imageUrl: '/images/helpflow-screenshot.webp',
     imageAlt:
       'HelpFlow IT support dashboard featuring a clean light minimalist interface, top horizontal KPIs, service metrics, and a filterable ticket queue',
+    cardImageAlt: 'HelpFlow main screen',
     screens: [
       {
         label: 'Home',
@@ -389,9 +387,9 @@ export const projectsEn: Project[] = [
       },
     ],
     githubUrl: 'https://github.com/tharciosantos/helpflow',
-    demoUrl: 'https://helpflow.vercel.app/',
+    demoUrl: 'https://helpflow.vercel.app',
     demoLabel: 'Open app',
-    tags: ['Next.js 16', 'React', 'JavaScript', 'Prisma', 'Supabase', 'NextAuth', 'Sonner'],
+    tags: ['Next.js', 'React', 'JavaScript', 'Prisma', 'Supabase', 'NextAuth', 'Zod'],
     kind: 'featured',
   },
   {
@@ -401,45 +399,16 @@ export const projectsEn: Project[] = [
     status: 'demo',
     description:
       'Full-stack Linktree-style links platform with frontend and API in separate repositories, JWT authentication, avatar upload via Cloudinary, and a public profile.',
-    outcome: 'Upload · sync · E2E tests',
-    imageUrl: '/images/screenshot-devlinks.webp',
+    cardDescription: 'Public link profile, with its own REST API.',
+    cardMeta: `React · Express · MongoDB · ${TEST_COUNTS.devlinks.api} API tests + E2E`,
+    cardLayout: 'wide',
+    imageUrl: '/images/devlinks/tela-dashboard.webp',
     imageAlt: 'DevLinks dashboard with link management and public profile',
+    cardImageAlt: 'DevLinks main screen',
     githubUrl: 'https://github.com/tharciosantos/devlinks-web',
-    demoUrl: 'https://devlinks-web-api.vercel.app/',
+    demoUrl: 'https://devlinks-web-api.vercel.app',
     demoLabel: 'Open app',
-    tags: ['React', 'TanStack Query', 'Express', 'MongoDB', 'Cloudinary', 'Cypress'],
-    kind: 'secondary',
-  },
-  {
-    title: 'Grocery List: PWA',
-    shortTitle: 'Grocery List',
-    slug: 'lista-de-mercado',
-    status: 'demo',
-    description:
-      'Progressive web app for organizing shopping by aisles, calculating purchase progress in real time, auto-categorizing products, and sharing on WhatsApp.',
-    outcome: 'PWA · 220 items · 100% offline',
-    imageUrl: '/images/lista-mercado-screenshot.webp',
-    imageAlt: 'Grocery List interface with product list and sectors',
-    githubUrl: 'https://github.com/tharciosantos/lista-mercado',
-    demoUrl: 'https://lista-mercado-sage.vercel.app/',
-    demoLabel: 'Open PWA',
-    tags: ['React', 'Vite', 'PWA', 'Tailwind CSS', 'Offline-First'],
-    kind: 'secondary',
-  },
-  {
-    title: 'Crypto Dashboard',
-    shortTitle: 'Crypto Dashboard',
-    slug: 'crypto-dashboard',
-    status: 'demo',
-    description:
-      'Financial panel for checking quotes, 24h changes, market indicators, and dynamic detail pages per asset.',
-    outcome: 'Cryptocurrency dashboard · CoinGecko API · dynamic routes',
-    imageUrl: '/images/screenshot-crypto.webp',
-    imageAlt: 'Cryptocurrency dashboard with quotes, KPIs, and filters',
-    githubUrl: 'https://github.com/tharciosantos/crypto-dashboard',
-    demoUrl: 'https://crypto-dashboard-five-sandy.vercel.app/',
-    demoLabel: 'Open dashboard',
-    tags: ['Next.js', 'React', 'CoinGecko API', 'Tailwind CSS', 'FinTech'],
+    tags: ['React', 'Express', 'MongoDB', 'Cloudinary', 'Cypress'],
     kind: 'secondary',
   },
 ];

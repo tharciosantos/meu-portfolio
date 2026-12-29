@@ -1,19 +1,49 @@
 import { describe, it, expect } from 'vitest';
-import { projects } from '../projects';
+import { projects, projectsEn } from '../projects';
+import { TEST_COUNTS } from '../testCounts';
 
 describe('projects', () => {
-  it('deve ter pelo menos um projeto', () => {
-    expect(projects.length).toBeGreaterThan(0);
-  });
-
-  it('deve ter exatamente dois projetos em destaque (ManutFlow e HelpFlow)', () => {
+  it('mantém exatamente dois projetos em destaque (ManutFlow e HelpFlow) e DevLinks como faixa menor', () => {
     const destaques = projects.filter((project) => project.kind === 'featured');
-    expect(destaques).toHaveLength(2);
-    expect(destaques[0].shortTitle).toBe('ManutFlow');
-    expect(destaques[1].shortTitle).toBe('HelpFlow');
+    const secundarios = projects.filter((project) => project.kind === 'secondary');
+
+    expect(destaques.map((p) => p.slug)).toEqual(['manutflow', 'helpflow']);
+    expect(secundarios.map((p) => p.slug)).toEqual(['devlinks']);
   });
 
-  it('projetos em destaque devem apresentar autoria e evidências técnicas', () => {
+  it('usa a fonte única de contagens de testes nos cards e estudos de caso sem mencionar arquivos ou suítes', () => {
+    const allProjects = [...projects, ...projectsEn];
+
+    for (const project of allProjects) {
+      const texts = [
+        project.cardMeta,
+        project.outcome ?? '',
+        project.technicalHighlight ?? '',
+        ...(project.evidence ?? []),
+        ...(project.metrics ?? []),
+        ...(project.architectureLinks?.map((link) => link.label) ?? []),
+      ].join(' ');
+
+      expect(texts).not.toMatch(/suítes|suites|arquivos|files/i);
+    }
+
+    const manutflow = projects.find((p) => p.slug === 'manutflow')!;
+    expect(manutflow.cardMeta).toContain(`${TEST_COUNTS.manutflow.total} testes`);
+    expect(manutflow.outcome).toContain(`${TEST_COUNTS.manutflow.total} testes`);
+
+    const helpflow = projects.find((p) => p.slug === 'helpflow')!;
+    expect(helpflow.cardMeta).toContain(
+      `${TEST_COUNTS.helpflow.unit} testes + ${TEST_COUNTS.helpflow.e2e} E2E`
+    );
+    expect(helpflow.outcome).toContain(`${TEST_COUNTS.helpflow.unit} testes unitários`);
+    expect(helpflow.outcome).toContain(`${TEST_COUNTS.helpflow.e2e} cenários E2E`);
+
+    const devlinks = projects.find((p) => p.slug === 'devlinks')!;
+    expect(devlinks.cardMeta).toContain(`${TEST_COUNTS.devlinks.api} testes de API + E2E`);
+    expect(devlinks.imageUrl).toBe('/images/devlinks/tela-dashboard.webp');
+  });
+
+  it('mantém evidências técnicas e links de arquitetura nos cases principais', () => {
     const destaques = projects.filter((project) => project.kind === 'featured');
 
     destaques.forEach((project) => {
@@ -21,81 +51,9 @@ describe('projects', () => {
       expect(project.challenge).toBeTruthy();
       expect(project.decision).toBeTruthy();
       expect(project.evidence?.length).toBeGreaterThan(0);
-      expect(project.nextStep).toBeTruthy();
-    });
-  });
-
-  it('ManutFlow deve apresentar evidências verificáveis de qualidade e segurança', () => {
-    const manutflow = projects.find((p) => p.shortTitle === 'ManutFlow');
-
-    expect(manutflow).toBeTruthy();
-    expect(manutflow!.kind).toBe('featured');
-    expect(manutflow).toHaveProperty('demoUrl');
-    expect(manutflow).toHaveProperty('imageUrl');
-    expect(manutflow!.evidence).toContain('296 testes automatizados em 30 arquivos');
-    expect(manutflow!.evidence).toContain('Proteção em camadas com sessão, user_id e RLS');
-  });
-
-  it('HelpFlow deve evidenciar autenticação, autorização e testes', () => {
-    const helpflow = projects.find((p) => p.shortTitle === 'HelpFlow');
-
-    expect(helpflow).toBeTruthy();
-    expect(helpflow!.evidence).toContain(
-      'Autenticação por credenciais e GitHub, com recuperação de senha'
-    );
-    expect(helpflow!.evidence).toContain(
-      '331 testes Vitest em 26 suítes + 55 cenários E2E no Cypress'
-    );
-  });
-
-  it('deve manter os projetos secundários compactos e identificados', () => {
-    const secundarios = projects.filter((project) => project.kind === 'secondary');
-
-    expect(secundarios.map((project) => project.shortTitle)).toEqual([
-      'DevLinks',
-      'Lista de Mercado',
-      'Crypto Dashboard',
-    ]);
-    secundarios.forEach((project) => {
-      expect(project.imageUrl).toBeTruthy();
-      expect(project.tags.length).toBeGreaterThan(0);
+      expect(project.architectureLinks?.length).toBeGreaterThan(0);
       expect(project.demoUrl).toBeTruthy();
-      expect(project.screens).toBeUndefined();
-      expect(project.technicalHighlight).toBeUndefined();
-      expect(project.responsibility).toBeUndefined();
-      expect(project.challenge).toBeUndefined();
-      expect(project.decision).toBeUndefined();
-      expect(project.evidence).toBeUndefined();
-      expect(project.metrics).toBeUndefined();
-      expect(project.architectureLinks).toBeUndefined();
-      expect(project.demoNote).toBeUndefined();
-      expect(project.nextStep).toBeUndefined();
+      expect(project.imageUrl).toBeTruthy();
     });
-  });
-
-  it('todos os projetos devem ter título, GitHub e classificação', () => {
-    projects.forEach((projeto) => {
-      expect(projeto.title).toBeTruthy();
-      expect(projeto.githubUrl).toBeTruthy();
-      expect(['featured', 'secondary']).toContain(projeto.kind);
-    });
-  });
-
-  it('DevLinks deve permanecer como card secundário com demo e código', () => {
-    const devlinks = projects.find((p) => p.shortTitle === 'DevLinks');
-
-    expect(devlinks).toBeTruthy();
-    expect(devlinks!.kind).toBe('secondary');
-    expect(devlinks!.demoUrl).toContain('devlinks');
-    expect(devlinks!.githubUrl).toContain('devlinks-web');
-    expect(devlinks!.tags).toContain('Cloudinary');
-  });
-
-  it('projetos principais devem conter deep links de arquitetura válidos', () => {
-    const manutflow = projects.find((p) => p.shortTitle === 'ManutFlow');
-    expect(manutflow?.architectureLinks).toBeDefined();
-    expect(manutflow!.architectureLinks!.length).toBeGreaterThan(0);
-    expect(manutflow!.architectureLinks![0]).toHaveProperty('label');
-    expect(manutflow!.architectureLinks![0].url).toContain('github.com');
   });
 });

@@ -1,73 +1,141 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
+import { act, fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import Contact from '../Contact';
-import { WHATSAPP_URL } from '@/data/constants';
+import { LanguageProvider } from '../../LanguageProvider';
 
-beforeEach(() => {
-  Object.defineProperty(navigator, 'clipboard', {
-    value: { writeText: vi.fn().mockResolvedValue(undefined) },
-    configurable: true,
-    writable: true,
-  });
-});
+type IntersectionCallback = (entries: Array<{ isIntersecting: boolean }>) => void;
 
 describe('Contact', () => {
-  it('deve apresentar a nova chamada e os canais de contato', () => {
-    render(<Contact />);
+  let intersectionCallback: IntersectionCallback | null = null;
+  let disconnectMock: ReturnType<typeof vi.fn>;
 
-    expect(
-      screen.getByRole('heading', { name: 'Vamos conversar sobre uma oportunidade' })
-    ).toBeInTheDocument();
-    expect(screen.getByText('Disponível para contratação')).toBeInTheDocument();
-    expect(
-      screen.getByText(
-        'Aberto a posições Júnior e Estágio · Presencial/híbrido em BH e região metropolitana, ou remoto.'
-      )
-    ).toBeInTheDocument();
-    expect(screen.getByText('Remoto')).toBeInTheDocument();
-    expect(screen.getByText('Híbrido')).toBeInTheDocument();
-    expect(screen.getByText('Presencial em BH e região')).toBeInTheDocument();
-    expect(screen.getByText('Início imediato')).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /LinkedIn/i })).toHaveAttribute(
-      'href',
-      'https://www.linkedin.com/in/tharcio-santos-dev/'
+  beforeEach(() => {
+    intersectionCallback = null;
+    disconnectMock = vi.fn();
+
+    class IntersectionObserverMock {
+      observe = vi.fn();
+      unobserve = vi.fn();
+      disconnect = disconnectMock;
+      constructor(cb: IntersectionCallback) {
+        intersectionCallback = cb;
+      }
+    }
+
+    Object.defineProperty(globalThis, 'IntersectionObserver', {
+      configurable: true,
+      writable: true,
+      value: IntersectionObserverMock,
+    });
+
+    Object.defineProperty(navigator, 'clipboard', {
+      value: { writeText: vi.fn().mockResolvedValue(undefined) },
+      configurable: true,
+      writable: true,
+    });
+  });
+
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  it('apresenta chamada, canais permitidos e rodapé com ano automático sem WhatsApp', () => {
+    render(
+      <LanguageProvider>
+        <Contact />
+      </LanguageProvider>
     );
-    expect(screen.getByRole('link', { name: /GitHub/i })).toHaveAttribute(
+
+    expect(screen.getByRole('heading', { level: 2, name: 'Contato' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 3, name: 'Vamos conversar?' })).toBeInTheDocument();
+    expect(
+      screen.getByText('Estágio ou vaga júnior: presencial ou híbrido em BH e região, ou remoto.')
+    ).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Copiar e-mail' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'LinkedIn' })).toHaveAttribute(
+      'href',
+      'https://www.linkedin.com/in/tharcio-santos-dev'
+    );
+    expect(screen.getByRole('link', { name: 'GitHub' })).toHaveAttribute(
       'href',
       'https://github.com/tharciosantos'
     );
-    expect(screen.getByRole('link', { name: 'Abrir' })).toHaveAttribute(
-      'href',
-      '/curriculo-tharcio-santos.pdf'
-    );
-    expect(screen.getByText('Currículo')).toBeInTheDocument();
+    expect(screen.queryByText(/whatsapp/i)).not.toBeInTheDocument();
+    expect(screen.getByText('tharciosantos09@gmail.com')).toBeInTheDocument();
+
+    const footer = screen.getByRole('contentinfo');
+    expect(footer).toHaveTextContent(`© ${new Date().getFullYear()} Tharcio Santos · Caeté, MG`);
   });
 
-  it('deve renderizar o CTA primário do WhatsApp', () => {
-    render(<Contact />);
-    const whatsappLink = screen.getByRole('link', { name: /Chamar pelo WhatsApp/i });
-    expect(whatsappLink).toHaveAttribute('href', WHATSAPP_URL);
-    expect(whatsappLink).toHaveAttribute('target', '_blank');
-    expect(whatsappLink).toHaveAttribute('rel', 'noopener noreferrer');
-  });
-
-  it('deve renderizar o botão de copiar e-mail', () => {
-    render(<Contact />);
-    expect(screen.getByRole('button', { name: /copiar e-mail/i })).toBeInTheDocument();
-  });
-
-  it('deve mostrar o texto "Copiar" antes de clicar', () => {
-    render(<Contact />);
-    expect(screen.getByText('Copiar')).toBeInTheDocument();
-  });
-
-  // Testa o que o USUÁRIO vê, não a implementação interna
-  it('deve mostrar "Copiado" após clicar no botão', async () => {
+  it('copia o e-mail e exibe confirmação acessível', async () => {
     const user = userEvent.setup();
-    render(<Contact />);
-    await user.click(screen.getByRole('button', { name: /copiar e-mail/i }));
-    // findByText espera o estado atualizar (assíncrono)
-    expect(await screen.findByText('Copiado')).toBeInTheDocument();
+    render(
+      <LanguageProvider>
+        <Contact />
+      </LanguageProvider>
+    );
+
+    await user.click(screen.getByRole('button', { name: 'Copiar e-mail' }));
+
+    const feedback = await screen.findByText('E-mail copiado.');
+    expect(feedback).toBeInTheDocument();
+    expect(feedback).toHaveClass('cta-copied');
+  });
+
+  it('exibe fallback quando o clipboard falha', async () => {
+    const user = userEvent.setup();
+    vi.spyOn(navigator.clipboard, 'writeText').mockRejectedValueOnce(new Error('blocked'));
+
+    render(
+      <LanguageProvider>
+        <Contact />
+      </LanguageProvider>
+    );
+
+    await user.click(screen.getByRole('button', { name: 'Copiar e-mail' }));
+
+    expect(
+      await screen.findByText('Selecione e copie: tharciosantos09@gmail.com')
+    ).toBeInTheDocument();
+  });
+
+  it('revela o bloco ao entrar no viewport, ativa brilho sutil no mouse e limpa o observer', () => {
+    const { container, unmount } = render(
+      <LanguageProvider>
+        <Contact />
+      </LanguageProvider>
+    );
+
+    const cta = container.querySelector<HTMLDivElement>('.cta')!;
+    expect(cta).toHaveClass('wait');
+
+    act(() => {
+      intersectionCallback?.([{ isIntersecting: true }]);
+    });
+    expect(cta).not.toHaveClass('wait');
+
+    vi.spyOn(cta, 'getBoundingClientRect').mockReturnValue({
+      left: 0,
+      top: 0,
+      right: 600,
+      bottom: 300,
+      width: 600,
+      height: 300,
+      x: 0,
+      y: 0,
+      toJSON: () => ({}),
+    });
+
+    fireEvent.pointerMove(cta, { clientX: 250, clientY: 120, pointerType: 'mouse' });
+    expect(cta).toHaveAttribute('data-glow', 'true');
+    expect(cta.style.getPropertyValue('--cx')).toBe('250px');
+    expect(cta.style.getPropertyValue('--cy')).toBe('120px');
+
+    fireEvent.pointerLeave(cta);
+    expect(cta).not.toHaveAttribute('data-glow');
+
+    unmount();
+    expect(disconnectMock).toHaveBeenCalled();
   });
 });

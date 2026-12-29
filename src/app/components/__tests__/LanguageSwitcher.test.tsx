@@ -5,9 +5,9 @@ import { LanguageProvider } from '../LanguageProvider';
 import { LanguageSwitcher } from '../LanguageSwitcher';
 import { useLanguage } from '@/app/hooks/useLanguage';
 
-function DemoHeadline() {
+function DemoCopy() {
   const { t } = useLanguage();
-  return <p data-testid="headline">{t.hero.headlineStart}</p>;
+  return <p data-testid="role">{t.hero.role}</p>;
 }
 
 function mockLocalStorage() {
@@ -28,29 +28,36 @@ describe('LanguageSwitcher', () => {
     mockLocalStorage();
   });
 
-  it('alterna entre português e inglês, atualiza o idioma do documento e persiste', async () => {
+  it('alterna entre português e inglês com botão único, atualiza lang e persiste', async () => {
     const user = userEvent.setup();
     render(
       <LanguageProvider>
-        <DemoHeadline />
+        <DemoCopy />
         <LanguageSwitcher />
       </LanguageProvider>
     );
 
-    // Padrão: português
-    expect(screen.getByTestId('headline')).toHaveTextContent('Desenvolvo sistemas completos');
-    expect(screen.getByRole('button', { name: 'PT' })).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByTestId('role')).toHaveTextContent(
+      'Desenvolvedor full stack júnior · Caeté, MG'
+    );
+    const toEnButton = screen.getByRole('button', { name: 'Switch to English' });
+    expect(toEnButton).toHaveTextContent('EN');
+    expect(toEnButton).toHaveAttribute('lang', 'en');
 
-    // Alterna para inglês
-    await user.click(screen.getByRole('button', { name: 'EN' }));
-    expect(screen.getByTestId('headline')).toHaveTextContent('I build complete systems');
-    expect(screen.getByRole('button', { name: 'EN' })).toHaveAttribute('aria-pressed', 'true');
+    await user.click(toEnButton);
+    expect(screen.getByTestId('role')).toHaveTextContent(
+      'Junior full stack developer · Caeté, Brazil'
+    );
+    const toPtButton = screen.getByRole('button', { name: 'Mudar para português' });
+    expect(toPtButton).toHaveTextContent('PT');
+    expect(toPtButton).toHaveAttribute('lang', 'pt-BR');
     expect(document.documentElement.lang).toBe('en');
     expect(window.localStorage.getItem('tharcio-language')).toBe('en');
 
-    // Volta para português
-    await user.click(screen.getByRole('button', { name: 'PT' }));
-    expect(screen.getByTestId('headline')).toHaveTextContent('Desenvolvo sistemas completos');
+    await user.click(toPtButton);
+    expect(screen.getByTestId('role')).toHaveTextContent(
+      'Desenvolvedor full stack júnior · Caeté, MG'
+    );
     expect(document.documentElement.lang).toBe('pt-BR');
   });
 });

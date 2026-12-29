@@ -3,14 +3,14 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '@/lib/utils';
 
 const buttonVariants = cva(
-  'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-control font-medium transition-[background-color,border-color,color,transform] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-page disabled:pointer-events-none disabled:opacity-50',
+  'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full font-medium transition-[background-color,border-color,color,transform] duration-150 disabled:pointer-events-none disabled:opacity-50',
   {
     variants: {
       variant: {
         primary:
           'border border-transparent bg-btn-primary text-btn-primary-fg hover-lift hover:bg-btn-primary-hover active:scale-[0.97] active:bg-btn-primary-active',
         outline:
-          'border border-border-default bg-btn-outline text-btn-outline-fg hover-lift hover:border-border-hover hover:bg-btn-outline-hover active:scale-[0.97] active:bg-btn-outline-active',
+          'border border-[#444] bg-btn-outline text-btn-outline-fg hover-lift hover:border-border-hover hover:bg-btn-outline-hover active:scale-[0.97] active:bg-btn-outline-active',
         ghost:
           'border border-transparent bg-transparent text-btn-ghost-fg hover:bg-btn-ghost-hover hover:text-btn-ghost-fg-hover active:scale-[0.97] active:bg-btn-ghost-active',
       },

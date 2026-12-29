@@ -9,7 +9,7 @@ import ProjectPage, { generateStaticParams } from '@/app/projetos/[slug]/page';
 import { getProjects } from '@/data/projects';
 
 describe('ProjectCaseStudy', () => {
-  it('renderiza o case study de um projeto principal', () => {
+  it('renderiza o case study do ManutFlow com contagem atualizada e sem suítes', () => {
     render(<ProjectCaseStudy slug="manutflow" />);
 
     expect(
@@ -21,9 +21,7 @@ describe('ProjectCaseStudy', () => {
     expect(screen.getByText('Decisão técnica')).toBeInTheDocument();
     expect(screen.getByText('Implementado')).toBeInTheDocument();
     expect(screen.getByText('Resultado')).toBeInTheDocument();
-    expect(
-      screen.getByText('Dashboard operacional com prazos, indicadores e ordens urgentes')
-    ).toBeInTheDocument();
+    expect(screen.getAllByText('306 testes automatizados').length).toBeGreaterThan(0);
     expect(screen.getByRole('link', { name: /Voltar para projetos/ })).toHaveAttribute(
       'href',
       '/#projetos'
@@ -34,11 +32,11 @@ describe('ProjectCaseStudy', () => {
     );
   });
 
-  it('exibe a evidência de testes do HelpFlow', () => {
+  it('exibe a evidência de testes do HelpFlow com 331 unitários e 55 E2E', () => {
     render(<ProjectCaseStudy slug="helpflow" />);
 
     expect(
-      screen.getByText('331 testes Vitest em 26 suítes + 55 cenários E2E no Cypress')
+      screen.getByText('331 testes unitários no Vitest + 55 cenários E2E no Cypress')
     ).toBeInTheDocument();
   });
 
@@ -52,7 +50,7 @@ describe('ProjectCaseStudy', () => {
     expect(container).toBeEmptyDOMElement();
   });
 
-  it('garante que cada href de case study nos cards da Home resolve como rota válida em PT e EN', async () => {
+  it('garante que cada href de estudo de caso nos cards da Home resolve como rota válida em PT e EN', async () => {
     const store = new Map<string, string>();
     Object.defineProperty(window, 'localStorage', {
       value: {
@@ -77,9 +75,11 @@ describe('ProjectCaseStudy', () => {
         </LanguageProvider>
       );
 
-      await user.click(screen.getByRole('button', { name: lang.toUpperCase() }));
+      if (lang === 'en') {
+        await user.click(screen.getByRole('button', { name: 'Switch to English' }));
+      }
 
-      const ctaLabel = lang === 'en' ? /View case study/i : /Ver case study/i;
+      const ctaLabel = lang === 'en' ? 'Case study' : 'Estudo de caso';
       const caseLinks = screen.getAllByRole('link', { name: ctaLabel });
       expect(caseLinks).toHaveLength(expectedFeatured.length);
 
@@ -104,13 +104,12 @@ describe('ProjectCaseStudy', () => {
       }
     }
 
-    // Restaura idioma padrão para testes subsequentes
     render(
       <LanguageProvider>
         <LanguageSwitcher />
       </LanguageProvider>
     );
-    await user.click(screen.getByRole('button', { name: 'PT' }));
+    await user.click(screen.getByRole('button', { name: 'Mudar para português' }));
     cleanup();
   });
 });

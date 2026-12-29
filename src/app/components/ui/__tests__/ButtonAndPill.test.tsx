@@ -2,7 +2,6 @@ import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { Button, buttonVariants } from '../Button';
 import { Pill } from '../Pill';
-import { BrowserFrame, extractHostname } from '../BrowserFrame';
 
 describe('Button e Pill (tokens semânticos e twMerge)', () => {
   it('preserva classes de cor de fundo, cor de texto e tamanho em todas as variantes do Button', () => {
@@ -41,20 +40,5 @@ describe('Button e Pill (tokens semânticos e twMerge)', () => {
     expect(pill.className).toContain('font-mono');
     expect(pill.className).toContain('text-metadata');
     expect(pill.className).toContain('text-text-secondary');
-  });
-
-  it('renderiza BrowserFrame com domínio extraído corretamente', () => {
-    expect(extractHostname('https://www.manutflow.vercel.app/login')).toBe('manutflow.vercel.app');
-    expect(extractHostname('not a valid url')).toBe('not a valid url');
-    expect(extractHostname(undefined)).toBeUndefined();
-
-    render(
-      <BrowserFrame domain="manutflow.vercel.app">
-        <div>Preview</div>
-      </BrowserFrame>
-    );
-
-    expect(screen.getByText('manutflow.vercel.app')).toBeInTheDocument();
-    expect(screen.getByText('Preview')).toBeInTheDocument();
   });
 });

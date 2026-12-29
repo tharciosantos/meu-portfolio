@@ -1,6 +1,6 @@
 import { ImageResponse } from 'next/og';
 
-export const alt = 'Tharcio Santos - Desenvolvedor Full Stack';
+export const alt = 'Tharcio Santos · Desenvolvedor full stack júnior';
 export const size = {
   width: 1200,
   height: 630,
@@ -16,117 +16,58 @@ export default function OpenGraphImage() {
         display: 'flex',
         flexDirection: 'column',
         justifyContent: 'space-between',
-        background: '#09090B',
-        color: '#FAFAFA',
+        background: '#0b0b0c',
+        color: '#ededec',
         padding: '64px',
-        fontFamily: 'Arial, sans-serif',
-        position: 'relative',
+        fontFamily: 'system-ui, sans-serif',
       }}
     >
-      <div
-        style={{
-          position: 'absolute',
-          inset: 0,
-          background:
-            'radial-gradient(ellipse 80% 60% at 50% -10%, rgba(239, 68, 68, 0.22), transparent)',
-        }}
-      />
-
       <div
         style={{
           display: 'flex',
           justifyContent: 'space-between',
           alignItems: 'center',
-          position: 'relative',
         }}
       >
+        <div style={{ fontSize: 28, fontWeight: 700, color: '#ededec' }}>Tharcio Santos</div>
         <div
           style={{
-            display: 'flex',
-            alignItems: 'center',
-            gap: '16px',
-            fontSize: 30,
-            fontWeight: 800,
+            border: '1px solid #262628',
+            borderRadius: 99,
+            background: '#111113',
+            color: '#8ff0b5',
+            padding: '10px 20px',
+            fontSize: 20,
+            fontWeight: 600,
           }}
         >
-          <div
-            style={{
-              width: 52,
-              height: 52,
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              borderRadius: 8,
-              background: '#EF4444',
-              color: '#ffffff',
-              fontSize: 28,
-              fontWeight: 900,
-            }}
-          >
-            T
-          </div>
-          <span>
-            Tharcio<span style={{ color: '#A1A1AA' }}>.dev</span>
-          </span>
-        </div>
-        <div
-          style={{
-            border: '1px solid rgba(255, 255, 255, 0.18)',
-            borderRadius: 6,
-            color: '#A1A1AA',
-            padding: '10px 18px',
-            fontSize: 22,
-            fontWeight: 700,
-          }}
-        >
-          Sistemas · APIs · Bancos de Dados
+          Desenvolvedor full stack júnior · Caeté, MG
         </div>
       </div>
 
-      <div
-        style={{
-          display: 'flex',
-          flexDirection: 'column',
-          gap: '24px',
-          position: 'relative',
-        }}
-      >
-        <div style={{ color: '#A1A1AA', fontSize: 28, fontWeight: 500 }}>
-          React · Next.js · Node.js · TypeScript
-        </div>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
         <div
           style={{
-            maxWidth: 900,
-            fontSize: 76,
-            lineHeight: 1.06,
-            fontWeight: 500,
-            letterSpacing: '-0.035em',
+            maxWidth: 960,
+            fontSize: 72,
+            lineHeight: 1.08,
+            fontWeight: 700,
+            letterSpacing: '-0.03em',
           }}
         >
           Tharcio Santos
         </div>
-        <div style={{ maxWidth: 950, color: '#FAFAFA', fontSize: 34, lineHeight: 1.3 }}>
-          Desenvolvo sistemas completos, da interface aos dados.
-        </div>
-        <div style={{ maxWidth: 950, color: '#A1A1AA', fontSize: 30, lineHeight: 1.3 }}>
-          ManutFlow e HelpFlow: projetos full stack com testes automatizados e demos online.
+        <div style={{ maxWidth: 960, color: '#999999', fontSize: 32, lineHeight: 1.35 }}>
+          Construo aplicações web com controle de acesso, banco relacional e testes automatizados.
         </div>
       </div>
 
-      <div
-        style={{
-          display: 'flex',
-          gap: '16px',
-          color: '#A1A1AA',
-          fontSize: 24,
-          position: 'relative',
-        }}
-      >
-        <span>Projetos com deploy ativo</span>
+      <div style={{ display: 'flex', gap: '16px', color: '#8a8a8a', fontSize: 24 }}>
+        <span>ManutFlow</span>
         <span>·</span>
-        <span>Código público</span>
+        <span>HelpFlow</span>
         <span>·</span>
-        <span>Decisões técnicas visíveis</span>
+        <span>DevLinks</span>
       </div>
     </div>,
     size

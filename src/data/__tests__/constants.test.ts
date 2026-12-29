@@ -1,26 +1,25 @@
 import { describe, it, expect } from 'vitest';
-import { navLinks, SECTION_IDS } from '../constants';
+import * as constants from '../constants';
 
 describe('constants', () => {
-  it('navLinks contém link para sobre', () => {
-    const sobre = navLinks.find((l) => l.href === '#sobre-mim');
-    expect(sobre).toBeTruthy();
-    expect(sobre!.label).toBe('Sobre');
-  });
-
-  it('SECTION_IDS contém sobre-mim', () => {
-    expect(SECTION_IDS).toContain('sobre-mim');
-  });
-
-  it('todos os hrefs de navLinks estão sincronizados com SECTION_IDS', () => {
-    navLinks.forEach((link) => {
-      const id = link.href.replace('#', '');
-      expect(SECTION_IDS).toContain(id);
+  it('mantém os links principais sincronizados com SECTION_IDS', () => {
+    expect(constants.navLinks.map((link) => link.href)).toEqual([
+      '#projetos',
+      '#sobre',
+      '#contato',
+    ]);
+    constants.navLinks.forEach((link) => {
+      const id = constants.sectionIdFromHref(link.href);
+      expect(constants.SECTION_IDS).toContain(id);
     });
   });
 
-  it('Contato permanece como CTA', () => {
-    const contato = navLinks.find((l) => l.href === '#contato');
-    expect(contato?.cta).toBe(true);
+  it('não expõe constantes de telefone ou WhatsApp', () => {
+    expect('WHATSAPP_URL' in constants).toBe(false);
+    expect('WHATSAPP_NUMBER' in constants).toBe(false);
+  });
+
+  it('aponta para o currículo em public/', () => {
+    expect(constants.RESUME_URL).toBe('/curriculo-tharcio-santos.pdf');
   });
 });

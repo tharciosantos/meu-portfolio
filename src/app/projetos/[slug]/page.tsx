@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { projects } from '@/data/projects';
 import { SITE_URL } from '@/data/constants';
 import { ProjectCaseStudy } from '@/app/components/sections/ProjectCaseStudy';
+import Footer from '@/app/components/Footer';
 
 type ProjectPageProps = {
   params: Promise<{ slug: string }>;
@@ -62,8 +63,9 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
   }
 
   return (
-    <div className="px-4 py-12 sm:px-6 sm:py-16 lg:py-20">
+    <main className="list">
       <ProjectCaseStudy slug={slug} />
-    </div>
+      <Footer />
+    </main>
   );
 }
