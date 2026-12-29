@@ -2,8 +2,8 @@
 
 ## Visão Geral
 
-- Stack: Next.js 16 (App Router, Turbopack), React 19, TypeScript `strict`, Tailwind CSS 3 (`darkMode: 'class'`), Vitest + React Testing Library, `@vercel/analytics`.
-- Deliberadamente sem: TanStack Query, Axios, Cypress ou libs de estado global.
+- Stack: Next.js 16 (App Router, Turbopack), React 19, TypeScript `strict`, Tailwind CSS 3 (tema escuro único `#0b0b0c` + `system-ui, sans-serif`), Vitest + React Testing Library, `@vercel/analytics`.
+- Deliberadamente sem: `next-themes`, Google Fonts, TanStack Query, Axios, bibliotecas de animação/3D ou libs de estado global.
 - Node: `>=22.23.4`.
 
 ## Comandos de Validação
@@ -14,7 +14,7 @@ Rodar nesta ordem antes de commitar/abrir PR:
 npx tsc --noEmit       # 1. Tipos
 npm run format:check   # 2. Prettier
 npm run lint           # 3. ESLint
-npm run test:run       # 4. Vitest (ou npm run test:coverage)
+npm run test:coverage  # 4. Vitest com cobertura
 npm run build          # 5. Build Next.js
 ```
 
@@ -30,21 +30,23 @@ npm run build          # 5. Build Next.js
 
 ## Convenções do Projeto
 
-- Código em inglês; conteúdo em PT-BR com espelho completo em EN (`src/data/i18n/`).
+- Código em inglês; conteúdo em PT-BR com espelho completo em EN (`src/data/i18n/` e `src/data/globe.ts`), incluindo textos dinâmicos e `aria-label`s.
+- Fonte única de contagens de testes em `src/data/testCounts.ts` (usada nos cards e estudos de caso, sem mencionar quantidade de arquivos ou suítes).
 - Usar `cn()` (`src/lib/utils.ts`) para classes condicionais e `cva` para variantes reutilizáveis.
-- Respeitar `prefers-reduced-motion: reduce` em animações.
+- Respeitar `prefers-reduced-motion: reduce` em animações e nos canvas (`NameCanvas` e `ToolsGlobeCanvas`), pausando fora da tela e ao ocultar a aba.
 - Não deixar `console.log`, `debugger`, `TODO:` ou `FIXME:` no código.
 
 ## Consistência de Conteúdo
 
-Manter alinhado em código, `src/data/i18n/` e `README.md`:
+Manter alinhado em código, `src/data/` e `README.md`:
 
-- **Cargo:** Desenvolvedor Full Stack Júnior (em busca de estágio ou vaga júnior).
-- **Formação:** Conclusão ADS em julho de 2027.
-- **Localização:** Caeté, Minas Gerais.
-- **Disponibilidade:** Presencial ou híbrido em BH e região metropolitana, ou remoto (Hero exibe `Caeté, MG · BH, região metropolitana e remoto`).
-- **Inglês:** Básico — leitura de documentação técnica.
-- **Projetos publicados com demo:** ManutFlow e HelpFlow (projetos próprios).
+- **Cargo:** Desenvolvedor full stack júnior (estágio ou vaga júnior).
+- **Formação:** ADS na Anhanguera (conclusão jul/2027) e Técnico em Mecânica na Fundação Educacional de Caeté (2023).
+- **Localização:** Caeté, MG (Hero exibe `Desenvolvedor full stack júnior · Caeté, MG`).
+- **Disponibilidade:** Presencial ou híbrido em BH e região, ou remoto (exibida em Contato).
+- **Inglês:** Básico — leitura técnica.
+- **Projetos publicados:** ManutFlow (306 testes), HelpFlow (331 testes unitários + 55 E2E) com estudos de caso em `/projetos/manutflow` e `/projetos/helpflow`, DevLinks (15 testes de API + E2E), além de Portfólio pessoal, Lista de Mercado e Crypto Dashboard.
+- **Canais de contato:** E-mail (`tharciosantos09@gmail.com`), LinkedIn e GitHub. Sem telefone ou WhatsApp.
 
 ## Referências Sob Demanda
 
