@@ -44,7 +44,7 @@ describe('projects', () => {
       'Autenticação por credenciais e GitHub, com recuperação de senha'
     );
     expect(helpflow!.evidence).toContain(
-      '316 testes Vitest em 25 suítes + 55 cenários E2E no Cypress'
+      '331 testes Vitest em 26 suítes + 55 cenários E2E no Cypress'
     );
   });
 

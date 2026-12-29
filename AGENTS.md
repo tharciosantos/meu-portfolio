@@ -39,10 +39,10 @@ npm run build          # 5. Build Next.js
 
 Manter alinhado em código, `src/data/i18n/` e `README.md`:
 
-- **Cargo:** Desenvolvedor Full Stack Júnior (em busca de estágio ou vaga júnior).
+- **Cargo:** Desenvolvedor de Software Full Stack (aberto a posições Júnior e Estágio apenas na linha de disponibilidade/contato).
 - **Formação:** Conclusão ADS em julho de 2027.
 - **Localização:** Caeté, Minas Gerais.
-- **Disponibilidade:** Presencial ou híbrido em BH e região metropolitana, ou remoto (Hero exibe `Caeté, MG · BH, região metropolitana e remoto`).
+- **Disponibilidade:** Aberto a posições Júnior e Estágio · Presencial/híbrido em BH e região metropolitana, ou remoto (Hero exibe `Desenvolvedor de Software Full Stack · Caeté, MG · BH, região metropolitana e remoto`).
 - **Inglês:** Básico — leitura de documentação técnica.
 - **Projetos publicados com demo:** ManutFlow e HelpFlow (projetos próprios).
 

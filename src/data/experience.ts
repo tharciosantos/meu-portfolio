@@ -67,13 +67,14 @@ export const experienciasAnteriores: ExperienciaAnterior[] = [
     role: 'Auxiliar Administrativo',
     org: 'EPOS',
     summary:
-      'Organização de demandas, documentação de processos, comunicação entre equipes e organização de fluxos de trabalho.',
+      'Controle e acompanhamento de ordens de serviço no Centro de Controle Operacional (CCO), elaboração de relatórios e interface entre equipes de operação e administração.',
   },
   {
     period: 'Jan/2022 - Mai/2022',
     role: 'Auxiliar Mecânico',
     org: 'Komaq',
-    summary: 'Diagnóstico técnico de equipamentos, investigação de falhas e análise de causa raiz.',
+    summary:
+      'Apoio na reforma de cilindros hidráulicos, desmontagem, inspeção de desgaste e falhas e controle de contaminação.',
   },
 ];
 
@@ -90,13 +91,14 @@ export const experienciasAnterioresEn: ExperienciaAnterior[] = [
     role: 'Administrative Assistant',
     org: 'EPOS',
     summary:
-      'Organization of demands, process documentation, communication between teams, and workflow organization.',
+      'Control and tracking of work orders at the Operational Control Center (CCO), reporting, and coordination between operations and administrative teams.',
   },
   {
     period: 'Jan/2022 - May/2022',
     role: 'Mechanical Assistant',
     org: 'Komaq',
-    summary: 'Technical equipment diagnostics, failure investigation, and root-cause analysis.',
+    summary:
+      'Support in hydraulic cylinder overhaul, disassembly, wear and failure inspection, and contamination control.',
   },
 ];
 

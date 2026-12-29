@@ -38,7 +38,7 @@ describe('ProjectCaseStudy', () => {
     render(<ProjectCaseStudy slug="helpflow" />);
 
     expect(
-      screen.getByText('316 testes Vitest em 25 suítes + 55 cenários E2E no Cypress')
+      screen.getByText('331 testes Vitest em 26 suítes + 55 cenários E2E no Cypress')
     ).toBeInTheDocument();
   });
 
