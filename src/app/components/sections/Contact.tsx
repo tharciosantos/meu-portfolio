@@ -1,15 +1,82 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore, type PointerEvent } from 'react';
 import { EMAIL, GITHUB_URL, LINKEDIN_URL } from '@/data/constants';
 import { useLanguage } from '@/app/hooks/useLanguage';
+import { cn } from '@/lib/utils';
 import Footer from '../Footer';
 
 type CopyState = 'idle' | 'copied' | 'fallback';
 
+function subscribeReducedMotion(callback: () => void) {
+  if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
+    return () => {};
+  }
+  const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+  mediaQuery.addEventListener('change', callback);
+  return () => {
+    mediaQuery.removeEventListener('change', callback);
+  };
+}
+
+function getReducedMotionSnapshot() {
+  if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
+    return false;
+  }
+  return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
+
+function getReducedMotionServerSnapshot() {
+  return false;
+}
+
 const Contact = () => {
   const { t } = useLanguage();
+  const ctaRef = useRef<HTMLDivElement | null>(null);
+  const reducedMotion = useSyncExternalStore(
+    subscribeReducedMotion,
+    getReducedMotionSnapshot,
+    getReducedMotionServerSnapshot
+  );
   const [copyState, setCopyState] = useState<CopyState>('idle');
+  const [revealed, setRevealed] = useState(reducedMotion);
+
+  useEffect(() => {
+    const element = ctaRef.current;
+    if (!element || reducedMotion || typeof IntersectionObserver === 'undefined') {
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (entry?.isIntersecting) {
+          setRevealed(true);
+          observer.unobserve(element);
+        }
+      },
+      { threshold: 0.15 }
+    );
+
+    observer.observe(element);
+
+    return () => {
+      observer.disconnect();
+    };
+  }, [reducedMotion]);
+
+  const handlePointerMove = (event: PointerEvent<HTMLDivElement>) => {
+    if (reducedMotion || event.pointerType !== 'mouse' || !ctaRef.current) return;
+    const rect = ctaRef.current.getBoundingClientRect();
+    ctaRef.current.style.setProperty('--cx', `${event.clientX - rect.left}px`);
+    ctaRef.current.style.setProperty('--cy', `${event.clientY - rect.top}px`);
+    ctaRef.current.setAttribute('data-glow', 'true');
+  };
+
+  const handlePointerLeave = () => {
+    if (!ctaRef.current) return;
+    ctaRef.current.removeAttribute('data-glow');
+  };
 
   const handleCopy = async () => {
     try {
@@ -27,10 +94,17 @@ const Contact = () => {
         ? `${t.contact.copyFallback}${EMAIL}`
         : EMAIL;
 
+  const showWait = !reducedMotion && !revealed;
+
   return (
     <section className="list" id="contato">
       <h2>{t.contact.title}</h2>
-      <div className="cta">
+      <div
+        ref={ctaRef}
+        className={cn('cta', showWait && 'wait')}
+        onPointerMove={handlePointerMove}
+        onPointerLeave={handlePointerLeave}
+      >
         <h3>{t.contact.heading}</h3>
         <p>{t.contact.availability}</p>
         <div className="g">
@@ -44,7 +118,16 @@ const Contact = () => {
             {t.contact.github}
           </a>
         </div>
-        <p className="dim" id="mail" aria-live="polite">
+        <p
+          key={copyState}
+          className={cn(
+            'dim',
+            copyState !== 'idle' && 't-text',
+            copyState === 'copied' && 'cta-copied'
+          )}
+          id="mail"
+          aria-live="polite"
+        >
           {mailMessage}
         </p>
       </div>

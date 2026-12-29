@@ -552,11 +552,51 @@
 }
 
 .cta {
+  position: relative;
+  overflow: hidden;
   text-align: center;
   border: 1px solid #262628;
   border-radius: 20px;
   padding: 56px 20px 36px;
   background: radial-gradient(#2a2a2e 1px, #111113 1px) 0 0 / 18px 18px;
+  transform: translateY(var(--cta-y, 0px));
+  transition:
+    transform 0.6s ease-out,
+    opacity 0.6s ease-out,
+    border-color 0.25s ease-out;
+}
+
+.cta::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    280px circle at var(--cx, 50%) var(--cy, 50%),
+    rgba(143, 240, 181, 0.08),
+    transparent 70%
+  );
+  transition: opacity 0.3s ease-out;
+}
+
+.cta[data-glow='true']::before {
+  opacity: 1;
+}
+
+.cta:hover,
+.cta:focus-within {
+  border-color: #444;
+}
+
+.cta.wait {
+  opacity: 0;
+  --cta-y: 20px;
+}
+
+.cta > * {
+  position: relative;
+  z-index: 1;
 }
 
 .cta h3 {
@@ -576,8 +616,25 @@
   margin-top: 18px;
 }
 
+.cta .btn {
+  transition:
+    transform 0.18s ease-out,
+    border-color 0.18s ease-out,
+    background-color 0.18s ease-out;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cta .btn:hover {
+    transform: translateY(-1px);
+  }
+}
+
 .cta .dim {
   margin: 14px auto 0;
+}
+
+.cta-copied {
+  color: #8ff0b5;
 }
 
 .site-footer {
@@ -639,14 +696,20 @@
   .card .shot,
   .card .shot-img,
   .card:hover .shot,
-  .card:hover .shot-img {
+  .card:hover .shot-img,
+  .cta,
+  .cta::before,
+  .cta .btn,
+  .cta .btn:hover {
     transition: none;
     transform: none;
   }
 
-  .card.wait {
+  .card.wait,
+  .cta.wait {
     opacity: 1;
     --y: 0px;
+    --cta-y: 0px;
   }
 
   .t-text,
