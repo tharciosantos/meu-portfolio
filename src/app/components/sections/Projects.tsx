@@ -1,41 +1,15 @@
 'use client';
 
-import { useSyncExternalStore } from 'react';
 import { GITHUB_URL } from '@/data/constants';
 import { getProjects } from '@/data/projects';
 import { useLanguage } from '@/app/hooks/useLanguage';
+import { useReducedMotion } from '@/app/hooks/useReducedMotion';
 import { ProjectCard } from './ProjectCard';
-
-function subscribeReducedMotion(callback: () => void) {
-  if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
-    return () => {};
-  }
-  const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-  mediaQuery.addEventListener('change', callback);
-  return () => {
-    mediaQuery.removeEventListener('change', callback);
-  };
-}
-
-function getReducedMotionSnapshot() {
-  if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
-    return false;
-  }
-  return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-}
-
-function getReducedMotionServerSnapshot() {
-  return false;
-}
 
 const Projects = () => {
   const { language, t } = useLanguage();
   const projectList = getProjects(language);
-  const reducedMotion = useSyncExternalStore(
-    subscribeReducedMotion,
-    getReducedMotionSnapshot,
-    getReducedMotionServerSnapshot
-  );
+  const reducedMotion = useReducedMotion();
 
   return (
     <section className="list" id="projetos">
