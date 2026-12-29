@@ -81,32 +81,28 @@ export const projects: Project[] = [
     nextStep:
       'Aprofundar a cobertura dos testes automatizados e evoluir os indicadores operacionais do dashboard.',
     imageUrl: '/images/manutflow-screenshot.webp',
-    imageAlt: 'Dashboard do ManutFlow com indicadores de equipamentos e ordens de serviço',
+    imageAlt:
+      'Dashboard do ManutFlow em tema escuro com prazos de SLA, ordens urgentes, prioridades e indicadores de equipamentos',
     screens: [
       {
         label: 'Início',
         imageUrl: '/images/manutflow/preview-landing.webp',
-        caption: 'Página inicial com simulador interativo de ordens',
-      },
-      {
-        label: 'Login',
-        imageUrl: '/images/manutflow/preview-login.webp',
-        caption: 'Acesso instantâneo de demonstração com 1-clique',
+        caption: 'Página inicial em tema escuro com simulador interativo de ordens',
       },
       {
         label: 'Dashboard',
         imageUrl: '/images/manutflow/preview-dashboard.webp',
-        caption: 'Painel operacional com métricas de SLA e ordens urgentes',
+        caption: 'Painel operacional com prazos de SLA, prioridades e ordens urgentes',
       },
       {
         label: 'Equipamentos',
         imageUrl: '/images/manutflow/preview-equipamentos.webp',
-        caption: 'Inventário de equipamentos com busca, filtros e histórico',
+        caption: 'Inventário de equipamentos com patrimônio, localização, busca e filtros',
       },
       {
         label: 'Ordens OS',
         imageUrl: '/images/manutflow/preview-ordens.webp',
-        caption: 'Listagem e filtros de ordens por prioridade e prazo',
+        caption: 'Listagem de ordens de serviço com filtros por status, prioridade e prazo',
       },
     ],
     githubUrl: 'https://github.com/tharciosantos/manutflow',
@@ -163,38 +159,38 @@ export const projects: Project[] = [
       'Aprofundar os testes de integração e aplicar observabilidade básica aos fluxos críticos.',
     imageUrl: '/images/helpflow-screenshot.webp',
     imageAlt:
-      'Interface do HelpFlow mostrando painel de gestão de chamados com lista de tickets, status e prioridade',
+      'Painel da equipe de TI no HelpFlow com interface clara e minimalista, KPIs horizontais no topo, métricas de atendimento e fila de chamados filtrável',
     screens: [
       {
         label: 'Início',
         imageUrl: '/images/helpflow/home-demonstracao.webp',
-        caption: 'Página inicial com demonstração e simulador de chamados',
+        caption: 'Página inicial clara e minimalista com simulador interativo de chamados',
       },
       {
-        label: 'Login',
-        imageUrl: '/images/helpflow/login.webp',
-        caption: 'Acesso instantâneo para Solicitante e Suporte',
+        label: 'Cadastro',
+        imageUrl: '/images/helpflow/cadastro-multitenant.webp',
+        caption: 'Cadastro multi-tenant separado para Empresa / TI e Funcionário',
       },
       {
-        label: 'Solicitante',
-        imageUrl: '/images/helpflow/dashboard-solicitante.webp',
-        caption: 'Painel do cliente para abertura e acompanhamento de tickets',
-      },
-      {
-        label: 'Agente',
+        label: 'Dashboard',
         imageUrl: '/images/helpflow/dashboard-agent.webp',
-        caption: 'Painel do suporte com triagem e fila de chamados',
+        caption: 'Painel do suporte com KPIs horizontais no topo, SLA e fila filtrável',
       },
       {
-        label: 'Detalhes',
+        label: 'Triagem',
         imageUrl: '/images/helpflow/detalhe-ticket-agent.webp',
-        caption: 'Ficha detalhada do chamado e histórico de mensagens',
+        caption: 'Detalhes do chamado com ações rápidas de triagem e histórico de atendimento',
+      },
+      {
+        label: 'Tema escuro',
+        imageUrl: '/images/helpflow/tema-escuro-responsivo.webp',
+        caption: 'Tema escuro opcional com layout responsivo para dispositivos móveis',
       },
     ],
     githubUrl: 'https://github.com/tharciosantos/helpflow',
     demoUrl: 'https://helpflow.vercel.app/',
     demoLabel: 'Acessar aplicação',
-    tags: ['Next.js', 'React', 'JavaScript', 'Prisma', 'Supabase', 'NextAuth'],
+    tags: ['Next.js 16', 'React', 'JavaScript', 'Prisma', 'Supabase', 'NextAuth', 'Sonner'],
     kind: 'featured',
   },
   {
@@ -288,32 +284,28 @@ export const projectsEn: Project[] = [
     ],
     nextStep: 'Deepen automated test coverage and evolve the dashboard operational indicators.',
     imageUrl: '/images/manutflow-screenshot.webp',
-    imageAlt: 'ManutFlow dashboard with equipment and service order indicators',
+    imageAlt:
+      'ManutFlow dark-mode dashboard with SLA deadlines, urgent orders, priorities, and equipment indicators',
     screens: [
       {
         label: 'Home',
         imageUrl: '/images/manutflow/preview-landing.webp',
-        caption: 'Home page with interactive order simulator',
-      },
-      {
-        label: 'Login',
-        imageUrl: '/images/manutflow/preview-login.webp',
-        caption: 'Instant 1-click demo access',
+        caption: 'Dark-mode home page with interactive work order simulator',
       },
       {
         label: 'Dashboard',
         imageUrl: '/images/manutflow/preview-dashboard.webp',
-        caption: 'Operational panel with SLA metrics and urgent orders',
+        caption: 'Operational panel with SLA deadlines, priorities, and urgent orders',
       },
       {
         label: 'Equipment',
         imageUrl: '/images/manutflow/preview-equipamentos.webp',
-        caption: 'Equipment inventory with search, filters, and history',
+        caption: 'Equipment inventory with asset tags, location, search, and filters',
       },
       {
         label: 'Work Orders',
         imageUrl: '/images/manutflow/preview-ordens.webp',
-        caption: 'Listing and filters of orders by priority and deadline',
+        caption: 'Service order listing with filters by status, priority, and deadline',
       },
     ],
     githubUrl: 'https://github.com/tharciosantos/manutflow',
@@ -368,38 +360,38 @@ export const projectsEn: Project[] = [
     nextStep: 'Deepen integration tests and apply basic observability to critical flows.',
     imageUrl: '/images/helpflow-screenshot.webp',
     imageAlt:
-      'HelpFlow interface showing a ticket management panel with ticket list, status, and priority',
+      'HelpFlow IT support dashboard featuring a clean light minimalist interface, top horizontal KPIs, service metrics, and a filterable ticket queue',
     screens: [
       {
         label: 'Home',
         imageUrl: '/images/helpflow/home-demonstracao.webp',
-        caption: 'Home page with demo and ticket simulator',
+        caption: 'Clean minimalist landing page with an interactive ticket simulator',
       },
       {
-        label: 'Login',
-        imageUrl: '/images/helpflow/login.webp',
-        caption: 'Instant access for Requester and Support',
+        label: 'Sign up',
+        imageUrl: '/images/helpflow/cadastro-multitenant.webp',
+        caption: 'Multi-tenant registration separated for Company / IT and Employee roles',
       },
       {
-        label: 'Requester',
-        imageUrl: '/images/helpflow/dashboard-solicitante.webp',
-        caption: 'Client panel for opening and tracking tickets',
-      },
-      {
-        label: 'Agent',
+        label: 'Dashboard',
         imageUrl: '/images/helpflow/dashboard-agent.webp',
-        caption: 'Support panel with triage and ticket queue',
+        caption: 'Support dashboard with top horizontal KPIs, SLA metrics, and filterable queue',
       },
       {
-        label: 'Details',
+        label: 'Triage',
         imageUrl: '/images/helpflow/detalhe-ticket-agent.webp',
-        caption: 'Detailed ticket record and message history',
+        caption: 'Ticket details with quick triage actions and service history',
+      },
+      {
+        label: 'Dark theme',
+        imageUrl: '/images/helpflow/tema-escuro-responsivo.webp',
+        caption: 'Optional dark theme with responsive layout for mobile devices',
       },
     ],
     githubUrl: 'https://github.com/tharciosantos/helpflow',
     demoUrl: 'https://helpflow.vercel.app/',
     demoLabel: 'Open app',
-    tags: ['Next.js', 'React', 'JavaScript', 'Prisma', 'Supabase', 'NextAuth'],
+    tags: ['Next.js 16', 'React', 'JavaScript', 'Prisma', 'Supabase', 'NextAuth', 'Sonner'],
     kind: 'featured',
   },
   {

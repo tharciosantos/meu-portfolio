@@ -293,7 +293,7 @@ export function ProjectScreenShowcase({
         )}
 
         {/* Frame da imagem */}
-        <div className="relative aspect-[1920/909] w-full min-w-0 overflow-hidden bg-surface-subtle">
+        <div className="relative aspect-[16/10] w-full min-w-0 overflow-hidden bg-surface-subtle">
           {items.map((item, idx) => (
             <div
               key={item.imageUrl}
@@ -312,7 +312,8 @@ export function ProjectScreenShowcase({
                   src={item.imageUrl}
                   alt={item.caption}
                   fill
-                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 90vw, 900px"
+                  unoptimized
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 90vw, 1080px"
                   className="pointer-events-none select-none object-cover object-top"
                   priority={idx === 0}
                   draggable={false}
@@ -441,7 +442,7 @@ export function ProjectScreenShowcase({
 
           <div
             data-closing={isClosing ? 'true' : 'false'}
-            className="t-modal-panel relative flex aspect-[1920/909] w-full max-w-6xl shrink-0 items-center justify-center overflow-hidden rounded-card border border-border-default bg-surface-card shadow-card"
+            className="t-modal-panel relative flex aspect-[16/10] w-full max-w-6xl shrink-0 items-center justify-center overflow-hidden rounded-card border border-border-default bg-surface-card shadow-card"
             onClick={(e) => e.stopPropagation()}
           >
             <div
