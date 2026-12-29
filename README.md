@@ -6,6 +6,8 @@ Portfólio compacto de Tharcio Santos, Desenvolvedor Full Stack Júnior: ManutFl
 
 [Ver versão pública atual](https://tharcio-portfolio.vercel.app) · [LinkedIn](https://www.linkedin.com/in/tharcio-santos-dev) · [Email](mailto:tharciosantos09@gmail.com)
 
+![Captura do portfólio compacto de Tharcio Santos](./screenshot-portfolio.png)
+
 </div>
 
 ---
