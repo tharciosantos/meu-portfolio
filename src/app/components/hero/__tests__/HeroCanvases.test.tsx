@@ -1,0 +1,345 @@
+import { act, fireEvent, render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { NameCanvas } from '../NameCanvas';
+import { ToolsGlobeCanvas } from '../ToolsGlobeCanvas';
+import { LanguageProvider } from '../../LanguageProvider';
+import { LanguageSwitcher } from '../../LanguageSwitcher';
+import { GLOBE_TOOLS } from '@/data/globe';
+
+type IntersectionCallback = (entries: Array<{ isIntersecting: boolean }>) => void;
+
+let intersectionCallbacks: IntersectionCallback[] = [];
+let resizeCallbacks: ResizeObserverCallback[] = [];
+let resizeDisconnectMocks: Array<ReturnType<typeof vi.fn>> = [];
+let intersectionDisconnectMocks: Array<ReturnType<typeof vi.fn>> = [];
+let rafCallbacks: Map<number, FrameRequestCallback>;
+let nextRafId = 1;
+
+function createMockCanvasContext() {
+  return {
+    setTransform: vi.fn(),
+    clearRect: vi.fn(),
+    fillText: vi.fn(),
+    fillRect: vi.fn(),
+    beginPath: vi.fn(),
+    arc: vi.fn(),
+    fill: vi.fn(),
+    measureText: vi.fn(() => ({ width: 120 })),
+    getImageData: vi.fn((_x: number, _y: number, w: number, h: number) => {
+      const data = new Uint8ClampedArray(w * h * 4);
+      for (let i = 3; i < data.length; i += 4) {
+        data[i] = 255;
+      }
+      return { data };
+    }),
+    globalAlpha: 1,
+    fillStyle: '#ededec',
+    font: '',
+    textBaseline: 'middle',
+    textAlign: 'center',
+  };
+}
+
+function setReducedMotion(matches: boolean) {
+  let changeListener: ((event: MediaQueryListEvent) => void) | null = null;
+  vi.mocked(window.matchMedia).mockImplementation((query: string) => ({
+    matches: query === '(prefers-reduced-motion: reduce)' ? matches : false,
+    media: query,
+    onchange: null,
+    addListener: vi.fn(),
+    removeListener: vi.fn(),
+    addEventListener: vi.fn((_event: string, listener: EventListenerOrEventListenerObject) => {
+      if (typeof listener === 'function') {
+        changeListener = listener as (event: MediaQueryListEvent) => void;
+      }
+    }),
+    removeEventListener: vi.fn(),
+    dispatchEvent: vi.fn(),
+  }));
+  return (nextMatches: boolean) => {
+    changeListener?.({ matches: nextMatches } as MediaQueryListEvent);
+  };
+}
+
+function mockCanvasSize(canvas: HTMLCanvasElement, width = 480, height = 300) {
+  Object.defineProperty(canvas, 'clientWidth', { configurable: true, value: width });
+  Object.defineProperty(canvas, 'clientHeight', { configurable: true, value: height });
+  vi.spyOn(canvas, 'getBoundingClientRect').mockReturnValue({
+    left: 0,
+    top: 0,
+    right: width,
+    bottom: height,
+    width,
+    height,
+    x: 0,
+    y: 0,
+    toJSON: () => ({}),
+  });
+}
+
+function flushNextFrame() {
+  const entries = [...rafCallbacks.entries()];
+  rafCallbacks.clear();
+  entries.forEach(([, cb]) => cb(16));
+}
+
+describe('HeroCanvases (NameCanvas e ToolsGlobeCanvas)', () => {
+  beforeEach(() => {
+    intersectionCallbacks = [];
+    resizeCallbacks = [];
+    resizeDisconnectMocks = [];
+    intersectionDisconnectMocks = [];
+    rafCallbacks = new Map();
+    nextRafId = 1;
+
+    setReducedMotion(false);
+
+    vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockImplementation(
+      () => createMockCanvasContext() as unknown as CanvasRenderingContext2D
+    );
+
+    vi.spyOn(window, 'requestAnimationFrame').mockImplementation((cb) => {
+      const id = nextRafId++;
+      rafCallbacks.set(id, cb);
+      return id;
+    });
+    vi.spyOn(window, 'cancelAnimationFrame').mockImplementation((id) => {
+      rafCallbacks.delete(id);
+    });
+
+    class ResizeObserverMock {
+      observe = vi.fn();
+      unobserve = vi.fn();
+      disconnect = vi.fn();
+      constructor(callback: ResizeObserverCallback) {
+        resizeCallbacks.push(callback);
+        resizeDisconnectMocks.push(this.disconnect);
+      }
+    }
+
+    class IntersectionObserverMock {
+      observe = vi.fn();
+      unobserve = vi.fn();
+      disconnect = vi.fn();
+      constructor(callback: IntersectionCallback) {
+        intersectionCallbacks.push(callback);
+        intersectionDisconnectMocks.push(this.disconnect);
+      }
+    }
+
+    Object.defineProperty(globalThis, 'ResizeObserver', {
+      configurable: true,
+      writable: true,
+      value: ResizeObserverMock,
+    });
+    Object.defineProperty(globalThis, 'IntersectionObserver', {
+      configurable: true,
+      writable: true,
+      value: IntersectionObserverMock,
+    });
+    Object.defineProperty(document, 'hidden', { configurable: true, value: false });
+  });
+
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  it('expõe todas as 13 ferramentas do globo por teclado e traduz a descrição ao trocar PT/EN', async () => {
+    const user = userEvent.setup();
+    render(
+      <LanguageProvider>
+        <LanguageSwitcher />
+        <ToolsGlobeCanvas focus="manutflow" />
+      </LanguageProvider>
+    );
+
+    const globeCanvas = document.getElementById('globe') as HTMLCanvasElement;
+    mockCanvasSize(globeCanvas, 420, 420);
+    act(() => {
+      resizeCallbacks.forEach((cb) => cb([], {} as ResizeObserver));
+    });
+
+    const list = screen.getByRole('list', { name: 'Ferramentas do globo acessíveis por teclado' });
+    expect(list).toBeInTheDocument();
+
+    for (const tool of GLOBE_TOOLS) {
+      expect(screen.getByRole('button', { name: tool })).toBeInTheDocument();
+    }
+
+    const supabaseButton = screen.getByRole('button', { name: 'Supabase' });
+    expect(supabaseButton).toHaveAttribute('data-highlighted', 'true');
+
+    await user.click(supabaseButton);
+    expect(supabaseButton).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByText('Supabase: banco e RLS.')).toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: 'Switch to English' }));
+    expect(screen.getByText('Supabase: database and RLS.')).toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: 'Mudar para português' }));
+  });
+
+  it('executa desenho, repulsão por ponteiro, pausa fora da tela e cleanup completo', () => {
+    const { unmount } = render(
+      <LanguageProvider>
+        <NameCanvas />
+        <ToolsGlobeCanvas focus="helpflow" />
+      </LanguageProvider>
+    );
+
+    const nameCanvas = document.getElementById('name') as HTMLCanvasElement;
+    const globeCanvas = document.getElementById('globe') as HTMLCanvasElement;
+    mockCanvasSize(nameCanvas, 400, 260);
+    mockCanvasSize(globeCanvas, 400, 400);
+
+    act(() => {
+      resizeCallbacks.forEach((cb) => cb([], {} as ResizeObserver));
+    });
+
+    // Interação de ponteiro no NameCanvas e um tick do rAF
+    fireEvent.pointerMove(nameCanvas, { clientX: 80, clientY: 80 });
+    act(() => {
+      flushNextFrame();
+    });
+    fireEvent.pointerLeave(nameCanvas);
+
+    // Simula saída da tela via IntersectionObserver
+    act(() => {
+      intersectionCallbacks.forEach((cb) => cb([{ isIntersecting: false }]));
+    });
+    expect(window.cancelAnimationFrame).toHaveBeenCalled();
+
+    // Volta para a tela e oculta a aba
+    act(() => {
+      intersectionCallbacks.forEach((cb) => cb([{ isIntersecting: true }]));
+    });
+    Object.defineProperty(document, 'hidden', { configurable: true, value: true });
+    act(() => {
+      document.dispatchEvent(new Event('visibilitychange'));
+    });
+
+    unmount();
+
+    resizeDisconnectMocks.forEach((disconnect) => expect(disconnect).toHaveBeenCalled());
+    intersectionDisconnectMocks.forEach((disconnect) => expect(disconnect).toHaveBeenCalled());
+  });
+
+  it('não agenda loop contínuo quando prefers-reduced-motion está ativo e redesenha em interação', () => {
+    const triggerMotionChange = setReducedMotion(true);
+
+    render(
+      <LanguageProvider>
+        <NameCanvas />
+        <ToolsGlobeCanvas focus={null} />
+      </LanguageProvider>
+    );
+
+    const nameCanvas = document.getElementById('name') as HTMLCanvasElement;
+    const globeCanvas = document.getElementById('globe') as HTMLCanvasElement;
+    mockCanvasSize(nameCanvas, 360, 210);
+    mockCanvasSize(globeCanvas, 360, 360);
+
+    act(() => {
+      resizeCallbacks.forEach((cb) => cb([], {} as ResizeObserver));
+    });
+
+    expect(window.requestAnimationFrame).not.toHaveBeenCalled();
+
+    fireEvent.pointerMove(nameCanvas, { clientX: 40, clientY: 40 });
+    fireEvent.pointerLeave(nameCanvas);
+
+    // Se o usuário desativar reduced-motion em runtime, retoma o loop
+    act(() => {
+      triggerMotionChange(false);
+    });
+    expect(window.requestAnimationFrame).toHaveBeenCalled();
+  });
+
+  it('trata arraste horizontal, clique em tag e libera gesto vertical de toque no globo', () => {
+    render(
+      <LanguageProvider>
+        <ToolsGlobeCanvas focus={null} />
+      </LanguageProvider>
+    );
+
+    const globeCanvas = document.getElementById('globe') as HTMLCanvasElement;
+    mockCanvasSize(globeCanvas, 400, 400);
+    act(() => {
+      resizeCallbacks.forEach((cb) => cb([], {} as ResizeObserver));
+    });
+
+    // Arraste com mouse
+    fireEvent.pointerDown(globeCanvas, {
+      clientX: 200,
+      clientY: 200,
+      pointerId: 1,
+      pointerType: 'mouse',
+    });
+    fireEvent.pointerMove(globeCanvas, {
+      clientX: 240,
+      clientY: 210,
+      pointerId: 1,
+      pointerType: 'mouse',
+    });
+    fireEvent.pointerUp(globeCanvas, {
+      clientX: 240,
+      clientY: 210,
+      pointerId: 1,
+      pointerType: 'mouse',
+    });
+
+    // Gesto horizontal com toque trava o globo
+    fireEvent.pointerDown(globeCanvas, {
+      clientX: 200,
+      clientY: 200,
+      pointerId: 2,
+      pointerType: 'touch',
+    });
+    fireEvent.pointerMove(globeCanvas, {
+      clientX: 230,
+      clientY: 202,
+      pointerId: 2,
+      pointerType: 'touch',
+    });
+    expect(globeCanvas).toHaveAttribute('data-dragging', 'true');
+    fireEvent.pointerUp(globeCanvas, {
+      clientX: 230,
+      clientY: 202,
+      pointerId: 2,
+      pointerType: 'touch',
+    });
+
+    // Gesto vertical com toque não trava o globo (permite scroll da página)
+    fireEvent.pointerDown(globeCanvas, {
+      clientX: 200,
+      clientY: 200,
+      pointerId: 3,
+      pointerType: 'touch',
+    });
+    fireEvent.pointerMove(globeCanvas, {
+      clientX: 202,
+      clientY: 240,
+      pointerId: 3,
+      pointerType: 'touch',
+    });
+    expect(globeCanvas).not.toHaveAttribute('data-dragging', 'true');
+    fireEvent.pointerCancel(globeCanvas, { pointerId: 3, pointerType: 'touch' });
+
+    // Clique simples próximo ao centro (onde há tags após selecionar uma ferramenta)
+    fireEvent.click(screen.getByRole('button', { name: 'React' }));
+    fireEvent.pointerDown(globeCanvas, {
+      clientX: 200,
+      clientY: 200,
+      pointerId: 4,
+      pointerType: 'mouse',
+    });
+    fireEvent.pointerUp(globeCanvas, {
+      clientX: 200,
+      clientY: 200,
+      pointerId: 4,
+      pointerType: 'mouse',
+    });
+    expect(screen.getByText(/React: ManutFlow e HelpFlow\./)).toBeInTheDocument();
+  });
+});

@@ -1,180 +1,209 @@
 import { render, screen, within } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
-import Footer from '../Footer';
+import userEvent from '@testing-library/user-event';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { LanguageProvider } from '../LanguageProvider';
 import Navbar from '../Navbar';
-import About from '../sections/About';
-import Capabilities from '../sections/Capabilities';
 import Hero from '../sections/Hero';
-import Process from '../sections/Process';
 import Projects from '../sections/Projects';
+import About from '../sections/About';
+import Contact from '../sections/Contact';
 import { navLinks } from '@/data/constants';
 
-describe('conteúdo principal do redesign', () => {
-  it('mantém a navbar na ordem editorial definida', () => {
+function mockLocalStorage() {
+  const store = new Map<string, string>();
+  Object.defineProperty(window, 'localStorage', {
+    value: {
+      getItem: (key: string) => store.get(key) ?? null,
+      setItem: (key: string, value: string) => void store.set(key, value),
+      removeItem: (key: string) => void store.delete(key),
+      clear: () => store.clear(),
+    },
+    configurable: true,
+  });
+}
+
+describe('conteúdo do portfólio compacto', () => {
+  beforeEach(() => {
+    mockLocalStorage();
+    vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(null);
+  });
+
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  it('mantém a navegação superior com Projetos, Sobre e Contato', () => {
     expect(navLinks.map(({ label, href }) => ({ label, href }))).toEqual([
       { label: 'Projetos', href: '#projetos' },
-      { label: 'Processo', href: '#processo' },
-      { label: 'Habilidades', href: '#habilidades' },
-      { label: 'Sobre', href: '#sobre-mim' },
+      { label: 'Sobre', href: '#sobre' },
       { label: 'Contato', href: '#contato' },
     ]);
   });
 
-  it('inclui a marca visível no nome acessível do link inicial', () => {
-    render(<Navbar />);
-
-    expect(
-      screen.getByRole('link', {
-        name: 'Tharcio.dev, voltar para o início',
-      })
-    ).toHaveAttribute('href', '/');
-  });
-
-  it('apresenta um processo geral sem depender de um projeto específico', () => {
-    render(<Process />);
-
-    expect(screen.getByRole('heading', { level: 2, name: 'Como eu trabalho' })).toBeInTheDocument();
-    expect(screen.getByText(/Organizo o desenvolvimento em etapas pequenas/i)).toBeInTheDocument();
-    expect(screen.getByText('04')).toBeInTheDocument();
-    expect(screen.getByText('Qualidade & Entrega')).toBeInTheDocument();
-    expect(screen.queryByText(/HelpFlow/i)).not.toBeInTheDocument();
-  });
-
-  it('renderiza competências após a conversão para servidor', () => {
-    render(<Capabilities />);
-
-    expect(
-      screen.getByRole('heading', { level: 2, name: 'Stack e tecnologias' })
-    ).toBeInTheDocument();
-    expect(screen.getByLabelText('Tecnologias de Frontend & UI')).toBeInTheDocument();
-    expect(screen.getByLabelText('Tecnologias de Testes & Versionamento')).toBeInTheDocument();
-  });
-
-  it('renderiza a nova copy e os acessos principais do Hero', () => {
-    render(<Hero />);
-
-    expect(
-      screen.getByRole('heading', {
-        level: 1,
-        name: 'Desenvolvo sistemas completos, da interface aos dados.',
-      })
-    ).toBeInTheDocument();
-    expect(
-      screen.getByText(/Construo aplicações web com controle de acesso e testes automatizados/i)
-    ).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /Explorar projetos/i })).toHaveAttribute(
-      'href',
-      '#projetos'
+  it('renderiza o Hero com nome sr-only, botões ManutFlow/HelpFlow, currículo e links', async () => {
+    const user = userEvent.setup();
+    render(
+      <LanguageProvider>
+        <Hero />
+      </LanguageProvider>
     );
-    expect(screen.getByRole('link', { name: /Baixar currículo/i })).toHaveAttribute(
-      'href',
-      '/curriculo-tharcio-santos.pdf'
-    );
-  });
 
-  it('destaca os cases principais com link para a página de cada projeto', () => {
-    render(<Projects />);
-
-    expect(screen.getByRole('link', { name: 'ManutFlow: Controle de Manutenção' })).toHaveAttribute(
-      'href',
-      '/projetos/manutflow'
-    );
-    expect(screen.getByRole('link', { name: 'HelpFlow: Sistema de Help Desk' })).toHaveAttribute(
-      'href',
-      '/projetos/helpflow'
-    );
-  });
-
-  it('exibe os projetos secundários em cards compactos com demo e código', () => {
-    render(<Projects />);
-
-    expect(screen.getByRole('heading', { level: 3, name: 'Outros projetos' })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { level: 4, name: 'DevLinks' })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { level: 4, name: 'Lista de Mercado' })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { level: 4, name: 'Crypto Dashboard' })).toBeInTheDocument();
-
-    expect(screen.getAllByRole('link', { name: /Ver case study/ })).toHaveLength(2);
-    expect(screen.queryByRole('link', { name: 'DevLinks' })).not.toBeInTheDocument();
-
-    const devlinksCard = screen.getByRole('heading', { level: 4, name: 'DevLinks' }).closest('li');
-    expect(devlinksCard).not.toBeNull();
-
-    expect(
-      within(devlinksCard!).getByRole('link', { name: 'Ver código de DevLinks no GitHub' })
-    ).toHaveAttribute('href', 'https://github.com/tharciosantos/devlinks-web');
-    expect(within(devlinksCard!).getByRole('link', { name: /Acessar aplicação/ })).toHaveAttribute(
-      'href',
-      'https://devlinks-web-api.vercel.app/'
-    );
-    expect(
-      within(devlinksCard!).queryByRole('link', { name: /Ver case study/ })
-    ).not.toBeInTheDocument();
-  });
-
-  it('unifica perfil atual, formação e trajetória anterior com clareza', () => {
-    render(<About />);
-
-    expect(screen.getByRole('heading', { level: 2, name: 'Sobre mim' })).toBeInTheDocument();
-    expect(screen.getByText('Análise e Desenvolvimento de Sistemas')).toBeInTheDocument();
-    expect(screen.getByText(/Anhanguera · Julho de 2027/)).toBeInTheDocument();
-    expect(screen.getByText('Caeté, Minas Gerais')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1, name: 'Tharcio Santos' })).toBeInTheDocument();
+    expect(screen.getByText('Desenvolvedor full stack júnior · Caeté, MG')).toBeInTheDocument();
     expect(
       screen.getByText(
-        /Disponível para oportunidades presenciais ou híbridas em Belo Horizonte e região metropolitana/
+        'Construo aplicações web com controle de acesso, banco relacional e testes automatizados.'
       )
     ).toBeInTheDocument();
-    expect(
-      screen.getByRole('heading', {
-        level: 4,
-        name: 'Técnico de Suporte e Manutenção de TI · Autônomo',
-      })
-    ).toBeInTheDocument();
-    expect(
-      screen.getByRole('heading', { level: 4, name: 'Auxiliar Mecânico · Komaq' })
-    ).toBeInTheDocument();
-    expect(screen.queryByText(/Busco uma oportunidade/i)).not.toBeInTheDocument();
-  });
 
-  it('declara o nível de inglês alinhado ao currículo', () => {
-    render(<About />);
-
-    expect(screen.getByText('Idiomas')).toBeInTheDocument();
-    expect(screen.getByText('Português')).toBeInTheDocument();
-    expect(screen.getByText('Nativo')).toBeInTheDocument();
-    expect(screen.getByText('Inglês')).toBeInTheDocument();
-    expect(screen.getByText('Básico, com leitura de documentação técnica')).toBeInTheDocument();
-  });
-
-  it('renderiza o Footer editorial e preserva os links profissionais', () => {
-    render(<Footer />);
-
-    const footer = within(screen.getByRole('contentinfo'));
-    expect(footer.getByText('Tharcio Santos')).toBeInTheDocument();
-    expect(footer.getByText('Desenvolvedor Full Stack Júnior')).toBeInTheDocument();
-    expect(
-      footer.getByText('Projetos reais, aprendizado contínuo e construção de sistemas web.')
-    ).toBeInTheDocument();
-    expect(footer.getByRole('link', { name: 'GitHub' })).toHaveAttribute(
+    const cvLink = screen.getByRole('link', { name: 'Baixar currículo' });
+    expect(cvLink).toHaveAttribute('href', '/curriculo-tharcio-santos.pdf');
+    expect(cvLink).toHaveAttribute('download');
+    expect(screen.getByRole('link', { name: 'GitHub' })).toHaveAttribute(
       'href',
       'https://github.com/tharciosantos'
     );
-    expect(footer.getByRole('link', { name: 'LinkedIn' })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: 'LinkedIn' })).toHaveAttribute(
       'href',
-      'https://www.linkedin.com/in/tharcio-santos-dev/'
+      'https://www.linkedin.com/in/tharcio-santos-dev'
     );
-    expect(footer.getByRole('link', { name: 'Contato' })).toHaveAttribute('href', '#contato');
+
+    const manutBtn = screen.getByRole('button', { name: 'ManutFlow' });
+    const helpBtn = screen.getByRole('button', { name: 'HelpFlow' });
+
+    await user.click(manutBtn);
+    expect(manutBtn).toHaveAttribute('aria-pressed', 'true');
+    expect(helpBtn).toHaveAttribute('aria-pressed', 'false');
     expect(
-      footer.getByText(/Caeté, MG · presencial ou híbrido em BH e região metropolitana, ou remoto/)
+      screen.getByText('ManutFlow: gestão de manutenção com Next.js e Supabase RLS.')
     ).toBeInTheDocument();
-    expect(footer.getByText('Next.js · TypeScript')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Ver demo' })).toHaveAttribute(
+      'href',
+      'https://manutflow.vercel.app'
+    );
+    expect(screen.getByRole('link', { name: 'Ver código' })).toHaveAttribute(
+      'href',
+      'https://github.com/tharciosantos/manutflow'
+    );
+
+    await user.click(helpBtn);
+    expect(helpBtn).toHaveAttribute('aria-pressed', 'true');
+    expect(manutBtn).toHaveAttribute('aria-pressed', 'false');
+    expect(screen.getByText('HelpFlow: help desk com Prisma, NextAuth e Zod.')).toBeInTheDocument();
+
+    // Segundo clique no mesmo botão remove o foco
+    await user.click(helpBtn);
+    expect(helpBtn).toHaveAttribute('aria-pressed', 'false');
+    expect(screen.queryByRole('link', { name: 'Ver demo' })).not.toBeInTheDocument();
   });
 
-  it('não repete a navegação principal no Footer', () => {
-    render(<Footer />);
+  it('renderiza Projetos com ManutFlow, HelpFlow, DevLinks e linha de outros publicados', () => {
+    render(
+      <LanguageProvider>
+        <Projects />
+      </LanguageProvider>
+    );
 
-    const footer = within(screen.getByRole('contentinfo'));
-    for (const label of ['Projetos', 'Processo', 'Habilidades', 'Sobre']) {
-      expect(footer.queryByRole('link', { name: label })).not.toBeInTheDocument();
-    }
+    expect(screen.getByRole('heading', { level: 2, name: 'Projetos' })).toBeInTheDocument();
+    expect(
+      screen.getByText('Next.js · TypeScript · Supabase RLS · 306 testes')
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText('Next.js · Prisma · NextAuth · 331 testes + 55 E2E')
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText('React · Express · MongoDB · 15 testes de API + E2E')
+    ).toBeInTheDocument();
+
+    const manutNav = screen.getByRole('navigation', { name: 'Links do ManutFlow' });
+    expect(within(manutNav).getByRole('link', { name: 'Estudo de caso' })).toHaveAttribute(
+      'href',
+      '/projetos/manutflow'
+    );
+
+    const helpNav = screen.getByRole('navigation', { name: 'Links do HelpFlow' });
+    expect(within(helpNav).getByRole('link', { name: 'Estudo de caso' })).toHaveAttribute(
+      'href',
+      '/projetos/helpflow'
+    );
+
+    const devlinksNav = screen.getByRole('navigation', { name: 'Links do DevLinks' });
+    expect(
+      within(devlinksNav).queryByRole('link', { name: 'Estudo de caso' })
+    ).not.toBeInTheDocument();
+
+    expect(
+      screen.getByText(
+        /Outros publicados: Portfólio pessoal, Lista de Mercado e Crypto Dashboard\./
+      )
+    ).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Ver no GitHub' })).toHaveAttribute(
+      'href',
+      'https://github.com/tharciosantos'
+    );
+  });
+
+  it('renderiza Sobre com foto, frase, trajetória em ordem cronológica, formação e idiomas', () => {
+    render(
+      <LanguageProvider>
+        <About />
+      </LanguageProvider>
+    );
+
+    expect(screen.getByRole('heading', { level: 2, name: 'Sobre' })).toBeInTheDocument();
+    expect(screen.getByAltText('Foto de Tharcio Santos')).toBeInTheDocument();
+    expect(
+      screen.getByText(/Vim da manutenção industrial e do suporte de TI\./)
+    ).toBeInTheDocument();
+
+    const items = screen.getAllByRole('listitem');
+    expect(items).toHaveLength(3);
+    expect(items[0]).toHaveTextContent(
+      '2022Auxiliar MecânicoKomaqManutenção de cilindros hidráulicos.'
+    );
+    expect(items[1]).toHaveTextContent('2023Auxiliar AdministrativoEPOS');
+    expect(items[2]).toHaveTextContent('2024 · hojeSuporte e Manutenção de TIAutônomo');
+
+    expect(screen.getByText('ADS')).toBeInTheDocument();
+    expect(screen.getByText('Técnico em Mecânica')).toBeInTheDocument();
+    expect(
+      screen.getByText(/português nativo, inglês básico \(leitura técnica\)/)
+    ).toBeInTheDocument();
+  });
+
+  it('mantém espaço reservado em Sobre quando a foto não está disponível', () => {
+    render(
+      <LanguageProvider>
+        <About photoUrl={null} />
+      </LanguageProvider>
+    );
+
+    expect(screen.getByText(/Sua foto/)).toBeInTheDocument();
+    expect(screen.getByText(/800 × 1000 px/)).toBeInTheDocument();
+  });
+
+  it('alterna todo o conteúdo para inglês ao clicar no botão EN', async () => {
+    const user = userEvent.setup();
+    render(
+      <LanguageProvider>
+        <Navbar />
+        <Hero />
+        <Projects />
+        <About />
+        <Contact />
+      </LanguageProvider>
+    );
+
+    await user.click(screen.getByRole('button', { name: 'Switch to English' }));
+
+    expect(screen.getByText('Junior full stack developer · Caeté, Brazil')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Download résumé (PT)' })).toBeInTheDocument();
+    expect(screen.getAllByRole('link', { name: 'Case study' })).toHaveLength(2);
+    expect(screen.queryByRole('link', { name: /Case study \(PT\/EN\)/ })).not.toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 3, name: 'Shall we talk?' })).toBeInTheDocument();
+    expect(screen.getByRole('contentinfo')).toHaveTextContent('Tharcio Santos · Caeté, Brazil');
+
+    // Restaura português para não interferir em testes subsequentes
+    await user.click(screen.getByRole('button', { name: 'Mudar para português' }));
   });
 });
