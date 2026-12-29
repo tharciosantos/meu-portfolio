@@ -32,6 +32,7 @@ function ProjectScreenshot({
       src={src}
       alt={project.imageAlt ?? `${project.title} — interface do sistema`}
       fill
+      unoptimized
       sizes={sizes}
       priority={priority}
       className={cn('object-cover object-top', zoomOnHover && 't-hover-zoom')}
@@ -70,7 +71,7 @@ const Projects = () => {
                     aria-hidden="true"
                     className="group block overflow-hidden rounded-card border border-border-default bg-surface-subtle transition-colors duration-150 hover:border-border-hover"
                   >
-                    <div className="relative aspect-[1920/909] overflow-hidden">
+                    <div className="relative aspect-[16/10] overflow-hidden">
                       <ProjectScreenshot
                         project={project}
                         sizes="(max-width: 640px) 100vw, (max-width: 1024px) 90vw, 508px"
