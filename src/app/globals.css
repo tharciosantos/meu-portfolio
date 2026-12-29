@@ -163,7 +163,8 @@
 }
 
 #name {
-  height: 300px;
+  aspect-ratio: 85 / 38;
+  height: auto;
   touch-action: pan-y;
 }
 
@@ -658,10 +659,6 @@
 @media (max-width: 820px) {
   .hero {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  #name {
-    height: 210px;
   }
 
   #globe {

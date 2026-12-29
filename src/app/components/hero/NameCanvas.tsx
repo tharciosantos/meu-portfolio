@@ -10,154 +10,93 @@ type DotPoint = {
   ty: number;
 };
 
-const GLYPHS: Record<string, readonly string[]> = {
-  T: [
-    '########',
-    '########',
-    '...##...',
-    '...##...',
-    '...##...',
-    '...##...',
-    '...##...',
-    '...##...',
-    '...##...',
-    '...##...',
-    '...##...',
-  ],
-  H: [
-    '##....##',
-    '##....##',
-    '##....##',
-    '##....##',
-    '########',
-    '########',
-    '##....##',
-    '##....##',
-    '##....##',
-    '##....##',
-    '##....##',
-  ],
-  A: [
-    '....##....',
-    '...####...',
-    '..##..##..',
-    '..##..##..',
-    '.##....##.',
-    '.##....##.',
-    '.########.',
-    '##########',
-    '##......##',
-    '##......##',
-    '##......##',
-  ],
-  R: [
-    '######..',
-    '#######.',
-    '##...###',
-    '##....##',
-    '##...###',
-    '#######.',
-    '######..',
-    '##..##..',
-    '##...##.',
-    '##....##',
-    '##....##',
-  ],
-  C: [
-    '..#####.',
-    '.#######',
-    '###...##',
-    '##......',
-    '##......',
-    '##......',
-    '##......',
-    '##......',
-    '###...##',
-    '.#######',
-    '..#####.',
-  ],
-  I: ['##', '##', '##', '##', '##', '##', '##', '##', '##', '##', '##'],
-  O: [
-    '..#####..',
-    '.#######.',
-    '###...###',
-    '##.....##',
-    '##.....##',
-    '##.....##',
-    '##.....##',
-    '##.....##',
-    '###...###',
-    '.#######.',
-    '..#####..',
-  ],
-  S: [
-    '..#####.',
-    '.#######',
-    '###...##',
-    '##......',
-    '.#####..',
-    '..####..',
-    '..#####.',
-    '......##',
-    '##...###',
-    '#######.',
-    '.#####..',
-  ],
-  N: [
-    '###....##',
-    '###....##',
-    '####...##',
-    '##.##..##',
-    '##.##..##',
-    '##.###.##',
-    '##..##.##',
-    '##..##.##',
-    '##...####',
-    '##....###',
-    '##....###',
-  ],
+export const NAME_GLYPHS: Record<string, readonly string[]> = {
+  T: '11111111111 11111111111 11111111111 00001110000 00001110000 00001110000 00001110000 00001110000 00001110000 00001110000 00001110000 00001110000 00001110000 00001110000 00001110000'.split(
+    ' '
+  ),
+  H: '11100000111 11100000111 11100000111 11100000111 11100000111 11100000111 11111111111 11111111111 11111111111 11100000111 11100000111 11100000111 11100000111 11100000111 11100000111'.split(
+    ' '
+  ),
+  A: '11111111111 11111111111 11111111111 11100000111 11100000111 11100000111 11111111111 11111111111 11111111111 11100000111 11100000111 11100000111 11100000111 11100000111 11100000111'.split(
+    ' '
+  ),
+  R: '11111111111 11111111111 11111111111 11100000111 11100000111 11100000111 11111111111 11111111111 11111111111 11101110000 11100111000 11100011100 11100001110 11100000111 11100000011'.split(
+    ' '
+  ),
+  C: '11111111111 11111111111 11111111111 11100000000 11100000000 11100000000 11100000000 11100000000 11100000000 11100000000 11100000000 11100000000 11111111111 11111111111 11111111111'.split(
+    ' '
+  ),
+  I: '1111111 1111111 1111111 0011100 0011100 0011100 0011100 0011100 0011100 0011100 0011100 0011100 1111111 1111111 1111111'.split(
+    ' '
+  ),
+  O: '11111111111 11111111111 11111111111 11100000111 11100000111 11100000111 11100000111 11100000111 11100000111 11100000111 11100000111 11100000111 11111111111 11111111111 11111111111'.split(
+    ' '
+  ),
+  S: '11111111111 11111111111 11111111111 11100000000 11100000000 11100000000 11111111111 11111111111 11111111111 00000000111 00000000111 00000000111 11111111111 11111111111 11111111111'.split(
+    ' '
+  ),
+  N: '11111000111 11111000111 11111100111 11111100111 11111100111 11111100111 11101110111 11101110111 11101110111 11100111111 11100111111 11100111111 11100111111 11100011111 11100011111'.split(
+    ' '
+  ),
 };
 
 const LINES = ['THARCIO', 'SANTOS'] as const;
 const LETTER_GAP = 2;
-const LINE_GAP = 3;
-const GLYPH_HEIGHT = 11;
+const LINE_GAP = 4;
+const GLYPH_HEIGHT = 15;
 
-function buildNameGrid(): { cells: Array<[number, number]>; cols: number; rows: number } {
-  const cells: Array<[number, number]> = [];
-  let maxCols = 0;
+export type NameGridCell = {
+  col: number;
+  row: number;
+  lineCols: number;
+};
+
+export function buildNameGrid(): {
+  cells: NameGridCell[];
+  maxCols: number;
+  rows: number;
+  lineWidths: number[];
+} {
+  const cells: NameGridCell[] = [];
+  const lineWidths: number[] = [];
 
   LINES.forEach((line, lineIndex) => {
+    let lineCols = 0;
+    for (let i = 0; i < line.length; i += 1) {
+      const glyph = NAME_GLYPHS[line[i]];
+      if (!glyph) continue;
+      if (i > 0) lineCols += LETTER_GAP;
+      lineCols += glyph[0].length;
+    }
+    lineWidths.push(lineCols);
+
     let colOffset = 0;
     const rowOffset = lineIndex * (GLYPH_HEIGHT + LINE_GAP);
 
     for (let i = 0; i < line.length; i += 1) {
-      const glyph = GLYPHS[line[i]];
+      const glyph = NAME_GLYPHS[line[i]];
       if (!glyph) continue;
       if (i > 0) colOffset += LETTER_GAP;
 
       for (let row = 0; row < glyph.length; row += 1) {
         const pattern = glyph[row];
         for (let col = 0; col < pattern.length; col += 1) {
-          if (pattern[col] === '#') {
-            cells.push([colOffset + col, rowOffset + row]);
+          if (pattern[col] === '1') {
+            cells.push({ col: colOffset + col, row: rowOffset + row, lineCols });
           }
         }
       }
 
       colOffset += glyph[0].length;
     }
-
-    if (colOffset > maxCols) {
-      maxCols = colOffset;
-    }
   });
 
+  const maxCols = Math.max(...lineWidths);
   const rows = LINES.length * GLYPH_HEIGHT + (LINES.length - 1) * LINE_GAP;
-  return { cells, cols: maxCols, rows };
+  return { cells, maxCols, rows, lineWidths };
 }
 
-const NAME_GRID = buildNameGrid();
+export const NAME_GRID = buildNameGrid();
 
 export function NameCanvas() {
   const { t } = useLanguage();
@@ -257,15 +196,22 @@ export function NameCanvas() {
 
       if (!width || !height) return;
 
-      const step = Math.min((width - 8) / NAME_GRID.cols, (height - 16) / NAME_GRID.rows);
-      dotRadius = Math.max(1.3, step * 0.36);
+      const horizontalPadding = 8;
+      const verticalPadding = 12;
+      const step = Math.min(
+        (width - horizontalPadding) / NAME_GRID.maxCols,
+        (height - verticalPadding) / NAME_GRID.rows
+      );
+      if (step <= 0) return;
+
+      dotRadius = Math.max(1, step * 0.4);
 
       const gridHeight = NAME_GRID.rows * step;
-      const offsetX = 4 + step / 2;
       const offsetY = (height - gridHeight) / 2 + step / 2;
 
-      points = NAME_GRID.cells.map(([col, row], index) => {
-        const tx = offsetX + col * step;
+      points = NAME_GRID.cells.map(({ col, row, lineCols }, index) => {
+        const lineOffsetX = (width - lineCols * step) / 2 + step / 2;
+        const tx = lineOffsetX + col * step;
         const ty = offsetY + row * step;
         const prev = points[index];
         return {
@@ -277,7 +223,11 @@ export function NameCanvas() {
       });
 
       drawFrame();
-      syncLoop();
+      if (reducedMotion) {
+        stopLoop();
+      } else {
+        syncLoop();
+      }
     };
 
     const getLocalPoint = (event: PointerEvent): [number, number] => {

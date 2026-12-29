@@ -1,7 +1,7 @@
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { NameCanvas } from '../NameCanvas';
+import { NAME_GLYPHS, NAME_GRID, NameCanvas } from '../NameCanvas';
 import { ToolsGlobeCanvas } from '../ToolsGlobeCanvas';
 import { LanguageProvider } from '../../LanguageProvider';
 import { LanguageSwitcher } from '../../LanguageSwitcher';
@@ -143,6 +143,67 @@ describe('HeroCanvases (NameCanvas e ToolsGlobeCanvas)', () => {
 
   afterEach(() => {
     vi.restoreAllMocks();
+  });
+
+  it('monta a matriz fixa de 15 linhas com 1 ponto por "1", 2 colunas entre letras, 4 linhas entre palavras e centralização', () => {
+    Object.values(NAME_GLYPHS).forEach((glyph) => {
+      expect(glyph).toHaveLength(15);
+    });
+
+    // THARCIO: 6*11 + 7 + 6*2 = 85 colunas; SANTOS: 6*11 + 5*2 = 76 colunas
+    expect(NAME_GRID.lineWidths).toEqual([85, 76]);
+    expect(NAME_GRID.maxCols).toBe(85);
+    // 15 + 4 + 15 = 34 linhas
+    expect(NAME_GRID.rows).toBe(34);
+
+    // Nenhum ponto nas 4 linhas vazias (índices 15..18)
+    expect(NAME_GRID.cells.some((cell) => cell.row >= 15 && cell.row <= 18)).toBe(false);
+
+    // Total exato igual à soma de "1" nas duas palavras (sem limite fixo)
+    const countOnes = (word: string) =>
+      word.split('').reduce(
+        (acc, ch) =>
+          acc +
+          NAME_GLYPHS[ch]
+            .join('')
+            .split('')
+            .filter((bit) => bit === '1').length,
+        0
+      );
+    expect(NAME_GRID.cells).toHaveLength(countOnes('THARCIO') + countOnes('SANTOS'));
+
+    // Verifica desenho centralizado e raio ~40% do passo em 360px (largura útil 320px)
+    const mockCtx = createMockCanvasContext();
+    vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(
+      mockCtx as unknown as CanvasRenderingContext2D
+    );
+    setReducedMotion(true);
+
+    render(
+      <LanguageProvider>
+        <NameCanvas />
+      </LanguageProvider>
+    );
+
+    const nameCanvas = document.getElementById('name') as HTMLCanvasElement;
+    mockCanvasSize(nameCanvas, 320, 144);
+    act(() => {
+      resizeCallbacks.forEach((cb) => cb([], {} as ResizeObserver));
+    });
+
+    expect(mockCtx.arc).toHaveBeenCalledTimes(NAME_GRID.cells.length);
+    const expectedStep = Math.min((320 - 8) / 85, (144 - 12) / 34);
+    const drawnRadius = mockCtx.arc.mock.calls[0][2] as number;
+    expect(drawnRadius).toBeCloseTo(expectedStep * 0.4, 3);
+
+    // Todos os pontos cabem sem corte dentro de [0, 320] x [0, 144]
+    for (const call of mockCtx.arc.mock.calls) {
+      const [x, y, r] = call as [number, number, number];
+      expect(x - r).toBeGreaterThanOrEqual(0);
+      expect(x + r).toBeLessThanOrEqual(320);
+      expect(y - r).toBeGreaterThanOrEqual(0);
+      expect(y + r).toBeLessThanOrEqual(144);
+    }
   });
 
   it('expõe todas as 13 ferramentas do globo por teclado e traduz a descrição ao trocar PT/EN', async () => {
