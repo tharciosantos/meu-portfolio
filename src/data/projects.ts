@@ -174,7 +174,7 @@ export const projects: Project[] = [
       'Aprofundar os testes de integração e aplicar observabilidade básica aos fluxos críticos.',
     imageUrl: '/images/helpflow-screenshot.webp',
     imageAlt:
-      'Painel da equipe de TI no HelpFlow com interface clara e minimalista, KPIs horizontais no topo, métricas de atendimento e fila de chamados filtrável',
+      'Painel da equipe de TI no HelpFlow em tema escuro com KPIs horizontais no topo, métricas de atendimento e fila de chamados filtrável',
     cardImageAlt: 'Tela principal do HelpFlow',
     screens: [
       {
@@ -357,7 +357,7 @@ export const projectsEn: Project[] = [
     nextStep: 'Deepen integration tests and apply basic observability to critical flows.',
     imageUrl: '/images/helpflow-screenshot.webp',
     imageAlt:
-      'HelpFlow IT support dashboard featuring a clean light minimalist interface, top horizontal KPIs, service metrics, and a filterable ticket queue',
+      'HelpFlow IT support dashboard in dark mode featuring top horizontal KPIs, service metrics, and a filterable ticket queue',
     cardImageAlt: 'HelpFlow main screen',
     screens: [
       {
