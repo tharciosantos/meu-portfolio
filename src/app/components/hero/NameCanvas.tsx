@@ -15,6 +15,7 @@ function sampleCellAlpha(
 ): number {
   const offset = step * 0.25;
   const offsets: ReadonlyArray<readonly [number, number]> = [
+    [0, 0],
     [-offset, -offset],
     [offset, -offset],
     [-offset, offset],
@@ -162,7 +163,7 @@ export function NameCanvas() {
         sampled = [];
         for (let y = step / 2; y < offscreen.height; y += step) {
           for (let x = step / 2; x < offscreen.width; x += step) {
-            if (sampleCellAlpha(imageData, offscreen.width, offscreen.height, x, y, step) >= 115) {
+            if (sampleCellAlpha(imageData, offscreen.width, offscreen.height, x, y, step) >= 150) {
               sampled.push([x, y]);
             }
           }
