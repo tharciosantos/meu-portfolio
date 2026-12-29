@@ -3,7 +3,7 @@
 import { useEffect, useRef } from 'react';
 import { useLanguage } from '@/app/hooks/useLanguage';
 
-const DOT_COUNT = 637;
+const MIN_DOT_COUNT = 637;
 
 type DotPoint = {
   x?: number;
@@ -22,7 +22,7 @@ export function NameCanvas() {
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    const points: DotPoint[] = Array.from({ length: DOT_COUNT }, () => ({ tx: 0, ty: 0 }));
+    let points: DotPoint[] = [];
     let width = 0;
     let height = 0;
     let dotRadius = 0;
@@ -137,27 +137,27 @@ export function NameCanvas() {
         for (let y = step / 2; y < offscreen.height; y += step) {
           for (let x = step / 2; x < offscreen.width; x += step) {
             const alphaIndex = (Math.floor(y) * offscreen.width + Math.floor(x)) * 4 + 3;
-            if (imageData[alphaIndex] > 128) {
+            if (imageData[alphaIndex] > 120) {
               sampled.push([x, y]);
             }
           }
         }
-        if (sampled.length >= DOT_COUNT) break;
-        step -= 0.2;
+        if (sampled.length >= MIN_DOT_COUNT) break;
+        step -= 0.25;
       }
 
       if (sampled.length === 0) return;
 
       dotRadius = Math.max(1.3, step * 0.34);
 
-      points.forEach((point, index) => {
-        const [tx, ty] = sampled[Math.floor((index * sampled.length) / DOT_COUNT)];
-        point.tx = tx;
-        point.ty = ty;
-        if (point.x === undefined || point.y === undefined) {
-          point.x = reducedMotion ? tx : Math.random() * width;
-          point.y = reducedMotion ? ty : Math.random() * height;
-        }
+      points = sampled.map(([tx, ty], index) => {
+        const prev = points[index];
+        return {
+          tx,
+          ty,
+          x: prev?.x ?? (reducedMotion ? tx : Math.random() * width),
+          y: prev?.y ?? (reducedMotion ? ty : Math.random() * height),
+        };
       });
 
       drawFrame();
