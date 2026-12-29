@@ -140,7 +140,7 @@ const en: typeof pt = {
     },
     viewDemo: 'View demo',
     viewCode: 'View code',
-    downloadResume: 'Download résumé (PT)',
+    downloadResume: 'Download resume',
     github: 'GitHub',
     linkedin: 'LinkedIn',
     globeAria:

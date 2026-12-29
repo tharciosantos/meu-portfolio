@@ -197,7 +197,7 @@ describe('conteúdo do portfólio compacto', () => {
     await user.click(screen.getByRole('button', { name: 'Switch to English' }));
 
     expect(screen.getByText('Junior full stack developer · Caeté, Brazil')).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Download résumé (PT)' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Download resume' })).toBeInTheDocument();
     expect(screen.getAllByRole('link', { name: 'Case study' })).toHaveLength(2);
     expect(screen.queryByRole('link', { name: /Case study \(PT\/EN\)/ })).not.toBeInTheDocument();
     expect(screen.getByRole('heading', { level: 3, name: 'Shall we talk?' })).toBeInTheDocument();
