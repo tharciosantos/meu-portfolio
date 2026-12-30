@@ -1024,6 +1024,13 @@
   z-index: 1;
 }
 
+.cta-eyebrow {
+  margin: 0 0 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #8ff0b5;
+}
+
 .cta h3 {
   font-size: clamp(28px, 5vw, 46px);
   font-weight: 700;

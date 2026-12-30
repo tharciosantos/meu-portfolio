@@ -48,7 +48,8 @@ describe('Contact', () => {
     );
 
     expect(screen.getByRole('heading', { level: 2, name: 'Contato' })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { level: 3, name: 'Vamos conversar?' })).toBeInTheDocument();
+    expect(screen.getByText('Tem um problema interessante para resolver?')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 3, name: 'Vamos conversar.' })).toBeInTheDocument();
     expect(
       screen.getByText('Estágio ou vaga júnior: presencial ou híbrido em BH e região, ou remoto.')
     ).toBeInTheDocument();
@@ -61,6 +62,9 @@ describe('Contact', () => {
       'href',
       'https://github.com/tharciosantos'
     );
+    const resumeLink = screen.getByRole('link', { name: 'Baixar currículo' });
+    expect(resumeLink).toHaveAttribute('href', '/curriculo-tharcio-santos.pdf');
+    expect(resumeLink).toHaveAttribute('download');
     expect(screen.queryByText(/whatsapp/i)).not.toBeInTheDocument();
     expect(screen.getByText('tharciosantos09@gmail.com')).toBeInTheDocument();
 

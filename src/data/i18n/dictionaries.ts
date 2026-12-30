@@ -113,7 +113,8 @@ const pt = {
   },
   contact: {
     title: 'Contato',
-    heading: 'Vamos conversar?',
+    eyebrow: 'Tem um problema interessante para resolver?',
+    heading: 'Vamos conversar.',
     availability: 'Estágio ou vaga júnior: presencial ou híbrido em BH e região, ou remoto.',
     copyEmail: 'Copiar e-mail',
     copied: 'Copiado',
@@ -121,6 +122,7 @@ const pt = {
     copyFallback: 'Selecione e copie: ',
     linkedin: 'LinkedIn',
     github: 'GitHub',
+    resume: 'Baixar currículo',
   },
   footer: {
     text: 'Tharcio Santos · Caeté, MG',
@@ -254,7 +256,8 @@ const en: typeof pt = {
   },
   contact: {
     title: 'Contact',
-    heading: 'Shall we talk?',
+    eyebrow: 'Have an interesting problem to solve?',
+    heading: "Let's talk.",
     availability:
       'Internship or junior role: on-site or hybrid in the Belo Horizonte area, or remote.',
     copyEmail: 'Copy email',
@@ -263,6 +266,7 @@ const en: typeof pt = {
     copyFallback: 'Select and copy: ',
     linkedin: 'LinkedIn',
     github: 'GitHub',
+    resume: 'Download resume',
   },
   footer: {
     text: 'Tharcio Santos · Caeté, Brazil',

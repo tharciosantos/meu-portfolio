@@ -235,10 +235,11 @@ describe('conteúdo do portfólio compacto', () => {
     expect(screen.getByText('Caeté, Brazil')).toHaveClass('nowrap');
     expect(screen.getByRole('button', { name: 'Explore HelpFlow' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Explore ManutFlow' })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Download resume' })).toBeInTheDocument();
+    expect(screen.getAllByRole('link', { name: 'Download resume' })).toHaveLength(2);
     expect(screen.getAllByRole('link', { name: 'Case study' })).toHaveLength(2);
     expect(screen.queryByRole('link', { name: /Case study \(PT\/EN\)/ })).not.toBeInTheDocument();
-    expect(screen.getByRole('heading', { level: 3, name: 'Shall we talk?' })).toBeInTheDocument();
+    expect(screen.getByText('Have an interesting problem to solve?')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 3, name: "Let's talk." })).toBeInTheDocument();
     expect(screen.getByRole('contentinfo')).toHaveTextContent('Tharcio Santos · Caeté, Brazil');
 
     // Restaura português para não interferir em testes subsequentes
