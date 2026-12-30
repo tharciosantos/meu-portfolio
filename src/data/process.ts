@@ -8,7 +8,6 @@ export type ProcessStep = {
   title: string;
   summary: string;
   practice: string;
-  items: readonly string[];
 };
 
 export const processStepsPt: readonly ProcessStep[] = [
@@ -16,64 +15,35 @@ export const processStepsPt: readonly ProcessStep[] = [
     id: 'understand',
     number: '01',
     title: 'Entender o problema',
-    summary:
-      'Antes de escrever código, mapeio o fluxo real, quem usa o sistema e quais regras não podem falhar.',
+    summary: 'No HelpFlow, quem pode acompanhar um chamado depois que ele entra na fila?',
     practice:
-      'Na prática: definir perfis de acesso, isolamento entre usuários ou empresas e cenários de borda antes de criar telas ou rotas.',
-    items: [
-      'Levantamento de requisitos',
-      'Entendimento das necessidades',
-      'Regras de negócio',
-      'Identificação de cenários',
-    ],
+      'Começo separando as tarefas de quem pede ajuda e de quem faz a triagem. A empresa e o vínculo com o chamado também definem o que cada pessoa pode ver.',
   },
   {
     id: 'plan',
     number: '02',
     title: 'Planejar a solução',
     summary:
-      'Estruturo o modelo de dados, os contratos de entrada e a divisão de responsabilidades em tarefas menores.',
+      'No ManutFlow, quero consultar as intervenções de uma máquina mesmo depois de encerrar uma ordem.',
     practice:
-      'Na prática: modelar tabelas relacionais, separar camadas de UI, validação e persistência e manter cada módulo com foco claro.',
-    items: [
-      'Organização da arquitetura',
-      'Divisão das tarefas',
-      'Estrutura de componentes',
-      'Modelagem de dados',
-      'Definição de responsabilidades',
-    ],
+      'Por isso, separo o cadastro do equipamento das ordens de serviço. Cada nova intervenção entra no histórico sem substituir a anterior.',
   },
   {
     id: 'build',
     number: '03',
     title: 'Desenvolver e validar',
     summary:
-      'Implemento de forma incremental integrando interface, API e banco com validação explícita e testes automatizados.',
+      'No HelpFlow, verifico o que acontece quando alguém envia um chamado com dados inválidos.',
     practice:
-      'Na prática: validar payloads no servidor, tratar erros com respostas previsíveis e cobrir fluxos críticos com Vitest e Cypress.',
-    items: [
-      'Implementação',
-      'Integração frontend e backend',
-      'Validação de dados',
-      'Testes automatizados',
-      'Tratamento de erros',
-    ],
+      'Valido os dados com Zod, testo as regras com Vitest e uso o Cypress para percorrer o fluxo pela interface.',
   },
   {
     id: 'deliver',
     number: '04',
     title: 'Entregar',
-    summary:
-      'Reviso o diff completo, verifico build, lint e testes e documento a entrega antes de publicar.',
+    summary: 'Como demonstrar o ManutFlow sem pedir que a pessoa cadastre uma oficina inteira?',
     practice:
-      'Na prática: trabalhar em branches por tarefa, commits semânticos, Pull Requests objetivos e verificação em desktop e mobile após o deploy.',
-    items: [
-      'Revisão das alterações',
-      'Versionamento',
-      'Pull Requests',
-      'Documentação',
-      'Publicação',
-    ],
+      'Publico uma demonstração com equipamentos já cadastrados. Assim, quem visita pode abrir uma ordem e conferir os indicadores no painel.',
   },
 ] as const;
 
@@ -82,58 +52,34 @@ export const processStepsEn: readonly ProcessStep[] = [
     id: 'understand',
     number: '01',
     title: 'Understand the problem',
-    summary:
-      'Before writing code, I map the real workflow, who uses the system, and which rules cannot break.',
+    summary: 'Who can follow a HelpFlow ticket once it enters the queue?',
     practice:
-      'In practice: defining access roles, per-user or multi-tenant isolation, and edge cases before building screens or routes.',
-    items: [
-      'Requirements gathering',
-      'Understanding user needs',
-      'Business rules',
-      'Edge-case identification',
-    ],
+      'I start by separating the tasks of requesters and agents. Company membership and ticket ownership also determine what each person can see.',
   },
   {
     id: 'plan',
     number: '02',
     title: 'Plan the solution',
     summary:
-      'I structure the data model, input contracts, and responsibility boundaries into small, testable tasks.',
+      'In ManutFlow, I want to review the work done on a machine even after a work order closes.',
     practice:
-      'In practice: modeling relational tables, separating UI, validation, and persistence layers, and keeping each module focused.',
-    items: [
-      'Architecture organization',
-      'Task breakdown',
-      'Component structure',
-      'Data modeling',
-      'Clear responsibilities',
-    ],
+      'I keep equipment records separate from work orders. Each repair adds to the maintenance history without overwriting previous entries.',
   },
   {
     id: 'build',
     number: '03',
     title: 'Build and validate',
-    summary:
-      'I implement incrementally, integrating UI, API, and database with explicit validation and automated tests.',
+    summary: 'In HelpFlow, I check what happens when someone submits a ticket with invalid data.',
     practice:
-      'In practice: validating server payloads, handling errors predictably, and covering critical flows with Vitest and Cypress.',
-    items: [
-      'Implementation',
-      'Frontend and backend integration',
-      'Data validation',
-      'Automated testing',
-      'Error handling',
-    ],
+      'I validate input with Zod, test business rules with Vitest and use Cypress to walk through the interface.',
   },
   {
     id: 'deliver',
     number: '04',
     title: 'Deliver',
-    summary:
-      'I review the full diff, verify build, lint, and tests, and keep documentation aligned before shipping.',
+    summary: 'How can someone try ManutFlow without setting up an entire workshop?',
     practice:
-      'In practice: working on scoped branches, semantic commits, clear Pull Requests, and desktop/mobile checks after deploy.',
-    items: ['Change review', 'Version control', 'Pull Requests', 'Documentation', 'Deployment'],
+      'I publish a demo with preloaded equipment so visitors can open a work order and check the dashboard indicators.',
   },
 ] as const;
 

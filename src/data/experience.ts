@@ -37,7 +37,7 @@ export const experienciasAnteriores: ExperienciaAnterior[] = [
     org: 'Autônomo',
     summary: 'Diagnóstico de hardware, software e redes.',
     contribution:
-      'Atender usuários reais, isolar problemas intermitentes e comunicar soluções com clareza fortaleceu como projeto fluxos de atendimento e sistemas web.',
+      'No HelpFlow, usei a experiência de atender usuários para organizar os dois lados de um chamado, da abertura à triagem pelo agente.',
   },
 ];
 
@@ -67,7 +67,7 @@ export const experienciasAnterioresEn: ExperienciaAnterior[] = [
     org: 'Self-employed',
     summary: 'Hardware, software and network troubleshooting.',
     contribution:
-      'Supporting real users, isolating intermittent issues, and explaining fixes clearly shaped how I design service workflows and web apps.',
+      'In HelpFlow, my support experience shaped both sides of a ticket, from the initial request to agent triage.',
   },
 ];
 

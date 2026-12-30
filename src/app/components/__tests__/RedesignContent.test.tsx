@@ -188,7 +188,7 @@ describe('conteúdo do portfólio compacto', () => {
     expect(tabs[1]).toHaveTextContent('2023 · mai–outAuxiliar Administrativo / CCOEPOS');
     expect(tabs[2]).toHaveTextContent('2024 · hojeSuporte e Manutenção de TIAutônomo');
 
-    expect(screen.getByText('Manutenção de cilindros hidráulicos.')).toBeInTheDocument();
+    expect(screen.getByRole('tabpanel')).toHaveTextContent('HelpFlow');
 
     await user.click(tabs[1]);
     expect(tabs[1]).toHaveAttribute('aria-selected', 'true');

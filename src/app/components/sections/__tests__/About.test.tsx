@@ -17,10 +17,11 @@ describe('About (Linha do tempo interativa)', () => {
 
     const tabs = screen.getAllByRole('tab');
     expect(tabs).toHaveLength(3);
-    expect(tabs[0]).toHaveAttribute('aria-selected', 'true');
-
-    tabs[0].focus();
-    await user.keyboard('{ArrowRight}');
+    expect(tabs[2]).toHaveAttribute('aria-selected', 'true');
+    expect(screen.getByRole('tabpanel')).toHaveTextContent('HelpFlow');
+    tabs[2].focus();
+    await user.keyboard('{ArrowUp}');
+    expect(tabs[1]).toHaveFocus();
     expect(tabs[1]).toHaveAttribute('aria-selected', 'true');
     expect(screen.getByText(/modelagem e as regras do ManutFlow/i)).toBeInTheDocument();
 
@@ -38,6 +39,7 @@ describe('About (Linha do tempo interativa)', () => {
     ).toBeInTheDocument();
     expect(screen.getByRole('heading', { level: 3, name: 'Education' })).toBeInTheDocument();
 
+    expect(screen.getByRole('tabpanel')).toHaveTextContent('Hydraulic cylinder maintenance');
     await user.click(screen.getByRole('button', { name: 'Mudar para português' }));
   });
 });
