@@ -10,11 +10,12 @@ Este documento define a linguagem visual, a paleta escura única, a tipografia n
 
 - **Identidade:** Portfólio compacto em tema escuro único, focado em demonstração direta de projetos, interatividade leve em Canvas 2D puro e leitura rápida.
 - **Estrutura definitiva da Home:**
-  1. **Topo (`.top`):** links `Projetos`, `Sobre`, `Contato` e botão único de idioma `EN`/`PT`.
-  2. **Hero (`.hero`):** ocupa toda a dobra inicial (`min-height: calc(100svh - 52px)`), com nome em matriz binária fixa de 15 linhas que foge do cursor (`NameCanvas`), subtítulo, descrição dinâmica (`#say`), filtros `ManutFlow`/`HelpFlow` com links de demo/código (`#proj`), CTAs (`Baixar currículo`, `GitHub`, `LinkedIn`) e globo 3D de ferramentas (`ToolsGlobeCanvas`) com arraste, destaque no hover/seleção e lista acessível por teclado.
-  3. **Projetos (`#projetos`):** ManutFlow e HelpFlow lado a lado em `.cards`, DevLinks em faixa menor (`.card.wide`) e linha de texto citando Portfólio pessoal, Lista de Mercado e Crypto Dashboard.
-  4. **Sobre (`#sobre`):** foto circular `1:1`, frase principal, linha do tempo horizontal em 3 colunas (Komaq 2022, EPOS 2023, Autônomo 2024 · hoje) e caixa de formação/idiomas.
-  5. **Contato (`#contato`):** card pontilhado `.cta` com deriva ambiente suave na malha de pontos (`Vamos conversar?`, copiar e-mail com fallback, LinkedIn, GitHub, `#mail`) e rodapé com ano automático.
+  1. **Topo (`.top`):** links `Projetos`, `Processo`, `Sobre`, `Contato` e botão único de idioma `EN`/`PT`.
+  2. **Hero (`.hero`):** ocupa toda a dobra inicial (`min-height: calc(100svh - 52px)`), com nome em matriz binária fixa de 15 linhas que foge do cursor (`NameCanvas`), subtítulo, descrição dinâmica (`#say`), botões `Explorar HelpFlow`/`Explorar ManutFlow` revelando `Ver demonstração · Estudo de caso · Ver código` (`#proj`), CTAs (`Baixar currículo`, `GitHub`, `LinkedIn`) e globo 3D de ferramentas (`ToolsGlobeCanvas`) com arraste, destaque no hover/seleção, painel contextual (`.globe-panel`) e lista acessível por teclado e toggle `Ver lista`.
+  3. **Projetos (`#projetos`):** HelpFlow (esquerda) e ManutFlow (direita) em `.cards` com status `Publicado · Em desenvolvimento contínuo`, DevLinks em faixa menor (`.card.wide`) e linha de projetos complementares (Lista de Mercado e Crypto Dashboard).
+  4. **Como eu desenvolvo (`#processo`):** conceito _"Código é apenas uma parte do processo."_, linha conectando 4 etapas (`01` a `04`) interativas por clique e teclado (`tablist`/`tabpanel`).
+  5. **Sobre (`#sobre`):** foto circular `1:1`, conceito _"Minha trajetória não começou no código."_, linha do tempo interativa de Experiência profissional (`Komaq 2022 · jan–mai`, `EPOS 2023 · mai–out`, `Suporte e Manutenção de TI Autônomo 2024 · hoje`) separada do bloco Formação acadêmica e idiomas.
+  6. **Contato (`#contato`):** card pontilhado `.cta` com deriva ambiente suave (_"Tem um problema interessante para resolver?"_ / _"Vamos conversar."_, copiar e-mail com fallback, LinkedIn, GitHub, baixar currículo, `#mail`) e rodapé com ano automático.
 - **Estudos de caso (`/projetos/manutflow` e `/projetos/helpflow`):** reutilizam a mesma paleta escura em `:root` e `system-ui, sans-serif`, com carrossel + lightbox (`ProjectScreenShowcase`) e ledger de engenharia.
 
 ---

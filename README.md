@@ -22,15 +22,16 @@ A interface segue um layout compacto em tema escuro único (`#0b0b0c`) com tipog
 
 ## Estrutura do Portfólio
 
-1. **Navegação superior (`.top`):** links diretos para Projetos, Sobre, Contato e botão único `EN`/`PT`.
-2. **Hero:** nome em matriz fixa de pontos que reagem ao cursor (`NameCanvas`), globo interativo de ferramentas (`ToolsGlobeCanvas`) com arraste, clique e lista focável por teclado, filtros `ManutFlow`/`HelpFlow` que destacam ferramentas no globo e exibem demo e código, além de download do currículo (`/curriculo-tharcio-santos.pdf`), GitHub e LinkedIn.
+1. **Navegação superior (`.top`):** links diretos para Projetos, Processo, Sobre, Contato e botão único `EN`/`PT`.
+2. **Hero:** nome em matriz fixa de pontos que reagem ao cursor (`NameCanvas`), globo interativo de ferramentas (`ToolsGlobeCanvas`) com arraste, clique, painel contextual (categoria, aplicação e projetos relacionados) e lista acessível por teclado/touch, botões `Explorar HelpFlow`/`Explorar ManutFlow` revelando demonstração, estudo de caso e código, além de download do currículo (`/curriculo-tharcio-santos.pdf`), GitHub e LinkedIn.
 3. **Projetos (`#projetos`):**
-   - **ManutFlow:** ordens de manutenção com indicadores de SLA e histórico (`Next.js · TypeScript · Supabase RLS · 306 testes`), com estudo de caso em `/projetos/manutflow`.
-   - **HelpFlow:** service desk multiempresa com dados isolados por empresa (`Next.js · Prisma · NextAuth · 331 testes + 55 E2E`), com estudo de caso em `/projetos/helpflow`.
-   - **DevLinks:** perfil público de links com API REST própria (`React · Express · MongoDB · 15 testes de API + E2E`).
-   - **Outros publicados:** Portfólio pessoal, Lista de Mercado e Crypto Dashboard, com link para o GitHub.
-4. **Sobre (`#sobre`):** foto, frase de apresentação, linha do tempo (Komaq 2022, EPOS 2023, Suporte e Manutenção de TI Autônomo 2024 · hoje), formação (ADS na Anhanguera e Técnico em Mecânica na Fundação Educacional de Caeté) e idiomas (português nativo, inglês básico para leitura técnica).
-5. **Contato (`#contato`):** chamada "Vamos conversar?", disponibilidade, cópia de e-mail com fallback acessível, LinkedIn, GitHub e rodapé com ano automático.
+   - **HelpFlow** _(Publicado · Em desenvolvimento contínuo)_: service desk multiempresa com dados isolados por empresa (`Next.js · Prisma · NextAuth · 331 testes + 55 E2E`), com estudo de caso em `/projetos/helpflow`.
+   - **ManutFlow** _(Publicado · Em desenvolvimento contínuo)_: ordens de manutenção com indicadores de SLA e histórico (`Next.js · TypeScript · Supabase RLS · 306 testes`), com estudo de caso em `/projetos/manutflow`.
+   - **DevLinks:** perfil público de links com aplicação web e API REST separadas (`React · Express · MongoDB · 15 testes de API + E2E`).
+   - **Outros projetos complementares:** Lista de Mercado e Crypto Dashboard, com link para o GitHub.
+4. **Como eu desenvolvo (`#processo`):** 4 etapas conectadas e interativas (`01 Entender o problema`, `02 Planejar a solução`, `03 Desenvolver e validar`, `04 Entregar`) acessíveis por clique e teclado.
+5. **Sobre (`#sobre`):** foto circular, linha do tempo interativa de Experiência profissional (`Komaq 2022 · jan–mai`, `EPOS 2023 · mai–out`, `Suporte e Manutenção de TI Autônomo 2024 · hoje`) separada do bloco de Formação acadêmica (ADS na Anhanguera com conclusão jul/2027 e Técnico em Mecânica concluído em 2023) e idiomas.
+6. **Contato (`#contato`):** chamada _"Tem um problema interessante para resolver?"_ / _"Vamos conversar."_, disponibilidade, cópia de e-mail com fallback acessível, LinkedIn, GitHub, download do currículo e rodapé com ano automático.
 
 ---
 
@@ -42,7 +43,7 @@ A interface segue um layout compacto em tema escuro único (`#0b0b0c`) com tipog
 - **Internacionalização PT/EN sem dependências:** `LanguageProvider`, `useLanguage` e dicionários em `src/data/i18n/` + `src/data/globe.ts` trocam todo o conteúdo, textos dinâmicos e `aria-label`s com persistência em `localStorage`.
 - **Estudos de caso estáticos:** `/projetos/manutflow` e `/projetos/helpflow` são pré-renderizados via `generateStaticParams`, com `ProjectScreenShowcase` (carrossel + lightbox acessível) e imagens Open Graph dinâmicas.
 - **Tema escuro único e tipografia nativa:** `#0b0b0c`, `#111113`, `#262628`, `#ededec` e `system-ui, sans-serif`, sem `next-themes` nem carregamento de fontes externas.
-- **Qualidade e CI:** Vitest, Testing Library (80 testes automatizados), ESLint, Prettier, TypeScript `strict`, Husky e GitHub Actions.
+- **Qualidade e CI:** Vitest, Testing Library (83 testes automatizados), ESLint, Prettier, TypeScript `strict`, Husky e GitHub Actions.
 
 ---
 
@@ -57,11 +58,11 @@ meu-portfolio/
 │   ├── app/                 # App Router, layout, páginas e rotas SEO/OG
 │   │   ├── components/
 │   │   │   ├── hero/        # NameCanvas e ToolsGlobeCanvas
-│   │   │   ├── sections/    # Hero, Projects, ProjectCard, ProjectCaseStudy, About, Contact
+│   │   │   ├── sections/    # Hero, Projects, ProjectCard, ProjectCaseStudy, Process, About, Contact
 │   │   │   └── ui/          # Button, Pill, Icons, Section, ProjectScreenShowcase
-│   │   ├── hooks/           # useLanguage
+│   │   ├── hooks/           # useLanguage, useReducedMotion
 │   │   └── projetos/[slug]/ # Estudos de caso estáticos e OG images
-│   ├── data/                # testCounts, globe, projects, experience, constants e i18n
+│   ├── data/                # testCounts, globe, projects, process, experience, constants e i18n
 │   └── lib/                 # Utilitários (cn, resolveNavHref)
 └── vitest.setup.ts          # Configuração global dos testes
 ```

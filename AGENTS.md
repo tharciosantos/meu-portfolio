@@ -40,13 +40,13 @@ npm run build          # 5. Build Next.js
 
 Manter alinhado em código, `src/data/` e `README.md`:
 
-- **Cargo:** Desenvolvedor full stack júnior (estágio ou vaga júnior).
-- **Formação:** ADS na Anhanguera (conclusão jul/2027) e Técnico em Mecânica na Fundação Educacional de Caeté (2023).
-- **Localização:** Caeté, MG (Hero exibe `Desenvolvedor full stack júnior · Caeté, MG`).
+- **Cargo:** Desenvolvedor Full Stack Júnior (estágio ou vaga júnior).
+- **Formação:** ADS na Anhanguera (cursando, conclusão jul/2027) e Técnico em Mecânica na Fundação Educacional de Caeté (concluído, 2023).
+- **Localização:** Caeté, MG (Hero exibe `Desenvolvedor Full Stack Júnior · Caeté, MG`).
 - **Disponibilidade:** Presencial ou híbrido em BH e região, ou remoto (exibida em Contato).
 - **Inglês:** Básico — leitura técnica.
-- **Projetos publicados:** ManutFlow (306 testes), HelpFlow (331 testes unitários + 55 E2E) com estudos de caso em `/projetos/manutflow` e `/projetos/helpflow`, DevLinks (15 testes de API + E2E), além de Portfólio pessoal, Lista de Mercado e Crypto Dashboard.
-- **Canais de contato:** E-mail (`tharciosantos09@gmail.com`), LinkedIn e GitHub. Sem telefone ou WhatsApp.
+- **Projetos publicados:** HelpFlow (331 testes unitários + 55 E2E) e ManutFlow (306 testes) — ambos publicados e em desenvolvimento contínuo, com estudos de caso em `/projetos/helpflow` e `/projetos/manutflow` — DevLinks (15 testes de API + E2E), além de Lista de Mercado e Crypto Dashboard.
+- **Canais de contato:** E-mail (`tharciosantos09@gmail.com`), LinkedIn, GitHub e currículo PDF. Sem telefone ou WhatsApp.
 
 ## Referências Sob Demanda
 
