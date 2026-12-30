@@ -2,7 +2,7 @@
 
 # Tharcio Santos — Portfólio
 
-Portfólio compacto de Tharcio Santos, Desenvolvedor Full Stack Júnior: ManutFlow, HelpFlow e DevLinks.
+Portfólio compacto de Tharcio Santos, Desenvolvedor Full Stack Júnior: HelpFlow, ManutFlow e DevLinks.
 
 [Ver versão pública atual](https://tharcio-portfolio.vercel.app) · [LinkedIn](https://www.linkedin.com/in/tharcio-santos-dev) · [Email](mailto:tharciosantos09@gmail.com)
 
@@ -25,8 +25,8 @@ A interface segue um layout compacto em tema escuro único (`#0b0b0c`) com tipog
 1. **Navegação superior (`.top`):** links diretos para Projetos, Processo, Sobre, Contato e botão único `EN`/`PT`.
 2. **Hero:** nome em matriz fixa de pontos que reagem ao cursor (`NameCanvas`), globo interativo de ferramentas (`ToolsGlobeCanvas`) com arraste, clique, painel contextual (categoria, aplicação e projetos relacionados) e lista acessível por teclado/touch, botões `Explorar HelpFlow`/`Explorar ManutFlow` revelando demonstração, estudo de caso e código, além de download do currículo (`/curriculo-tharcio-santos.pdf`), GitHub e LinkedIn.
 3. **Projetos (`#projetos`):**
-   - **HelpFlow** _(Publicado · Em desenvolvimento contínuo)_: service desk multiempresa com dados isolados por empresa (`Next.js · Prisma · NextAuth · 331 testes + 55 E2E`), com estudo de caso em `/projetos/helpflow`.
-   - **ManutFlow** _(Publicado · Em desenvolvimento contínuo)_: ordens de manutenção com indicadores de SLA e histórico (`Next.js · TypeScript · Supabase RLS · 306 testes`), com estudo de caso em `/projetos/manutflow`.
+   - **HelpFlow** _(Publicado · Em desenvolvimento contínuo)_: service desk multiempresa com dados isolados por empresa (`Next.js · Prisma · NextAuth · 331 testes + 55 E2E`), com [estudo de caso](https://tharcio-portfolio.vercel.app/projetos/helpflow).
+   - **ManutFlow** _(Publicado · Em desenvolvimento contínuo)_: ordens de manutenção com indicadores de SLA e histórico (`Next.js · TypeScript · Supabase RLS · 306 testes`), com [estudo de caso](https://tharcio-portfolio.vercel.app/projetos/manutflow).
    - **DevLinks:** perfil público de links com aplicação web e API REST separadas (`React · Express · MongoDB · 15 testes de API + E2E`).
    - **Outros projetos complementares:** Lista de Mercado e Crypto Dashboard, com link para o GitHub.
 4. **Como eu desenvolvo (`#processo`):** 4 etapas conectadas e interativas (`01 Entender o problema`, `02 Planejar a solução`, `03 Desenvolver e validar`, `04 Entregar`) com exemplos do HelpFlow e do ManutFlow, acessíveis por clique e teclado.
@@ -37,11 +37,11 @@ A interface segue um layout compacto em tema escuro único (`#0b0b0c`) com tipog
 
 ## Decisões Técnicas
 
-- **Zero bibliotecas de animação ou 3D:** o nome em pontos e o globo de ferramentas usam Canvas 2D nativo com pausa automática fora da tela (`IntersectionObserver` + `visibilitychange`), cleanup completo ao desmontar e respeito a `prefers-reduced-motion: reduce`.
+- **Desempenho das animações:** o nome e o globo usam Canvas 2D nativo. Para evitar redesenhos desnecessários, `IntersectionObserver` pausa a animação quando o elemento sai da tela e `visibilitychange` faz o mesmo quando a aba fica oculta. Ambos respeitam `prefers-reduced-motion: reduce`.
 - **Acessibilidade por teclado no globo:** as 13 ferramentas do globo são expostas como botões focáveis que aparecem sob `:focus-within`, atualizam a região `aria-live="polite"` e rotacionam o globo até a ferramenta escolhida.
 - **Fonte única de contagens de testes:** `src/data/testCounts.ts` centraliza os números usados nos cards e nos estudos de caso (ManutFlow 306; HelpFlow 331 unitários e 55 E2E; DevLinks 15 de API + E2E).
 - **Internacionalização PT/EN sem dependências:** `LanguageProvider`, `useLanguage` e dicionários em `src/data/i18n/` + `src/data/globe.ts` trocam todo o conteúdo, textos dinâmicos e `aria-label`s com persistência em `localStorage`.
-- **Estudos de caso estáticos:** `/projetos/manutflow` e `/projetos/helpflow` são pré-renderizados via `generateStaticParams`, com `ProjectScreenShowcase` (carrossel + lightbox acessível) e imagens Open Graph dinâmicas.
+- **Estudos de caso estáticos:** `/projetos/helpflow` e `/projetos/manutflow` são pré-renderizados via `generateStaticParams`, com `ProjectScreenShowcase` (carrossel + lightbox acessível) e imagens Open Graph dinâmicas.
 - **Tema escuro único e tipografia nativa:** `#0b0b0c`, `#111113`, `#262628`, `#ededec` e `system-ui, sans-serif`, sem `next-themes` nem carregamento de fontes externas.
 - **Qualidade e CI:** Vitest, Testing Library (83 testes automatizados), ESLint, Prettier, TypeScript `strict`, Husky e GitHub Actions.
 
