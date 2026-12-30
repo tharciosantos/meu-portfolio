@@ -209,16 +209,16 @@ export function NameCanvas() {
       const gridHeight = NAME_GRID.rows * step;
       const offsetY = (height - gridHeight) / 2 + step / 2;
 
-      points = NAME_GRID.cells.map(({ col, row, lineCols }, index) => {
+      const isInitialBuild = points.length === 0;
+      points = NAME_GRID.cells.map(({ col, row, lineCols }) => {
         const lineOffsetX = (width - lineCols * step) / 2 + step / 2;
         const tx = lineOffsetX + col * step;
         const ty = offsetY + row * step;
-        const prev = points[index];
         return {
           tx,
           ty,
-          x: prev?.x ?? (reducedMotion ? tx : Math.random() * width),
-          y: prev?.y ?? (reducedMotion ? ty : Math.random() * height),
+          x: !isInitialBuild || reducedMotion ? tx : Math.random() * width,
+          y: !isInitialBuild || reducedMotion ? ty : Math.random() * height,
         };
       });
 

@@ -32,15 +32,16 @@ describe('conteúdo do portfólio compacto', () => {
     vi.restoreAllMocks();
   });
 
-  it('mantém a navegação superior com Projetos, Sobre e Contato', () => {
+  it('mantém a navegação superior com Projetos, Processo, Sobre e Contato', () => {
     expect(navLinks.map(({ label, href }) => ({ label, href }))).toEqual([
       { label: 'Projetos', href: '#projetos' },
+      { label: 'Processo', href: '#processo' },
       { label: 'Sobre', href: '#sobre' },
       { label: 'Contato', href: '#contato' },
     ]);
   });
 
-  it('renderiza o Hero com nome sr-only, botões ManutFlow/HelpFlow, currículo e links', async () => {
+  it('renderiza o Hero com nome sr-only, botões de exploração, currículo e links', async () => {
     const user = userEvent.setup();
     render(
       <LanguageProvider>
@@ -50,11 +51,11 @@ describe('conteúdo do portfólio compacto', () => {
 
     expect(screen.getByRole('heading', { level: 1, name: 'Tharcio Santos' })).toBeInTheDocument();
     const roleEl = document.querySelector('.role');
-    expect(roleEl).toHaveTextContent('Desenvolvedor full stack júnior · Caeté, MG');
+    expect(roleEl).toHaveTextContent('Desenvolvedor Full Stack Júnior · Caeté, MG');
     expect(screen.getByText('Caeté, MG')).toHaveClass('nowrap');
     expect(
       screen.getByText(
-        'Construo aplicações web com controle de acesso, banco relacional e testes automatizados.'
+        'Desenvolvo aplicações web com autenticação, controle de acesso, bancos relacionais e testes automatizados.'
       )
     ).toBeInTheDocument();
 
@@ -70,8 +71,25 @@ describe('conteúdo do portfólio compacto', () => {
       'https://www.linkedin.com/in/tharcio-santos-dev'
     );
 
-    const manutBtn = screen.getByRole('button', { name: 'ManutFlow' });
-    const helpBtn = screen.getByRole('button', { name: 'HelpFlow' });
+    const helpBtn = screen.getByRole('button', { name: 'Explorar HelpFlow' });
+    const manutBtn = screen.getByRole('button', { name: 'Explorar ManutFlow' });
+
+    await user.click(helpBtn);
+    expect(helpBtn).toHaveAttribute('aria-pressed', 'true');
+    expect(manutBtn).toHaveAttribute('aria-pressed', 'false');
+    expect(screen.getByText('HelpFlow: help desk com Prisma, NextAuth e Zod.')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Ver demonstração' })).toHaveAttribute(
+      'href',
+      'https://helpflow.vercel.app'
+    );
+    expect(screen.getByRole('link', { name: 'Estudo de caso' })).toHaveAttribute(
+      'href',
+      '/projetos/helpflow'
+    );
+    expect(screen.getByRole('link', { name: 'Ver código' })).toHaveAttribute(
+      'href',
+      'https://github.com/tharciosantos/helpflow'
+    );
 
     await user.click(manutBtn);
     expect(manutBtn).toHaveAttribute('aria-pressed', 'true');
@@ -79,27 +97,26 @@ describe('conteúdo do portfólio compacto', () => {
     expect(
       screen.getByText('ManutFlow: gestão de manutenção com Next.js e Supabase RLS.')
     ).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Ver demo' })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: 'Ver demonstração' })).toHaveAttribute(
       'href',
       'https://manutflow.vercel.app'
+    );
+    expect(screen.getByRole('link', { name: 'Estudo de caso' })).toHaveAttribute(
+      'href',
+      '/projetos/manutflow'
     );
     expect(screen.getByRole('link', { name: 'Ver código' })).toHaveAttribute(
       'href',
       'https://github.com/tharciosantos/manutflow'
     );
 
-    await user.click(helpBtn);
-    expect(helpBtn).toHaveAttribute('aria-pressed', 'true');
-    expect(manutBtn).toHaveAttribute('aria-pressed', 'false');
-    expect(screen.getByText('HelpFlow: help desk com Prisma, NextAuth e Zod.')).toBeInTheDocument();
-
     // Segundo clique no mesmo botão remove o foco
-    await user.click(helpBtn);
-    expect(helpBtn).toHaveAttribute('aria-pressed', 'false');
-    expect(screen.queryByRole('link', { name: 'Ver demo' })).not.toBeInTheDocument();
+    await user.click(manutBtn);
+    expect(manutBtn).toHaveAttribute('aria-pressed', 'false');
+    expect(screen.queryByRole('link', { name: 'Ver demonstração' })).not.toBeInTheDocument();
   });
 
-  it('renderiza Projetos com ManutFlow, HelpFlow, DevLinks e linha de outros publicados', () => {
+  it('renderiza Projetos com HelpFlow primeiro, ManutFlow depois, DevLinks e projetos complementares sem portfólio pessoal', () => {
     render(
       <LanguageProvider>
         <Projects />
@@ -107,26 +124,29 @@ describe('conteúdo do portfólio compacto', () => {
     );
 
     expect(screen.getByRole('heading', { level: 2, name: 'Projetos' })).toBeInTheDocument();
-    expect(
-      screen.getByText('Next.js · TypeScript · Supabase RLS · 306 testes')
-    ).toBeInTheDocument();
+    const titles = screen.getAllByRole('heading', { level: 3 }).map((h) => h.textContent);
+    expect(titles).toEqual(['HelpFlow', 'ManutFlow', 'DevLinks']);
+    expect(screen.getAllByText('Publicado · Em desenvolvimento contínuo')).toHaveLength(2);
     expect(
       screen.getByText('Next.js · Prisma · NextAuth · 331 testes + 55 E2E')
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText('Next.js · TypeScript · Supabase RLS · 306 testes')
     ).toBeInTheDocument();
     expect(
       screen.getByText('React · Express · MongoDB · 15 testes de API + E2E')
     ).toBeInTheDocument();
 
-    const manutNav = screen.getByRole('navigation', { name: 'Links do ManutFlow' });
-    expect(within(manutNav).getByRole('link', { name: 'Estudo de caso' })).toHaveAttribute(
-      'href',
-      '/projetos/manutflow'
-    );
-
     const helpNav = screen.getByRole('navigation', { name: 'Links do HelpFlow' });
     expect(within(helpNav).getByRole('link', { name: 'Estudo de caso' })).toHaveAttribute(
       'href',
       '/projetos/helpflow'
+    );
+
+    const manutNav = screen.getByRole('navigation', { name: 'Links do ManutFlow' });
+    expect(within(manutNav).getByRole('link', { name: 'Estudo de caso' })).toHaveAttribute(
+      'href',
+      '/projetos/manutflow'
     );
 
     const devlinksNav = screen.getByRole('navigation', { name: 'Links do DevLinks' });
@@ -135,17 +155,17 @@ describe('conteúdo do portfólio compacto', () => {
     ).not.toBeInTheDocument();
 
     expect(
-      screen.getByText(
-        /Outros publicados: Portfólio pessoal, Lista de Mercado e Crypto Dashboard\./
-      )
+      screen.getByText(/Outros projetos complementares: Lista de Mercado e Crypto Dashboard\./)
     ).toBeInTheDocument();
+    expect(screen.queryByText(/Portfólio pessoal/i)).not.toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Ver no GitHub' })).toHaveAttribute(
       'href',
       'https://github.com/tharciosantos'
     );
   });
 
-  it('renderiza Sobre com foto, frase, trajetória em ordem cronológica, formação e idiomas', () => {
+  it('renderiza Sobre com foto, frase, linha do tempo interativa e formação separada', async () => {
+    const user = userEvent.setup();
     render(
       <LanguageProvider>
         <About />
@@ -153,20 +173,31 @@ describe('conteúdo do portfólio compacto', () => {
     );
 
     expect(screen.getByRole('heading', { level: 2, name: 'Sobre' })).toBeInTheDocument();
+    expect(screen.getByText('Minha trajetória não começou no código.')).toBeInTheDocument();
     expect(screen.getByAltText('Foto de Tharcio Santos')).toBeInTheDocument();
     expect(
       screen.getByText(/Vim da manutenção industrial e do suporte de TI\./)
     ).toBeInTheDocument();
 
-    const items = screen.getAllByRole('listitem');
-    expect(items).toHaveLength(3);
-    expect(items[0]).toHaveTextContent(
-      '2022Auxiliar MecânicoKomaqManutenção de cilindros hidráulicos.'
-    );
-    expect(items[1]).toHaveTextContent('2023Auxiliar AdministrativoEPOS');
-    expect(items[2]).toHaveTextContent('2024 · hojeSuporte e Manutenção de TIAutônomo');
+    expect(
+      screen.getByRole('heading', { level: 3, name: 'Experiência profissional' })
+    ).toBeInTheDocument();
+    const tabs = screen.getAllByRole('tab');
+    expect(tabs).toHaveLength(3);
+    expect(tabs[0]).toHaveTextContent('2022 · jan–maiAuxiliar MecânicoKomaq');
+    expect(tabs[1]).toHaveTextContent('2023 · mai–outAuxiliar Administrativo / CCOEPOS');
+    expect(tabs[2]).toHaveTextContent('2024 · hojeSuporte e Manutenção de TIAutônomo');
 
-    expect(screen.getByText('ADS')).toBeInTheDocument();
+    expect(screen.getByRole('tabpanel')).toHaveTextContent('HelpFlow');
+
+    await user.click(tabs[1]);
+    expect(tabs[1]).toHaveAttribute('aria-selected', 'true');
+    expect(screen.getByText('Ordens de serviço e controle de máquina parada.')).toBeInTheDocument();
+
+    expect(
+      screen.getByRole('heading', { level: 3, name: 'Formação acadêmica' })
+    ).toBeInTheDocument();
+    expect(screen.getByText('Análise e Desenvolvimento de Sistemas (ADS)')).toBeInTheDocument();
     expect(screen.getByText('Técnico em Mecânica')).toBeInTheDocument();
     expect(
       screen.getByText(/português nativo, inglês básico \(leitura técnica\)/)
@@ -199,13 +230,16 @@ describe('conteúdo do portfólio compacto', () => {
     await user.click(screen.getByRole('button', { name: 'Switch to English' }));
 
     expect(document.querySelector('.role')).toHaveTextContent(
-      'Junior full stack developer · Caeté, Brazil'
+      'Junior Full Stack Developer · Caeté, Brazil'
     );
     expect(screen.getByText('Caeté, Brazil')).toHaveClass('nowrap');
-    expect(screen.getByRole('link', { name: 'Download resume' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Explore HelpFlow' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Explore ManutFlow' })).toBeInTheDocument();
+    expect(screen.getAllByRole('link', { name: 'Download resume' })).toHaveLength(2);
     expect(screen.getAllByRole('link', { name: 'Case study' })).toHaveLength(2);
     expect(screen.queryByRole('link', { name: /Case study \(PT\/EN\)/ })).not.toBeInTheDocument();
-    expect(screen.getByRole('heading', { level: 3, name: 'Shall we talk?' })).toBeInTheDocument();
+    expect(screen.getByText('Have an interesting problem to solve?')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 3, name: "Let's talk." })).toBeInTheDocument();
     expect(screen.getByRole('contentinfo')).toHaveTextContent('Tharcio Santos · Caeté, Brazil');
 
     // Restaura português para não interferir em testes subsequentes

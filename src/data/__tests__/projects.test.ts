@@ -3,11 +3,12 @@ import { projects, projectsEn } from '../projects';
 import { TEST_COUNTS } from '../testCounts';
 
 describe('projects', () => {
-  it('mantém exatamente dois projetos em destaque (ManutFlow e HelpFlow) e DevLinks como faixa menor', () => {
+  it('mantém exatamente dois projetos em destaque (HelpFlow primeiro, ManutFlow depois) e DevLinks como faixa menor', () => {
     const destaques = projects.filter((project) => project.kind === 'featured');
     const secundarios = projects.filter((project) => project.kind === 'secondary');
 
-    expect(destaques.map((p) => p.slug)).toEqual(['manutflow', 'helpflow']);
+    expect(destaques.map((p) => p.slug)).toEqual(['helpflow', 'manutflow']);
+    expect(destaques.every((p) => p.status === 'production')).toBe(true);
     expect(secundarios.map((p) => p.slug)).toEqual(['devlinks']);
   });
 

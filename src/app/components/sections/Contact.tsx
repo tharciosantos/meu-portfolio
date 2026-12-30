@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { EMAIL, GITHUB_URL, LINKEDIN_URL } from '@/data/constants';
+import { EMAIL, GITHUB_URL, LINKEDIN_URL, RESUME_URL } from '@/data/constants';
 import { useLanguage } from '@/app/hooks/useLanguage';
 import { useReducedMotion } from '@/app/hooks/useReducedMotion';
 import { cn } from '@/lib/utils';
@@ -92,6 +92,7 @@ const Contact = () => {
     <section className="list" id="contato">
       <h2>{t.contact.title}</h2>
       <div ref={ctaRef} className={cn('cta', showWait && 'wait')} data-ambient={ambientState}>
+        <p className="cta-eyebrow">{t.contact.eyebrow}</p>
         <h3>{t.contact.heading}</h3>
         <p>{t.contact.availability}</p>
         <div className="g">
@@ -103,6 +104,9 @@ const Contact = () => {
           </a>
           <a className="btn" href={GITHUB_URL} target="_blank" rel="noopener noreferrer">
             {t.contact.github}
+          </a>
+          <a className="btn" href={RESUME_URL} download>
+            {t.contact.resume}
           </a>
         </div>
         <p

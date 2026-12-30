@@ -6,7 +6,7 @@ import { getProjects } from '@/data/projects';
 describe('página de projeto (/projetos/[slug])', () => {
   it('gera params estáticos apenas para os cases principais', () => {
     expect(dynamicParams).toBe(false);
-    expect(generateStaticParams().map((p) => p.slug)).toEqual(['manutflow', 'helpflow']);
+    expect(generateStaticParams().map((p) => p.slug)).toEqual(['helpflow', 'manutflow']);
   });
 
   it('gera metadata correta para um slug válido', async () => {
@@ -48,7 +48,7 @@ describe('página de projeto (/projetos/[slug])', () => {
   });
 
   it('gera params estáticos para a imagem Open Graph dos cases', () => {
-    expect(generateImageStaticParams().map((p) => p.slug)).toEqual(['manutflow', 'helpflow']);
+    expect(generateImageStaticParams().map((p) => p.slug)).toEqual(['helpflow', 'manutflow']);
   });
 
   it('resolve a rota sem 404 para todos os cases em PT e EN e dispara notFound para secundários/inexistentes', async () => {

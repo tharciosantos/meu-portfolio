@@ -172,6 +172,26 @@ export function ProjectCaseStudy({ slug }: ProjectCaseStudyProps) {
             </dl>
           )}
 
+          {project.technicalHighlight && (
+            <dl className="grid grid-cols-1 gap-2 p-5 sm:grid-cols-[200px_1fr] sm:gap-6 sm:p-6">
+              <dt className="font-mono text-metadata uppercase tracking-wider text-text-secondary">
+                {t.tabs.security}
+              </dt>
+              <dd className="max-w-prose-wide text-body text-text-secondary">
+                {project.technicalHighlight}
+              </dd>
+            </dl>
+          )}
+
+          {project.lesson && (
+            <dl className="grid grid-cols-1 gap-2 p-5 sm:grid-cols-[200px_1fr] sm:gap-6 sm:p-6">
+              <dt className="font-mono text-metadata uppercase tracking-wider text-text-secondary">
+                {t.tabs.lesson}
+              </dt>
+              <dd className="max-w-prose-wide text-body text-text-secondary">{project.lesson}</dd>
+            </dl>
+          )}
+
           {project.evidence && project.evidence.length > 0 && (
             <div className="grid grid-cols-1 gap-3 p-5 sm:grid-cols-[200px_1fr] sm:gap-6 sm:p-6">
               <p className="font-mono text-metadata uppercase tracking-wider text-text-secondary">

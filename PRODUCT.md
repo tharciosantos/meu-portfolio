@@ -2,57 +2,26 @@
 
 <!-- impeccable:product-schema 1 -->
 
-## Platform
+## Público e objetivo
 
-web
+Apresentar Tharcio Santos, Desenvolvedor Full Stack Júnior de Caeté, MG, a recrutadores e lideranças técnicas. Busca estágio ou vaga júnior presencial ou híbrida em BH e região, ou remota.
 
-## Users
+## Experiência de leitura
 
-Recrutadores técnicos, Tech Leads, Engineering Managers e gestores de contratação avaliando maturidade técnica e competências práticas de engenharia para vagas Full Stack, Frontend ou Backend.
+- Na primeira tela, identificar cargo e localização, explorar os projetos ou baixar o currículo. O globo relaciona ferramentas a projetos e oferece uma lista acessível.
+- Comparar HelpFlow e ManutFlow, abrir uma demonstração, consultar o código e entender decisões, validações e aprendizados nos estudos de caso.
+- Percorrer quatro etapas de desenvolvimento com exemplos de chamados e ordens de serviço. A linha do tempo abre na experiência atual de suporte de TI e relaciona a trajetória aos produtos.
+- Consultar formação, disponibilidade e canais de contato por e-mail, LinkedIn, GitHub e currículo PDF.
 
-## Product Purpose
+## Evidências
 
-Apresentar a trajetória, os projetos próprios publicados, o código-fonte, decisões técnicas e capacidade de entrega de Tharcio Santos de maneira editorial, clara e fundamentada em evidências, gerando contatos e oportunidades de contratação.
+- HelpFlow, service desk multiempresa com isolamento de dados, perfis de acesso e testes unitários e E2E.
+- ManutFlow, gestão de equipamentos e ordens de manutenção com histórico, indicadores e isolamento por usuário.
+- Ambos estão publicados e em desenvolvimento contínuo. DevLinks complementa a seleção com uma API REST. Lista de Mercado e Crypto Dashboard aparecem como projetos adicionais.
+- As contagens de testes ficam em `src/data/testCounts.ts`.
 
-## Positioning
+## Direção visual e qualidade
 
-Desenvolvedor de Software Full Stack (aberto a posições Júnior e Estágio · presencial/híbrido em BH e região metropolitana, ou remoto), com projetos próprios publicados, com demo: aplicações completas, APIs, bancos de dados relacionais, controles de acesso e testes automatizados. Os principais são ManutFlow e HelpFlow.
+Tema escuro único, fundo `#0b0b0c`, tipografia do sistema, detalhes em verde e conteúdo em português e inglês. Preservar a leitura em telas pequenas, foco visível, navegação por teclado e preferência por movimento reduzido. Pausar os canvas fora da tela ou com a aba oculta.
 
-## Operating Context
-
-- Avaliação rápida (triagem técnica) por recrutadores em desktops e dispositivos móveis.
-- Navegação fluida para exploração de cases, verificação de código no GitHub, teste das demos publicadas e download do currículo.
-- Canais de contato direto via LinkedIn e Email.
-
-## Capabilities and Constraints
-
-- Construído com Next.js 16 (App Router, Turbopack), React 19, TypeScript strict e Tailwind CSS.
-- Suporte a tema escuro/claro com tokens semânticos via `next-themes` (tema claro como padrão, sem seguir a preferência do sistema).
-- Navegação interativa com scroll spy, barra de progresso de leitura e abas de projetos; o conteúdo aparece no primeiro paint, sem animações de entrada.
-- Alta performance (Core Web Vitals), acessibilidade semântica (ARIA, foco visível, focus trap no mobile, suporte a `prefers-reduced-motion`) e SEO técnico completo.
-- Dados centralizados em `src/data/` com testes automatizados via Vitest e Testing Library.
-
-## Brand Commitments
-
-- **Nome / Identidade:** Tharcio Santos — Desenvolvedor Full Stack.
-- **Estética e Paleta:** Direção editorial limpa, profissional e minimalista com fundo gelo/neutro, tipografia semântica e accent carmesim.
-- **Tom de voz:** Objetivo, técnico, confiante e transparente, focado em decisões de engenharia, arquitetura e resultados comprováveis.
-
-## Evidence on Hand
-
-- **HelpFlow:** Sistema de help desk Full Stack com autenticação por credenciais e GitHub, recuperação de senha, RBAC, PostgreSQL, Supabase, Prisma, 331 testes Vitest em 26 suítes e 55 cenários E2E no Cypress (link da aplicação e repositório GitHub).
-- **ManutFlow:** Sistema de gestão de manutenção, projeto próprio publicado com demo, 296 testes automatizados em 30 arquivos e 3 camadas de segurança (proxy.ts, getUser, RLS) (link da aplicação e repositório GitHub).
-- **Projetos complementares:** DevLinks (frontend React + API Express com Cloudinary/MongoDB, TanStack Query, E2E Cypress no fluxo de login/links), Lista de Mercado (PWA mobile-first offline), Crypto Dashboard (CoinGecko API).
-- **Currículo PDF:** Disponível em `/curriculo-tharcio-santos.pdf`.
-- **Qualidade de código:** Suíte de testes com Vitest, pipeline CI no GitHub Actions e metas Lighthouse ≥ 95.
-
-## Product Principles
-
-1. **Evidência acima de afirmação:** Toda competência técnica é sustentada por código aberto, demos publicadas, testes e métricas reais.
-2. **Clareza editorial e hierarquia:** Conteúdo estruturado para leitura rápida por quem avalia (problema, solução, decisões e impacto).
-3. **Engenharia consistente:** Rigor em testes, segurança, tipagem estrita, performance e acessibilidade em todas as camadas.
-4. **Experiência sem atrito:** Acesso imediato a demos em 1-clique, alternância natural de temas e múltiplos canais de contato direto.
-
-## Accessibility & Inclusion
-
-- Conformidade com padrões WCAG 2.1 AA (contraste semântico, navegação completa por teclado, focus trap no menu mobile, atributos ARIA e compatibilidade com `prefers-reduced-motion`).
+Next.js 16, React 19, TypeScript estrito e Tailwind CSS 3. Validar com Vitest e React Testing Library, conferir a versão de produção e monitorar acessibilidade, SEO e desempenho. A meta do Lighthouse é de pelo menos 95 pontos por categoria.
