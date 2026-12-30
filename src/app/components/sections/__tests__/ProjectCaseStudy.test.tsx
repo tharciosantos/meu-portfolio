@@ -19,6 +19,7 @@ describe('ProjectCaseStudy', () => {
     expect(screen.getByText('Simulador Industrial')).toBeInTheDocument();
     expect(screen.getByText('Minha responsabilidade')).toBeInTheDocument();
     expect(screen.getByText('Decisão técnica')).toBeInTheDocument();
+    expect(screen.getByText('Aprendizado')).toBeVisible();
     expect(screen.getByText('Segurança e validações')).toBeInTheDocument();
     expect(screen.getByText('Publicado · Em desenvolvimento contínuo')).toBeInTheDocument();
     expect(screen.getByText('Implementado')).toBeInTheDocument();
