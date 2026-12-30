@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { getDictionary } from '../i18n';
 import { getProjects, projects, projectsEn } from '../projects';
 import { getExperiencias } from '../experience';
-import { GLOBE_TOOLS, GLOBE_TOOL_DESCRIPTIONS } from '../globe';
+import { GLOBE_TOOLS, GLOBE_TOOL_DETAILS } from '../globe';
 
 describe('i18n (pt/en)', () => {
   it('retorna o dicionário correto por idioma', () => {
@@ -34,9 +34,17 @@ describe('i18n (pt/en)', () => {
     );
   });
 
-  it('mantém descrições do globo para todas as ferramentas em PT e EN', () => {
-    expect(Object.keys(GLOBE_TOOL_DESCRIPTIONS.pt)).toEqual([...GLOBE_TOOLS]);
-    expect(Object.keys(GLOBE_TOOL_DESCRIPTIONS.en)).toEqual([...GLOBE_TOOLS]);
+  it('mantém detalhes estruturados do globo para todas as ferramentas em PT e EN', () => {
+    expect(Object.keys(GLOBE_TOOL_DETAILS.pt)).toEqual([...GLOBE_TOOLS]);
+    expect(Object.keys(GLOBE_TOOL_DETAILS.en)).toEqual([...GLOBE_TOOLS]);
+    for (const tool of GLOBE_TOOLS) {
+      expect(GLOBE_TOOL_DETAILS.pt[tool].category.length).toBeGreaterThan(0);
+      expect(GLOBE_TOOL_DETAILS.pt[tool].application.length).toBeGreaterThan(0);
+      expect(GLOBE_TOOL_DETAILS.pt[tool].projects.length).toBeGreaterThan(0);
+      expect(GLOBE_TOOL_DETAILS.en[tool].category.length).toBeGreaterThan(0);
+      expect(GLOBE_TOOL_DETAILS.en[tool].application.length).toBeGreaterThan(0);
+      expect(GLOBE_TOOL_DETAILS.en[tool].projects.length).toBeGreaterThan(0);
+    }
   });
 
   it('seleciona projetos em inglês quando solicitado', () => {

@@ -236,10 +236,37 @@ describe('HeroCanvases (NameCanvas e ToolsGlobeCanvas)', () => {
 
     await user.click(supabaseButton);
     expect(supabaseButton).toHaveAttribute('aria-pressed', 'true');
-    expect(screen.getByText('Supabase: banco e RLS.')).toBeInTheDocument();
+    expect(screen.getByText('BaaS · PostgreSQL')).toBeInTheDocument();
+    expect(
+      screen.getByText(
+        'Banco PostgreSQL gerenciado e políticas de Row Level Security (RLS) por usuário.'
+      )
+    ).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'ManutFlow' })).toHaveAttribute(
+      'href',
+      '/projetos/manutflow'
+    );
+    expect(screen.getByRole('link', { name: 'HelpFlow' })).toHaveAttribute(
+      'href',
+      '/projetos/helpflow'
+    );
 
     await user.click(screen.getByRole('button', { name: 'Switch to English' }));
-    expect(screen.getByText('Supabase: database and RLS.')).toBeInTheDocument();
+    expect(
+      screen.getByText(
+        'Managed PostgreSQL database and per-user Row Level Security (RLS) policies.'
+      )
+    ).toBeInTheDocument();
+
+    // Fecha o painel contextual e testa o toggle da lista de ferramentas
+    await user.click(screen.getByRole('button', { name: 'Close technology details' }));
+    const toggleBtn = screen.getByRole('button', { name: 'View list' });
+    expect(toggleBtn).toHaveAttribute('aria-expanded', 'false');
+    await user.click(toggleBtn);
+    expect(screen.getByRole('button', { name: 'Hide list' })).toHaveAttribute(
+      'aria-expanded',
+      'true'
+    );
 
     await user.click(screen.getByRole('button', { name: 'Mudar para português' }));
   });
@@ -414,6 +441,7 @@ describe('HeroCanvases (NameCanvas e ToolsGlobeCanvas)', () => {
       pointerId: 4,
       pointerType: 'mouse',
     });
-    expect(screen.getByText(/React: ManutFlow e HelpFlow\./)).toBeInTheDocument();
+    expect(screen.getByText('Biblioteca de UI')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'DevLinks' })).toHaveAttribute('href', '#projetos');
   });
 });

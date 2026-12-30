@@ -1,14 +1,16 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
+import Link from 'next/link';
 import {
   GLOBE_PROJECT_TOOLS,
   GLOBE_TOOLS,
-  GLOBE_TOOL_DESCRIPTIONS,
+  GLOBE_TOOL_DETAILS,
   type GlobeFocus,
   type GlobeToolId,
 } from '@/data/globe';
 import { useLanguage } from '@/app/hooks/useLanguage';
+import { cn } from '@/lib/utils';
 
 type SpherePoint = {
   x: number;
@@ -65,6 +67,7 @@ export function ToolsGlobeCanvas({ focus }: ToolsGlobeCanvasProps) {
   const [selectedTool, setSelectedTool] = useState<GlobeToolId | null>(null);
   const [isDragging, setIsDragging] = useState(false);
   const [isHoveringTag, setIsHoveringTag] = useState(false);
+  const [showToolsList, setShowToolsList] = useState(false);
 
   useEffect(() => {
     focusRef.current = focus;
@@ -431,10 +434,12 @@ export function ToolsGlobeCanvas({ focus }: ToolsGlobeCanvasProps) {
     rotateToToolRef.current?.(tool);
   }, []);
 
+  const handleClosePanel = useCallback(() => {
+    setSelectedTool(null);
+  }, []);
+
   const highlightedTools = focus ? GLOBE_PROJECT_TOOLS[focus] : null;
-  const toolMessage = selectedTool
-    ? `${selectedTool}: ${GLOBE_TOOL_DESCRIPTIONS[language][selectedTool]}.`
-    : t.hero.globeHint;
+  const selectedDetail = selectedTool ? GLOBE_TOOL_DETAILS[language][selectedTool] : null;
 
   return (
     <>
@@ -446,7 +451,11 @@ export function ToolsGlobeCanvas({ focus }: ToolsGlobeCanvasProps) {
         data-hovering={isHoveringTag ? 'true' : undefined}
         data-dragging={isDragging ? 'true' : undefined}
       />
-      <ul className="globe-tools" aria-label={t.hero.globeToolsListAria}>
+      <ul
+        id="globe-tools-list"
+        className={cn('globe-tools', showToolsList && 'globe-tools-open')}
+        aria-label={t.hero.globeToolsListAria}
+      >
         {GLOBE_TOOLS.map((tool) => {
           const isSelected = selectedTool === tool;
           const isHighlighted = Boolean(highlightedTools?.includes(tool));
@@ -465,9 +474,48 @@ export function ToolsGlobeCanvas({ focus }: ToolsGlobeCanvasProps) {
           );
         })}
       </ul>
-      <p id="tool" aria-live="polite">
-        {toolMessage}
-      </p>
+      <div id="tool" aria-live="polite">
+        {selectedTool && selectedDetail ? (
+          <div key={selectedTool} className="globe-panel t-text">
+            <div className="globe-panel-head">
+              <div className="globe-panel-title">
+                <strong>{selectedTool}</strong>
+                <span className="globe-panel-cat">{selectedDetail.category}</span>
+              </div>
+              <button
+                type="button"
+                className="globe-panel-close"
+                aria-label={t.hero.globePanelCloseAria}
+                onClick={handleClosePanel}
+              >
+                ×
+              </button>
+            </div>
+            <p className="globe-panel-app">{selectedDetail.application}</p>
+            <div className="globe-panel-projects">
+              <span className="globe-panel-label">{t.hero.globePanelProjects}</span>
+              {selectedDetail.projects.map((project) => (
+                <Link key={project.name} href={project.href} className="globe-panel-link">
+                  {project.name}
+                </Link>
+              ))}
+            </div>
+          </div>
+        ) : (
+          <p className="globe-hint-line">
+            <span>{t.hero.globeHint}</span>{' '}
+            <button
+              type="button"
+              className="globe-list-toggle"
+              aria-expanded={showToolsList}
+              aria-controls="globe-tools-list"
+              onClick={() => setShowToolsList((current) => !current)}
+            >
+              {showToolsList ? t.hero.globeToggleListClose : t.hero.globeToggleListOpen}
+            </button>
+          </p>
+        )}
+      </div>
     </>
   );
 }

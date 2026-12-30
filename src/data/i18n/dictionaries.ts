@@ -35,6 +35,10 @@ const pt = {
       'Globo giratório com as ferramentas: Next.js, React, TypeScript, JavaScript, Tailwind, PostgreSQL, Supabase, Prisma, NextAuth, Zod, Vitest, Cypress e Git',
     globeToolsListAria: 'Ferramentas do globo acessíveis por teclado',
     globeHint: 'Arraste o globo. Toque ou clique em uma ferramenta.',
+    globeToggleListOpen: 'Ver lista',
+    globeToggleListClose: 'Ocultar lista',
+    globePanelProjects: 'Projetos:',
+    globePanelCloseAria: 'Fechar detalhes da tecnologia',
   },
   projects: {
     title: 'Projetos',
@@ -160,6 +164,10 @@ const en: typeof pt = {
       'Rotating globe with tools: Next.js, React, TypeScript, JavaScript, Tailwind, PostgreSQL, Supabase, Prisma, NextAuth, Zod, Vitest, Cypress and Git',
     globeToolsListAria: 'Keyboard-accessible globe tools',
     globeHint: 'Drag the globe. Tap or click a tool.',
+    globeToggleListOpen: 'View list',
+    globeToggleListClose: 'Hide list',
+    globePanelProjects: 'Projects:',
+    globePanelCloseAria: 'Close technology details',
   },
   projects: {
     title: 'Projects',
