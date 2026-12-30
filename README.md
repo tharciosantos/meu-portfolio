@@ -29,8 +29,8 @@ A interface segue um layout compacto em tema escuro único (`#0b0b0c`) com tipog
    - **ManutFlow** _(Publicado · Em desenvolvimento contínuo)_: ordens de manutenção com indicadores de SLA e histórico (`Next.js · TypeScript · Supabase RLS · 306 testes`), com estudo de caso em `/projetos/manutflow`.
    - **DevLinks:** perfil público de links com aplicação web e API REST separadas (`React · Express · MongoDB · 15 testes de API + E2E`).
    - **Outros projetos complementares:** Lista de Mercado e Crypto Dashboard, com link para o GitHub.
-4. **Como eu desenvolvo (`#processo`):** 4 etapas conectadas e interativas (`01 Entender o problema`, `02 Planejar a solução`, `03 Desenvolver e validar`, `04 Entregar`) acessíveis por clique e teclado.
-5. **Sobre (`#sobre`):** foto circular, linha do tempo interativa de Experiência profissional (`Komaq 2022 · jan–mai`, `EPOS 2023 · mai–out`, `Suporte e Manutenção de TI Autônomo 2024 · hoje`) separada do bloco de Formação acadêmica (ADS na Anhanguera com conclusão jul/2027 e Técnico em Mecânica concluído em 2023) e idiomas.
+4. **Como eu desenvolvo (`#processo`):** 4 etapas conectadas e interativas (`01 Entender o problema`, `02 Planejar a solução`, `03 Desenvolver e validar`, `04 Entregar`) com exemplos do HelpFlow e do ManutFlow, acessíveis por clique e teclado.
+5. **Sobre (`#sobre`):** foto circular, linha do tempo interativa de Experiência profissional (`Komaq 2022 · jan–mai`, `EPOS 2023 · mai–out`, `Suporte e Manutenção de TI Autônomo 2024 · hoje`) com foco inicial no trabalho atual, separada do bloco de Formação acadêmica (ADS na Anhanguera com conclusão jul/2027 e Técnico em Mecânica concluído em 2023) e idiomas.
 6. **Contato (`#contato`):** chamada _"Tem um problema interessante para resolver?"_ / _"Vamos conversar."_, disponibilidade, cópia de e-mail com fallback acessível, LinkedIn, GitHub, download do currículo e rodapé com ano automático.
 
 ---
