@@ -569,6 +569,23 @@
   padding: 18px;
 }
 
+.card-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: #8a8a8a;
+  margin-bottom: 6px;
+}
+
+.card-status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 99px;
+  background: #8ff0b5;
+  flex-shrink: 0;
+}
+
 .body h3 {
   font-size: 1.17em;
   font-weight: 700;

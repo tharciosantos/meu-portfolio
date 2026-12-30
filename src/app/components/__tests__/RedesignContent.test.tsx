@@ -115,7 +115,7 @@ describe('conteúdo do portfólio compacto', () => {
     expect(screen.queryByRole('link', { name: 'Ver demonstração' })).not.toBeInTheDocument();
   });
 
-  it('renderiza Projetos com ManutFlow, HelpFlow, DevLinks e linha de outros publicados', () => {
+  it('renderiza Projetos com HelpFlow primeiro, ManutFlow depois, DevLinks e projetos complementares sem portfólio pessoal', () => {
     render(
       <LanguageProvider>
         <Projects />
@@ -123,26 +123,29 @@ describe('conteúdo do portfólio compacto', () => {
     );
 
     expect(screen.getByRole('heading', { level: 2, name: 'Projetos' })).toBeInTheDocument();
-    expect(
-      screen.getByText('Next.js · TypeScript · Supabase RLS · 306 testes')
-    ).toBeInTheDocument();
+    const titles = screen.getAllByRole('heading', { level: 3 }).map((h) => h.textContent);
+    expect(titles).toEqual(['HelpFlow', 'ManutFlow', 'DevLinks']);
+    expect(screen.getAllByText('Publicado · Em desenvolvimento contínuo')).toHaveLength(2);
     expect(
       screen.getByText('Next.js · Prisma · NextAuth · 331 testes + 55 E2E')
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText('Next.js · TypeScript · Supabase RLS · 306 testes')
     ).toBeInTheDocument();
     expect(
       screen.getByText('React · Express · MongoDB · 15 testes de API + E2E')
     ).toBeInTheDocument();
 
-    const manutNav = screen.getByRole('navigation', { name: 'Links do ManutFlow' });
-    expect(within(manutNav).getByRole('link', { name: 'Estudo de caso' })).toHaveAttribute(
-      'href',
-      '/projetos/manutflow'
-    );
-
     const helpNav = screen.getByRole('navigation', { name: 'Links do HelpFlow' });
     expect(within(helpNav).getByRole('link', { name: 'Estudo de caso' })).toHaveAttribute(
       'href',
       '/projetos/helpflow'
+    );
+
+    const manutNav = screen.getByRole('navigation', { name: 'Links do ManutFlow' });
+    expect(within(manutNav).getByRole('link', { name: 'Estudo de caso' })).toHaveAttribute(
+      'href',
+      '/projetos/manutflow'
     );
 
     const devlinksNav = screen.getByRole('navigation', { name: 'Links do DevLinks' });
@@ -151,10 +154,9 @@ describe('conteúdo do portfólio compacto', () => {
     ).not.toBeInTheDocument();
 
     expect(
-      screen.getByText(
-        /Outros publicados: Portfólio pessoal, Lista de Mercado e Crypto Dashboard\./
-      )
+      screen.getByText(/Outros projetos complementares: Lista de Mercado e Crypto Dashboard\./)
     ).toBeInTheDocument();
+    expect(screen.queryByText(/Portfólio pessoal/i)).not.toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Ver no GitHub' })).toHaveAttribute(
       'href',
       'https://github.com/tharciosantos'

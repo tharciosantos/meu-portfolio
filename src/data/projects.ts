@@ -45,83 +45,6 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    title: 'ManutFlow: Controle de Manutenção',
-    shortTitle: 'ManutFlow',
-    slug: 'manutflow',
-    status: 'production',
-    description:
-      'Sistema completo para cadastro de equipamentos, abertura de ordens de serviço e dashboard com indicadores de status e prioridade.',
-    cardDescription: 'Ordens de manutenção, com indicadores de SLA e histórico.',
-    cardMeta: `Next.js · TypeScript · Supabase RLS · ${TEST_COUNTS.manutflow.total} testes`,
-    responsibility:
-      'Modelagem e implementação do sistema de equipamentos, ordens de serviço e indicadores operacionais. A experiência prática com suporte e manutenção de TI ajudou a aproximar o produto de rotinas reais de equipamentos e manutenção.',
-    challenge:
-      'Garantir que cada usuário acesse apenas seus próprios equipamentos e ordens de manutenção.',
-    decision:
-      'Aplicar proteção em três camadas com proxy, getUser() na API e Row Level Security no banco.',
-    outcome: `Sistema publicado em produção com isolamento de dados garantido em 3 camadas (proxy, API getUser e RLS), ${TEST_COUNTS.manutflow.total} testes automatizados e acesso demo imediato sem fricção de cadastro.`,
-    technicalHighlight: `Segurança em três camadas (Proxy, API getUser e Supabase RLS), modelagem PostgreSQL e suíte de ${TEST_COUNTS.manutflow.total} testes unitários no Vitest.`,
-    evidence: [
-      `${TEST_COUNTS.manutflow.total} testes automatizados`,
-      'CRUD completo com busca, filtros, paginação e histórico',
-      'Proteção em camadas com sessão, user_id e RLS',
-      'Acesso de demonstração com 1-clique e dados pré-carregados',
-      'Dashboard operacional com prazos, indicadores e ordens urgentes',
-    ],
-    demoNote:
-      'Inclui simulador interativo de ordens e acesso demo com 1-clique com equipamentos pré-cadastrados.',
-    metrics: [
-      `${TEST_COUNTS.manutflow.total} testes automatizados`,
-      'Simulador Industrial',
-      'Supabase RLS',
-    ],
-    architectureLinks: [
-      {
-        label: 'Segurança RLS e Proxy',
-        url: 'https://github.com/tharciosantos/manutflow/blob/main/src/proxy.ts',
-        badge: 'Supabase RLS',
-      },
-      {
-        label: `${TEST_COUNTS.manutflow.total} Testes Automatizados`,
-        url: 'https://github.com/tharciosantos/manutflow/tree/main/src',
-        badge: 'Vitest',
-      },
-    ],
-    nextStep:
-      'Aprofundar a cobertura dos testes automatizados e evoluir os indicadores operacionais do dashboard.',
-    imageUrl: '/images/manutflow-screenshot.webp',
-    imageAlt:
-      'Dashboard do ManutFlow em tema escuro com prazos de SLA, ordens urgentes, prioridades e indicadores de equipamentos',
-    cardImageAlt: 'Tela principal do ManutFlow',
-    screens: [
-      {
-        label: 'Início',
-        imageUrl: '/images/manutflow/preview-landing.webp',
-        caption: 'Página inicial em tema escuro com simulador interativo de ordens',
-      },
-      {
-        label: 'Dashboard',
-        imageUrl: '/images/manutflow/preview-dashboard.webp',
-        caption: 'Painel operacional com prazos de SLA, prioridades e ordens urgentes',
-      },
-      {
-        label: 'Equipamentos',
-        imageUrl: '/images/manutflow/preview-equipamentos.webp',
-        caption: 'Inventário de equipamentos com patrimônio, localização, busca e filtros',
-      },
-      {
-        label: 'Ordens OS',
-        imageUrl: '/images/manutflow/preview-ordens.webp',
-        caption: 'Listagem de ordens de serviço com filtros por status, prioridade e prazo',
-      },
-    ],
-    githubUrl: 'https://github.com/tharciosantos/manutflow',
-    demoUrl: 'https://manutflow.vercel.app',
-    demoLabel: 'Acessar sistema',
-    tags: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Supabase', 'PostgreSQL'],
-    kind: 'featured',
-  },
-  {
     title: 'HelpFlow: Sistema de Help Desk',
     shortTitle: 'HelpFlow',
     slug: 'helpflow',
@@ -210,13 +133,90 @@ export const projects: Project[] = [
     kind: 'featured',
   },
   {
+    title: 'ManutFlow: Controle de Manutenção',
+    shortTitle: 'ManutFlow',
+    slug: 'manutflow',
+    status: 'production',
+    description:
+      'Sistema completo para cadastro de equipamentos, abertura de ordens de serviço e dashboard com indicadores de status e prioridade.',
+    cardDescription: 'Ordens de manutenção, com indicadores de SLA e histórico.',
+    cardMeta: `Next.js · TypeScript · Supabase RLS · ${TEST_COUNTS.manutflow.total} testes`,
+    responsibility:
+      'Modelagem e implementação do sistema de equipamentos, ordens de serviço e indicadores operacionais. A experiência prática com suporte e manutenção de TI ajudou a aproximar o produto de rotinas reais de equipamentos e manutenção.',
+    challenge:
+      'Garantir que cada usuário acesse apenas seus próprios equipamentos e ordens de manutenção.',
+    decision:
+      'Aplicar proteção em três camadas com proxy, getUser() na API e Row Level Security no banco.',
+    outcome: `Sistema publicado em produção com isolamento de dados garantido em 3 camadas (proxy, API getUser e RLS), ${TEST_COUNTS.manutflow.total} testes automatizados e acesso demo imediato sem fricção de cadastro.`,
+    technicalHighlight: `Segurança em três camadas (Proxy, API getUser e Supabase RLS), modelagem PostgreSQL e ${TEST_COUNTS.manutflow.total} testes unitários no Vitest.`,
+    evidence: [
+      `${TEST_COUNTS.manutflow.total} testes automatizados`,
+      'CRUD completo com busca, filtros, paginação e histórico',
+      'Proteção em camadas com sessão, user_id e RLS',
+      'Acesso de demonstração com 1-clique e dados pré-carregados',
+      'Dashboard operacional com prazos, indicadores e ordens urgentes',
+    ],
+    demoNote:
+      'Inclui simulador interativo de ordens e acesso demo com 1-clique com equipamentos pré-cadastrados.',
+    metrics: [
+      `${TEST_COUNTS.manutflow.total} testes automatizados`,
+      'Simulador Industrial',
+      'Supabase RLS',
+    ],
+    architectureLinks: [
+      {
+        label: 'Segurança RLS e Proxy',
+        url: 'https://github.com/tharciosantos/manutflow/blob/main/src/proxy.ts',
+        badge: 'Supabase RLS',
+      },
+      {
+        label: `${TEST_COUNTS.manutflow.total} Testes Automatizados`,
+        url: 'https://github.com/tharciosantos/manutflow/tree/main/src',
+        badge: 'Vitest',
+      },
+    ],
+    nextStep:
+      'Aprofundar a cobertura dos testes automatizados e evoluir os indicadores operacionais do dashboard.',
+    imageUrl: '/images/manutflow-screenshot.webp',
+    imageAlt:
+      'Dashboard do ManutFlow em tema escuro com prazos de SLA, ordens urgentes, prioridades e indicadores de equipamentos',
+    cardImageAlt: 'Tela principal do ManutFlow',
+    screens: [
+      {
+        label: 'Início',
+        imageUrl: '/images/manutflow/preview-landing.webp',
+        caption: 'Página inicial em tema escuro com simulador interativo de ordens',
+      },
+      {
+        label: 'Dashboard',
+        imageUrl: '/images/manutflow/preview-dashboard.webp',
+        caption: 'Painel operacional com prazos de SLA, prioridades e ordens urgentes',
+      },
+      {
+        label: 'Equipamentos',
+        imageUrl: '/images/manutflow/preview-equipamentos.webp',
+        caption: 'Inventário de equipamentos com patrimônio, localização, busca e filtros',
+      },
+      {
+        label: 'Ordens OS',
+        imageUrl: '/images/manutflow/preview-ordens.webp',
+        caption: 'Listagem de ordens de serviço com filtros por status, prioridade e prazo',
+      },
+    ],
+    githubUrl: 'https://github.com/tharciosantos/manutflow',
+    demoUrl: 'https://manutflow.vercel.app',
+    demoLabel: 'Acessar sistema',
+    tags: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Supabase', 'PostgreSQL'],
+    kind: 'featured',
+  },
+  {
     title: 'DevLinks: Agregador de Links',
     shortTitle: 'DevLinks',
     slug: 'devlinks',
     status: 'demo',
     description:
       'Plataforma full-stack de links estilo Linktree com frontend e API em repositórios separados, autenticação JWT, upload de avatar via Cloudinary e perfil público.',
-    cardDescription: 'Perfil público de links, com API REST própria.',
+    cardDescription: 'Perfil público de links com aplicação web e API REST separadas.',
     cardMeta: `React · Express · MongoDB · ${TEST_COUNTS.devlinks.api} testes de API + E2E`,
     cardLayout: 'wide',
     imageUrl: '/images/devlinks/tela-dashboard.webp',
@@ -231,81 +231,6 @@ export const projects: Project[] = [
 ];
 
 export const projectsEn: Project[] = [
-  {
-    title: 'ManutFlow: Maintenance Control',
-    shortTitle: 'ManutFlow',
-    slug: 'manutflow',
-    status: 'production',
-    description:
-      'A complete system for registering equipment, opening service orders, and a dashboard with status and priority indicators.',
-    cardDescription: 'Maintenance work orders, with SLA indicators and history.',
-    cardMeta: `Next.js · TypeScript · Supabase RLS · ${TEST_COUNTS.manutflow.total} tests`,
-    responsibility:
-      'Modeling and implementation of the equipment system, service orders, and operational indicators. Hands-on experience with IT support and maintenance helped bring the product closer to real equipment and maintenance routines.',
-    challenge: 'Ensuring each user accesses only their own equipment and maintenance orders.',
-    decision:
-      'Applying three-layer protection with a proxy, getUser() in the API, and Row Level Security in the database.',
-    outcome: `Live in production with three-layer data isolation (proxy, API getUser, and RLS), ${TEST_COUNTS.manutflow.total} automated tests, and instant 1-click demo access with zero signup friction.`,
-    technicalHighlight: `Three-layer security (Proxy, API getUser, and Supabase RLS), PostgreSQL modeling, and a suite of ${TEST_COUNTS.manutflow.total} unit tests in Vitest.`,
-    evidence: [
-      `${TEST_COUNTS.manutflow.total} automated tests`,
-      'Full CRUD with search, filters, pagination, and history',
-      'Layered protection with session, user_id, and RLS',
-      '1-click demo access with preloaded data',
-      'Operational dashboard with deadlines, indicators, and urgent orders',
-    ],
-    demoNote:
-      'Includes an interactive order simulator and 1-click demo access with pre-registered equipment.',
-    metrics: [
-      `${TEST_COUNTS.manutflow.total} automated tests`,
-      'Industrial Simulator',
-      'Supabase RLS',
-    ],
-    architectureLinks: [
-      {
-        label: 'RLS and Proxy Security',
-        url: 'https://github.com/tharciosantos/manutflow/blob/main/src/proxy.ts',
-        badge: 'Supabase RLS',
-      },
-      {
-        label: `${TEST_COUNTS.manutflow.total} Automated Tests`,
-        url: 'https://github.com/tharciosantos/manutflow/tree/main/src',
-        badge: 'Vitest',
-      },
-    ],
-    nextStep: 'Deepen automated test coverage and evolve the dashboard operational indicators.',
-    imageUrl: '/images/manutflow-screenshot.webp',
-    imageAlt:
-      'ManutFlow dark-mode dashboard with SLA deadlines, urgent orders, priorities, and equipment indicators',
-    cardImageAlt: 'ManutFlow main screen',
-    screens: [
-      {
-        label: 'Home',
-        imageUrl: '/images/manutflow/preview-landing.webp',
-        caption: 'Dark-mode home page with interactive work order simulator',
-      },
-      {
-        label: 'Dashboard',
-        imageUrl: '/images/manutflow/preview-dashboard.webp',
-        caption: 'Operational panel with SLA deadlines, priorities, and urgent orders',
-      },
-      {
-        label: 'Equipment',
-        imageUrl: '/images/manutflow/preview-equipamentos.webp',
-        caption: 'Equipment inventory with asset tags, location, search, and filters',
-      },
-      {
-        label: 'Work Orders',
-        imageUrl: '/images/manutflow/preview-ordens.webp',
-        caption: 'Service order listing with filters by status, priority, and deadline',
-      },
-    ],
-    githubUrl: 'https://github.com/tharciosantos/manutflow',
-    demoUrl: 'https://manutflow.vercel.app',
-    demoLabel: 'Open system',
-    tags: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Supabase', 'PostgreSQL'],
-    kind: 'featured',
-  },
   {
     title: 'HelpFlow: Help Desk System',
     shortTitle: 'HelpFlow',
@@ -393,13 +318,88 @@ export const projectsEn: Project[] = [
     kind: 'featured',
   },
   {
+    title: 'ManutFlow: Maintenance Control',
+    shortTitle: 'ManutFlow',
+    slug: 'manutflow',
+    status: 'production',
+    description:
+      'A complete system for registering equipment, opening service orders, and a dashboard with status and priority indicators.',
+    cardDescription: 'Maintenance work orders, with SLA indicators and history.',
+    cardMeta: `Next.js · TypeScript · Supabase RLS · ${TEST_COUNTS.manutflow.total} tests`,
+    responsibility:
+      'Modeling and implementation of the equipment system, service orders, and operational indicators. Hands-on experience with IT support and maintenance helped bring the product closer to real equipment and maintenance routines.',
+    challenge: 'Ensuring each user accesses only their own equipment and maintenance orders.',
+    decision:
+      'Applying three-layer protection with a proxy, getUser() in the API, and Row Level Security in the database.',
+    outcome: `Live in production with three-layer data isolation (proxy, API getUser, and RLS), ${TEST_COUNTS.manutflow.total} automated tests, and instant 1-click demo access with zero signup friction.`,
+    technicalHighlight: `Three-layer security (Proxy, API getUser, and Supabase RLS), PostgreSQL modeling, and ${TEST_COUNTS.manutflow.total} unit tests in Vitest.`,
+    evidence: [
+      `${TEST_COUNTS.manutflow.total} automated tests`,
+      'Full CRUD with search, filters, pagination, and history',
+      'Layered protection with session, user_id, and RLS',
+      '1-click demo access with preloaded data',
+      'Operational dashboard with deadlines, indicators, and urgent orders',
+    ],
+    demoNote:
+      'Includes an interactive order simulator and 1-click demo access with pre-registered equipment.',
+    metrics: [
+      `${TEST_COUNTS.manutflow.total} automated tests`,
+      'Industrial Simulator',
+      'Supabase RLS',
+    ],
+    architectureLinks: [
+      {
+        label: 'RLS and Proxy Security',
+        url: 'https://github.com/tharciosantos/manutflow/blob/main/src/proxy.ts',
+        badge: 'Supabase RLS',
+      },
+      {
+        label: `${TEST_COUNTS.manutflow.total} Automated Tests`,
+        url: 'https://github.com/tharciosantos/manutflow/tree/main/src',
+        badge: 'Vitest',
+      },
+    ],
+    nextStep: 'Deepen automated test coverage and evolve the dashboard operational indicators.',
+    imageUrl: '/images/manutflow-screenshot.webp',
+    imageAlt:
+      'ManutFlow dark-mode dashboard with SLA deadlines, urgent orders, priorities, and equipment indicators',
+    cardImageAlt: 'ManutFlow main screen',
+    screens: [
+      {
+        label: 'Home',
+        imageUrl: '/images/manutflow/preview-landing.webp',
+        caption: 'Dark-mode home page with interactive work order simulator',
+      },
+      {
+        label: 'Dashboard',
+        imageUrl: '/images/manutflow/preview-dashboard.webp',
+        caption: 'Operational panel with SLA deadlines, priorities, and urgent orders',
+      },
+      {
+        label: 'Equipment',
+        imageUrl: '/images/manutflow/preview-equipamentos.webp',
+        caption: 'Equipment inventory with asset tags, location, search, and filters',
+      },
+      {
+        label: 'Work Orders',
+        imageUrl: '/images/manutflow/preview-ordens.webp',
+        caption: 'Service order listing with filters by status, priority, and deadline',
+      },
+    ],
+    githubUrl: 'https://github.com/tharciosantos/manutflow',
+    demoUrl: 'https://manutflow.vercel.app',
+    demoLabel: 'Open system',
+    tags: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Supabase', 'PostgreSQL'],
+    kind: 'featured',
+  },
+  {
     title: 'DevLinks: Link Aggregator',
     shortTitle: 'DevLinks',
     slug: 'devlinks',
     status: 'demo',
     description:
       'Full-stack Linktree-style links platform with frontend and API in separate repositories, JWT authentication, avatar upload via Cloudinary, and a public profile.',
-    cardDescription: 'Public link profile, with its own REST API.',
+    cardDescription: 'Public link profile with separate web app and REST API.',
     cardMeta: `React · Express · MongoDB · ${TEST_COUNTS.devlinks.api} API tests + E2E`,
     cardLayout: 'wide',
     imageUrl: '/images/devlinks/tela-dashboard.webp',

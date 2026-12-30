@@ -87,6 +87,12 @@ export function ProjectCard({ project, reducedMotion }: ProjectCardProps) {
       </div>
 
       <div className="body">
+        {project.status === 'production' && (
+          <span className="card-status">
+            <span className="card-status-dot" aria-hidden="true" />
+            {t.tabs.published}
+          </span>
+        )}
         <h3>{project.shortTitle}</h3>
         <p>{project.cardDescription}</p>
         <small>{project.cardMeta}</small>

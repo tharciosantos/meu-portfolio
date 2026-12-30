@@ -50,7 +50,8 @@ describe('i18n (pt/en)', () => {
   it('seleciona projetos em inglês quando solicitado', () => {
     expect(getProjects('pt')).toEqual(projects);
     expect(getProjects('en')).toEqual(projectsEn);
-    expect(getProjects('en')[0].shortTitle).toBe('ManutFlow');
+    expect(getProjects('en')[0].shortTitle).toBe('HelpFlow');
+    expect(getProjects('en')[1].shortTitle).toBe('ManutFlow');
     expect(getProjects('en')[0].cardDescription).not.toBe(getProjects('pt')[0].cardDescription);
   });
 
