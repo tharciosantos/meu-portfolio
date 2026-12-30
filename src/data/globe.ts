@@ -94,16 +94,18 @@ export const GLOBE_PROJECT_TOOLS: Record<GlobeFocus, readonly GlobeToolId[]> = {
 
 export const GLOBE_PROJECT_LINKS: Record<
   GlobeFocus,
-  { name: string; demoUrl: string; githubUrl: string }
+  { name: string; demoUrl: string; caseStudyHref: string; githubUrl: string }
 > = {
-  manutflow: {
-    name: 'ManutFlow',
-    demoUrl: 'https://manutflow.vercel.app',
-    githubUrl: 'https://github.com/tharciosantos/manutflow',
-  },
   helpflow: {
     name: 'HelpFlow',
     demoUrl: 'https://helpflow.vercel.app',
+    caseStudyHref: '/projetos/helpflow',
     githubUrl: 'https://github.com/tharciosantos/helpflow',
+  },
+  manutflow: {
+    name: 'ManutFlow',
+    demoUrl: 'https://manutflow.vercel.app',
+    caseStudyHref: '/projetos/manutflow',
+    githubUrl: 'https://github.com/tharciosantos/manutflow',
   },
 };

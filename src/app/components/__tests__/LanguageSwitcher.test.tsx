@@ -38,7 +38,7 @@ describe('LanguageSwitcher', () => {
     );
 
     expect(screen.getByTestId('role')).toHaveTextContent(
-      'Desenvolvedor full stack júnior · Caeté, MG'
+      'Desenvolvedor Full Stack Júnior · Caeté, MG'
     );
     const toEnButton = screen.getByRole('button', { name: 'Switch to English' });
     expect(toEnButton).toHaveTextContent('EN');
@@ -46,7 +46,7 @@ describe('LanguageSwitcher', () => {
 
     await user.click(toEnButton);
     expect(screen.getByTestId('role')).toHaveTextContent(
-      'Junior full stack developer · Caeté, Brazil'
+      'Junior Full Stack Developer · Caeté, Brazil'
     );
     const toPtButton = screen.getByRole('button', { name: 'Mudar para português' });
     expect(toPtButton).toHaveTextContent('PT');
@@ -57,7 +57,7 @@ describe('LanguageSwitcher', () => {
 
     await user.click(toPtButton);
     expect(screen.getByTestId('role')).toHaveTextContent(
-      'Desenvolvedor full stack júnior · Caeté, MG'
+      'Desenvolvedor Full Stack Júnior · Caeté, MG'
     );
     expect(document.documentElement.lang).toBe('pt-BR');
     expect(document.title).toBe('Tharcio Santos · Desenvolvedor full stack júnior');

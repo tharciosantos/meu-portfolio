@@ -237,6 +237,7 @@
 
 .proj-links a {
   text-decoration: underline;
+  white-space: nowrap;
 }
 
 .g {

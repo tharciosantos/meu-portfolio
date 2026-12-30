@@ -40,7 +40,7 @@ describe('conteúdo do portfólio compacto', () => {
     ]);
   });
 
-  it('renderiza o Hero com nome sr-only, botões ManutFlow/HelpFlow, currículo e links', async () => {
+  it('renderiza o Hero com nome sr-only, botões de exploração, currículo e links', async () => {
     const user = userEvent.setup();
     render(
       <LanguageProvider>
@@ -50,11 +50,11 @@ describe('conteúdo do portfólio compacto', () => {
 
     expect(screen.getByRole('heading', { level: 1, name: 'Tharcio Santos' })).toBeInTheDocument();
     const roleEl = document.querySelector('.role');
-    expect(roleEl).toHaveTextContent('Desenvolvedor full stack júnior · Caeté, MG');
+    expect(roleEl).toHaveTextContent('Desenvolvedor Full Stack Júnior · Caeté, MG');
     expect(screen.getByText('Caeté, MG')).toHaveClass('nowrap');
     expect(
       screen.getByText(
-        'Construo aplicações web com controle de acesso, banco relacional e testes automatizados.'
+        'Desenvolvo aplicações web com autenticação, controle de acesso, bancos relacionais e testes automatizados.'
       )
     ).toBeInTheDocument();
 
@@ -70,8 +70,25 @@ describe('conteúdo do portfólio compacto', () => {
       'https://www.linkedin.com/in/tharcio-santos-dev'
     );
 
-    const manutBtn = screen.getByRole('button', { name: 'ManutFlow' });
-    const helpBtn = screen.getByRole('button', { name: 'HelpFlow' });
+    const helpBtn = screen.getByRole('button', { name: 'Explorar HelpFlow' });
+    const manutBtn = screen.getByRole('button', { name: 'Explorar ManutFlow' });
+
+    await user.click(helpBtn);
+    expect(helpBtn).toHaveAttribute('aria-pressed', 'true');
+    expect(manutBtn).toHaveAttribute('aria-pressed', 'false');
+    expect(screen.getByText('HelpFlow: help desk com Prisma, NextAuth e Zod.')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Ver demonstração' })).toHaveAttribute(
+      'href',
+      'https://helpflow.vercel.app'
+    );
+    expect(screen.getByRole('link', { name: 'Estudo de caso' })).toHaveAttribute(
+      'href',
+      '/projetos/helpflow'
+    );
+    expect(screen.getByRole('link', { name: 'Ver código' })).toHaveAttribute(
+      'href',
+      'https://github.com/tharciosantos/helpflow'
+    );
 
     await user.click(manutBtn);
     expect(manutBtn).toHaveAttribute('aria-pressed', 'true');
@@ -79,24 +96,23 @@ describe('conteúdo do portfólio compacto', () => {
     expect(
       screen.getByText('ManutFlow: gestão de manutenção com Next.js e Supabase RLS.')
     ).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Ver demo' })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: 'Ver demonstração' })).toHaveAttribute(
       'href',
       'https://manutflow.vercel.app'
+    );
+    expect(screen.getByRole('link', { name: 'Estudo de caso' })).toHaveAttribute(
+      'href',
+      '/projetos/manutflow'
     );
     expect(screen.getByRole('link', { name: 'Ver código' })).toHaveAttribute(
       'href',
       'https://github.com/tharciosantos/manutflow'
     );
 
-    await user.click(helpBtn);
-    expect(helpBtn).toHaveAttribute('aria-pressed', 'true');
-    expect(manutBtn).toHaveAttribute('aria-pressed', 'false');
-    expect(screen.getByText('HelpFlow: help desk com Prisma, NextAuth e Zod.')).toBeInTheDocument();
-
     // Segundo clique no mesmo botão remove o foco
-    await user.click(helpBtn);
-    expect(helpBtn).toHaveAttribute('aria-pressed', 'false');
-    expect(screen.queryByRole('link', { name: 'Ver demo' })).not.toBeInTheDocument();
+    await user.click(manutBtn);
+    expect(manutBtn).toHaveAttribute('aria-pressed', 'false');
+    expect(screen.queryByRole('link', { name: 'Ver demonstração' })).not.toBeInTheDocument();
   });
 
   it('renderiza Projetos com ManutFlow, HelpFlow, DevLinks e linha de outros publicados', () => {
@@ -199,9 +215,11 @@ describe('conteúdo do portfólio compacto', () => {
     await user.click(screen.getByRole('button', { name: 'Switch to English' }));
 
     expect(document.querySelector('.role')).toHaveTextContent(
-      'Junior full stack developer · Caeté, Brazil'
+      'Junior Full Stack Developer · Caeté, Brazil'
     );
     expect(screen.getByText('Caeté, Brazil')).toHaveClass('nowrap');
+    expect(screen.getByRole('button', { name: 'Explore HelpFlow' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Explore ManutFlow' })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Download resume' })).toBeInTheDocument();
     expect(screen.getAllByRole('link', { name: 'Case study' })).toHaveLength(2);
     expect(screen.queryByRole('link', { name: /Case study \(PT\/EN\)/ })).not.toBeInTheDocument();

@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import Link from 'next/link';
 import { GITHUB_URL, LINKEDIN_URL, RESUME_URL } from '@/data/constants';
 import { GLOBE_PROJECT_LINKS, type GlobeFocus } from '@/data/globe';
 import { useLanguage } from '@/app/hooks/useLanguage';
@@ -42,18 +43,18 @@ const Hero = () => {
           <button
             type="button"
             className="btn"
-            aria-pressed={focus === 'manutflow'}
-            onClick={() => toggleFocus('manutflow')}
+            aria-pressed={focus === 'helpflow'}
+            onClick={() => toggleFocus('helpflow')}
           >
-            ManutFlow
+            {t.hero.exploreHelpflow}
           </button>
           <button
             type="button"
             className="btn"
-            aria-pressed={focus === 'helpflow'}
-            onClick={() => toggleFocus('helpflow')}
+            aria-pressed={focus === 'manutflow'}
+            onClick={() => toggleFocus('manutflow')}
           >
-            HelpFlow
+            {t.hero.exploreManutflow}
           </button>
         </div>
         <p className="dim proj-links" id="proj" aria-live="polite">
@@ -62,6 +63,8 @@ const Hero = () => {
               <a href={focusedProject.demoUrl} target="_blank" rel="noopener noreferrer">
                 {t.hero.viewDemo}
               </a>
+              {' · '}
+              <Link href={focusedProject.caseStudyHref}>{t.hero.viewCaseStudy}</Link>
               {' · '}
               <a href={focusedProject.githubUrl} target="_blank" rel="noopener noreferrer">
                 {t.hero.viewCode}

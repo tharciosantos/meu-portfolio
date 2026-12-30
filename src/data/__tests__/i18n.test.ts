@@ -6,8 +6,8 @@ import { GLOBE_TOOLS, GLOBE_TOOL_DESCRIPTIONS } from '../globe';
 
 describe('i18n (pt/en)', () => {
   it('retorna o dicionário correto por idioma', () => {
-    expect(getDictionary('pt').hero.role).toBe('Desenvolvedor full stack júnior · Caeté, MG');
-    expect(getDictionary('en').hero.role).toBe('Junior full stack developer · Caeté, Brazil');
+    expect(getDictionary('pt').hero.role).toBe('Desenvolvedor Full Stack Júnior · Caeté, MG');
+    expect(getDictionary('en').hero.role).toBe('Junior Full Stack Developer · Caeté, Brazil');
     expect(getDictionary('en').projects.caseStudyLink).toBe('Case study');
   });
 
