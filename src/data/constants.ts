@@ -18,8 +18,9 @@ export const sectionIdFromHref = (href: string) => {
 
 export const navLinks: NavLink[] = [
   { href: '#projetos', label: 'Projetos' },
+  { href: '#processo', label: 'Processo' },
   { href: '#sobre', label: 'Sobre' },
   { href: '#contato', label: 'Contato' },
 ];
 
-export const SECTION_IDS = ['projetos', 'sobre', 'contato'] as const;
+export const SECTION_IDS = ['projetos', 'processo', 'sobre', 'contato'] as const;

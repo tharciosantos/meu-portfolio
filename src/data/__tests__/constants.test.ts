@@ -5,6 +5,7 @@ describe('constants', () => {
   it('mantém os links principais sincronizados com SECTION_IDS', () => {
     expect(constants.navLinks.map((link) => link.href)).toEqual([
       '#projetos',
+      '#processo',
       '#sobre',
       '#contato',
     ]);

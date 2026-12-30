@@ -22,6 +22,7 @@ describe('NavbarClient', () => {
     const nav = screen.getByRole('navigation', { name: 'Principal' });
     expect(nav).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Projetos' })).toHaveAttribute('href', '#projetos');
+    expect(screen.getByRole('link', { name: 'Processo' })).toHaveAttribute('href', '#processo');
     expect(screen.getByRole('link', { name: 'Sobre' })).toHaveAttribute('href', '#sobre');
     expect(screen.getByRole('link', { name: 'Contato' })).toHaveAttribute('href', '#contato');
     expect(screen.getByRole('button', { name: 'Switch to English' })).toHaveTextContent('EN');
@@ -33,6 +34,7 @@ describe('NavbarClient', () => {
     render(<NavbarClient />);
 
     expect(screen.getByRole('link', { name: 'Projetos' })).toHaveAttribute('href', '/#projetos');
+    expect(screen.getByRole('link', { name: 'Processo' })).toHaveAttribute('href', '/#processo');
     expect(screen.getByRole('link', { name: 'Sobre' })).toHaveAttribute('href', '/#sobre');
     expect(screen.getByRole('link', { name: 'Contato' })).toHaveAttribute('href', '/#contato');
   });

@@ -32,9 +32,10 @@ describe('conteúdo do portfólio compacto', () => {
     vi.restoreAllMocks();
   });
 
-  it('mantém a navegação superior com Projetos, Sobre e Contato', () => {
+  it('mantém a navegação superior com Projetos, Processo, Sobre e Contato', () => {
     expect(navLinks.map(({ label, href }) => ({ label, href }))).toEqual([
       { label: 'Projetos', href: '#projetos' },
+      { label: 'Processo', href: '#processo' },
       { label: 'Sobre', href: '#sobre' },
       { label: 'Contato', href: '#contato' },
     ]);

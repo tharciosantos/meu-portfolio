@@ -10,6 +10,7 @@ const pt = {
     switchLangAria: 'Switch to English',
     links: {
       '#projetos': 'Projetos',
+      '#processo': 'Processo',
       '#sobre': 'Sobre',
       '#contato': 'Contato',
     } as Record<string, string>,
@@ -87,6 +88,11 @@ const pt = {
     carouselAria: 'Demonstração visual do projeto {title}',
     modalAria: 'Visualização em alta resolução de {title} - {label}',
   },
+  process: {
+    title: 'Como eu desenvolvo',
+    subtitle: 'Código é apenas uma parte do processo.',
+    tablistAria: 'Etapas do processo de desenvolvimento',
+  },
   about: {
     title: 'Sobre',
     photoAlt: 'Foto de Tharcio Santos',
@@ -140,6 +146,7 @@ const en: typeof pt = {
     switchLangAria: 'Mudar para português',
     links: {
       '#projetos': 'Projects',
+      '#processo': 'Process',
       '#sobre': 'About',
       '#contato': 'Contact',
     },
@@ -216,6 +223,11 @@ const en: typeof pt = {
     overview: 'Overview',
     carouselAria: 'Visual demonstration of the {title} project',
     modalAria: 'High-resolution view of {title} - {label}',
+  },
+  process: {
+    title: 'How I build',
+    subtitle: 'Code is only one part of the process.',
+    tablistAria: 'Development process stages',
   },
   about: {
     title: 'About',
