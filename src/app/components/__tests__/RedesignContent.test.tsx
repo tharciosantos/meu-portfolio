@@ -164,7 +164,8 @@ describe('conteúdo do portfólio compacto', () => {
     );
   });
 
-  it('renderiza Sobre com foto, frase, trajetória em ordem cronológica, formação e idiomas', () => {
+  it('renderiza Sobre com foto, frase, linha do tempo interativa e formação separada', async () => {
+    const user = userEvent.setup();
     render(
       <LanguageProvider>
         <About />
@@ -172,20 +173,31 @@ describe('conteúdo do portfólio compacto', () => {
     );
 
     expect(screen.getByRole('heading', { level: 2, name: 'Sobre' })).toBeInTheDocument();
+    expect(screen.getByText('Minha trajetória não começou no código.')).toBeInTheDocument();
     expect(screen.getByAltText('Foto de Tharcio Santos')).toBeInTheDocument();
     expect(
       screen.getByText(/Vim da manutenção industrial e do suporte de TI\./)
     ).toBeInTheDocument();
 
-    const items = screen.getAllByRole('listitem');
-    expect(items).toHaveLength(3);
-    expect(items[0]).toHaveTextContent(
-      '2022Auxiliar MecânicoKomaqManutenção de cilindros hidráulicos.'
-    );
-    expect(items[1]).toHaveTextContent('2023Auxiliar AdministrativoEPOS');
-    expect(items[2]).toHaveTextContent('2024 · hojeSuporte e Manutenção de TIAutônomo');
+    expect(
+      screen.getByRole('heading', { level: 3, name: 'Experiência profissional' })
+    ).toBeInTheDocument();
+    const tabs = screen.getAllByRole('tab');
+    expect(tabs).toHaveLength(3);
+    expect(tabs[0]).toHaveTextContent('2022 · jan–maiAuxiliar MecânicoKomaq');
+    expect(tabs[1]).toHaveTextContent('2023 · mai–outAuxiliar Administrativo / CCOEPOS');
+    expect(tabs[2]).toHaveTextContent('2024 · hojeSuporte e Manutenção de TIAutônomo');
 
-    expect(screen.getByText('ADS')).toBeInTheDocument();
+    expect(screen.getByText('Manutenção de cilindros hidráulicos.')).toBeInTheDocument();
+
+    await user.click(tabs[1]);
+    expect(tabs[1]).toHaveAttribute('aria-selected', 'true');
+    expect(screen.getByText('Ordens de serviço e controle de máquina parada.')).toBeInTheDocument();
+
+    expect(
+      screen.getByRole('heading', { level: 3, name: 'Formação acadêmica' })
+    ).toBeInTheDocument();
+    expect(screen.getByText('Análise e Desenvolvimento de Sistemas (ADS)')).toBeInTheDocument();
     expect(screen.getByText('Técnico em Mecânica')).toBeInTheDocument();
     expect(
       screen.getByText(/português nativo, inglês básico \(leitura técnica\)/)
