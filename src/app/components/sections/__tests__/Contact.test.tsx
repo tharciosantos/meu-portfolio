@@ -7,19 +7,22 @@ import { LanguageProvider } from '../../LanguageProvider';
 type IntersectionCallback = (entries: Array<{ isIntersecting: boolean }>) => void;
 
 describe('Contact', () => {
-  let intersectionCallback: IntersectionCallback | null = null;
+  let intersectionCallbacks: Array<{ target: Element; cb: IntersectionCallback }> = [];
   let disconnectMock: ReturnType<typeof vi.fn>;
 
   beforeEach(() => {
-    intersectionCallback = null;
+    intersectionCallbacks = [];
     disconnectMock = vi.fn();
 
     class IntersectionObserverMock {
-      observe = vi.fn();
+      private cb: IntersectionCallback;
+      observe = vi.fn((target: Element) => {
+        intersectionCallbacks.push({ target, cb: this.cb });
+      });
       unobserve = vi.fn();
       disconnect = disconnectMock;
       constructor(cb: IntersectionCallback) {
-        intersectionCallback = cb;
+        this.cb = cb;
       }
     }
 
@@ -69,7 +72,7 @@ describe('Contact', () => {
     expect(screen.getByText('tharciosantos09@gmail.com')).toBeInTheDocument();
 
     const footer = screen.getByRole('contentinfo');
-    expect(footer).toHaveTextContent(`© ${new Date().getFullYear()} Tharcio Santos · Caeté, MG`);
+    expect(footer).toHaveTextContent(`© ${new Date().getFullYear()} Tharcio Santos`);
   });
 
   it('copia o e-mail, atualiza o botão temporariamente e exibe confirmação acessível', async () => {
@@ -114,11 +117,15 @@ describe('Contact', () => {
     );
 
     const cta = container.querySelector<HTMLDivElement>('.cta')!;
+    const notifyCta = (isIntersecting: boolean) => {
+      const entry = intersectionCallbacks.find((item) => item.target === cta);
+      entry?.cb([{ isIntersecting }]);
+    };
     expect(cta).toHaveClass('wait');
     expect(cta).toHaveAttribute('data-ambient', 'paused');
 
     act(() => {
-      intersectionCallback?.([{ isIntersecting: true }]);
+      notifyCta(true);
     });
     expect(cta).not.toHaveClass('wait');
     expect(cta).toHaveAttribute('data-ambient', 'running');
@@ -142,7 +149,7 @@ describe('Contact', () => {
     expect(cta).toHaveAttribute('data-ambient', 'running');
 
     act(() => {
-      intersectionCallback?.([{ isIntersecting: false }]);
+      notifyCta(false);
     });
     expect(cta).not.toHaveClass('wait');
     expect(cta).toHaveAttribute('data-ambient', 'paused');

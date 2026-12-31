@@ -126,7 +126,15 @@ const pt = {
     resume: 'Baixar currículo',
   },
   footer: {
-    text: 'Tharcio Santos · Caeté, MG',
+    text: 'Tharcio Santos',
+    role: 'Desenvolvedor Full Stack Júnior · Caeté, MG',
+    builtWith: 'Feito com Next.js · TypeScript · Vitest',
+    sectionsTitle: 'Seções',
+    casesTitle: 'Estudos de caso',
+    sourceCode: 'Código-fonte',
+    backToTop: 'Voltar ao topo',
+    backToTopAria: 'Voltar ao topo da página',
+    navAria: 'Navegação do rodapé',
   },
   notFound: {
     title: 'Página não encontrada',
@@ -271,7 +279,15 @@ const en: typeof pt = {
     resume: 'Download resume',
   },
   footer: {
-    text: 'Tharcio Santos · Caeté, Brazil',
+    text: 'Tharcio Santos',
+    role: 'Junior Full Stack Developer · Caeté, Brazil',
+    builtWith: 'Built with Next.js · TypeScript · Vitest',
+    sectionsTitle: 'Sections',
+    casesTitle: 'Case studies',
+    sourceCode: 'Source code',
+    backToTop: 'Back to top',
+    backToTopAria: 'Back to top of page',
+    navAria: 'Footer navigation',
   },
   notFound: {
     title: 'Page not found',
