@@ -36,48 +36,73 @@ const About = ({ photoUrl = '/images/profile.webp' }: AboutProps) => {
         </div>
       </div>
 
-      <h3 className="about-subhead">{t.about.experienceHeading}</h3>
-      <div className="a-line" role="tablist" aria-label={t.about.timelineAria}>
-        {experiences.map((item, index) => {
-          const isSelected = item.id === activeId;
-          return (
-            <button
-              key={item.id}
-              {...tabProps(item.id, index)}
-              className={cn('a-line-btn', isSelected && 'is-active')}
-            >
-              <small className="font-mono">{item.period}</small>
-              <b>{item.role}</b>
-              <span>{item.org}</span>
-            </button>
-          );
-        })}
-      </div>
+      <div className="about-dossier">
+        <div className="about-card about-exp-card">
+          <div className="about-exp-main">
+            <div className="about-card-head">
+              <h3 className="about-subhead">{t.about.experienceHeading}</h3>
+              <div className="about-year-tabs" role="tablist" aria-label={t.about.timelineAria}>
+                {experiences.map((item, index) => {
+                  const isSelected = item.id === activeId;
+                  const yearLabel = item.period.slice(0, 4);
+                  return (
+                    <button
+                      key={item.id}
+                      {...tabProps(item.id, index)}
+                      aria-label={`${item.period} — ${item.role} (${item.org})`}
+                      className={cn('about-year-tab font-mono', isSelected && 'is-active')}
+                    >
+                      {yearLabel}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
 
-      {experiences.map((item) => (
-        <div key={item.id} {...panelProps(item.id)} className="about-panel t-text">
-          <div className="about-panel-meta">
-            <span className="about-panel-period font-mono">{item.period}</span>
-            <strong>
-              {item.role} · {item.org}
-            </strong>
+            {experiences.map((item) => (
+              <div key={item.id} {...panelProps(item.id)} className="about-panel-body t-text">
+                <span className="about-panel-period font-mono">{item.period}</span>
+                <p className="about-panel-role">
+                  <strong>
+                    {item.role} · {item.org}
+                  </strong>
+                </p>
+                <p className="about-panel-summary">{item.summary}</p>
+                <p className="about-panel-contribution">
+                  <span>{t.about.contributionLabel}</span> {item.contribution}
+                </p>
+              </div>
+            ))}
           </div>
-          <p className="about-panel-summary">{item.summary}</p>
-          <p className="about-panel-contribution">
-            <span>{t.about.contributionLabel}</span> {item.contribution}
+
+          <p className="about-card-hint">{t.about.timelineHint}</p>
+        </div>
+
+        <div className="about-card about-edu-card">
+          <h3 className="about-subhead">{t.about.educationHeading}</h3>
+
+          <div className="about-edu-list">
+            <div className="about-edu-item">
+              <div className="about-edu-item-head">
+                <strong>{t.about.adsTitle}</strong>
+                <span className="about-edu-badge is-active font-mono">{t.about.adsBadge}</span>
+              </div>
+              <p>{t.about.adsInstitution}</p>
+            </div>
+
+            <div className="about-edu-item">
+              <div className="about-edu-item-head">
+                <strong>{t.about.techTitle}</strong>
+                <span className="about-edu-badge font-mono">{t.about.techBadge}</span>
+              </div>
+              <p>{t.about.techInstitution}</p>
+            </div>
+          </div>
+
+          <p className="about-edu-langs">
+            <strong>{t.about.languagesLabel}</strong> {t.about.languagesDetail}
           </p>
         </div>
-      ))}
-
-      <div className="box">
-        <h3 className="box-title">{t.about.educationHeading}</h3>
-        <p>
-          <b>{t.about.adsTitle}</b> {t.about.adsDetail}
-          <br />
-          <b>{t.about.techTitle}</b> {t.about.techDetail}
-          <br />
-          <b>{t.about.languagesLabel}</b> {t.about.languagesDetail}
-        </p>
       </div>
     </section>
   );
