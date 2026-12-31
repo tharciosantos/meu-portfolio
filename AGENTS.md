@@ -33,7 +33,8 @@ npm run build          # 5. Build Next.js
 - Código em inglês; conteúdo em PT-BR com espelho completo em EN (`src/data/i18n/` e `src/data/globe.ts`), incluindo textos dinâmicos e `aria-label`s.
 - Fonte única de contagens de testes em `src/data/testCounts.ts` (usada nos cards e estudos de caso, sem mencionar quantidade de arquivos ou suítes).
 - Usar `cn()` (`src/lib/utils.ts`) para classes condicionais e `cva` para variantes reutilizáveis.
-- Respeitar `prefers-reduced-motion: reduce` em animações e nos canvas (`NameCanvas` e `ToolsGlobeCanvas`), pausando fora da tela e ao ocultar a aba.
+- Navegação de âncoras da Home deve usar `scrollToSection()` (`src/lib/utils.ts`) para permitir rolagem repetida sem fixar hash na URL.
+- Respeitar `prefers-reduced-motion: reduce` em animações, nos canvas (`NameCanvas` e `ToolsGlobeCanvas`), no auto-avanço de `Process` e na entrada escalonada de `Contact`, pausando fora da tela e ao ocultar a aba.
 - Não deixar `console.log`, `debugger`, `TODO:` ou `FIXME:` no código.
 
 ## Consistência de Conteúdo
