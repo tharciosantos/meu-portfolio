@@ -39,10 +39,10 @@ const Hero = () => {
         <p className="dim" id="say" aria-live="polite">
           {sayText}
         </p>
-        <div className="g">
+        <div className="hero-project-tabs">
           <button
             type="button"
-            className="btn"
+            className="hero-project-tab"
             aria-pressed={focus === 'helpflow'}
             onClick={() => toggleFocus('helpflow')}
           >
@@ -50,7 +50,7 @@ const Hero = () => {
           </button>
           <button
             type="button"
-            className="btn"
+            className="hero-project-tab"
             aria-pressed={focus === 'manutflow'}
             onClick={() => toggleFocus('manutflow')}
           >
@@ -73,14 +73,14 @@ const Hero = () => {
           )}
         </p>
         <div className="g">
-          <a className="btn main" id="cv" href={RESUME_URL} download>
-            {t.hero.downloadResume}
+          <a className="btn hero-btn main" id="cv" href={RESUME_URL} download>
+            {t.hero.downloadResume} <span aria-hidden="true">↓</span>
           </a>
-          <a className="btn" href={GITHUB_URL} target="_blank" rel="noopener noreferrer">
-            {t.hero.github}
+          <a className="btn hero-btn" href={GITHUB_URL} target="_blank" rel="noopener noreferrer">
+            {t.hero.github} <span aria-hidden="true">↗</span>
           </a>
-          <a className="btn" href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">
-            {t.hero.linkedin}
+          <a className="btn hero-btn" href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">
+            {t.hero.linkedin} <span aria-hidden="true">↗</span>
           </a>
         </div>
       </section>
