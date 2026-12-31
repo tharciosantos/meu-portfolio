@@ -1,7 +1,8 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState, type MouseEvent } from 'react';
 import Link from 'next/link';
+import { sectionIdFromHref } from '@/data/constants';
 import {
   GLOBE_PROJECT_TOOLS,
   GLOBE_TOOLS,
@@ -10,7 +11,8 @@ import {
   type GlobeToolId,
 } from '@/data/globe';
 import { useLanguage } from '@/app/hooks/useLanguage';
-import { cn } from '@/lib/utils';
+import { useReducedMotion } from '@/app/hooks/useReducedMotion';
+import { cn, scrollToSection } from '@/lib/utils';
 
 type SpherePoint = {
   x: number;
@@ -57,6 +59,7 @@ type ToolsGlobeCanvasProps = {
 
 export function ToolsGlobeCanvas({ focus }: ToolsGlobeCanvasProps) {
   const { language, t } = useLanguage();
+  const prefersReducedMotion = useReducedMotion();
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const focusRef = useRef<GlobeFocus | null>(focus);
   const selectedToolRef = useRef<GlobeToolId | null>(null);
@@ -438,6 +441,21 @@ export function ToolsGlobeCanvas({ focus }: ToolsGlobeCanvasProps) {
     setSelectedTool(null);
   }, []);
 
+  const handleProjectLinkClick = useCallback(
+    (href: string) => (event: MouseEvent<HTMLAnchorElement>) => {
+      if (!href.startsWith('#')) return;
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+        return;
+      }
+
+      const sectionId = sectionIdFromHref(href);
+      if (sectionId && scrollToSection(sectionId, prefersReducedMotion)) {
+        event.preventDefault();
+      }
+    },
+    [prefersReducedMotion]
+  );
+
   const highlightedTools = focus ? GLOBE_PROJECT_TOOLS[focus] : null;
   const selectedDetail = selectedTool ? GLOBE_TOOL_DETAILS[language][selectedTool] : null;
 
@@ -495,7 +513,12 @@ export function ToolsGlobeCanvas({ focus }: ToolsGlobeCanvasProps) {
             <div className="globe-panel-projects">
               <span className="globe-panel-label">{t.hero.globePanelProjects}</span>
               {selectedDetail.projects.map((project) => (
-                <Link key={project.name} href={project.href} className="globe-panel-link">
+                <Link
+                  key={project.name}
+                  href={project.href}
+                  className="globe-panel-link"
+                  onClick={handleProjectLinkClick(project.href)}
+                >
                   {project.name}
                 </Link>
               ))}
