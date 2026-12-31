@@ -55,5 +55,5 @@ export function useTabs<Id extends string>(
     };
   }
 
-  return { activeId, tabProps, panelProps };
+  return { activeId, setActiveId, tabProps, panelProps };
 }
