@@ -210,13 +210,28 @@
 }
 
 .proj-links {
-  margin-top: 10px;
-  min-height: 1.6em;
+  margin: 12px 0 0;
+  min-height: 1.5em;
+  line-height: 1.5;
+}
+
+.proj-links + .g {
+  margin-top: 16px;
 }
 
 .proj-links a {
   text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: #3f3f46;
   white-space: nowrap;
+  transition:
+    color var(--t-duration-fast) var(--t-ease-out),
+    text-decoration-color var(--t-duration-fast) var(--t-ease-out);
+}
+
+.proj-links a:hover {
+  color: #8ff0b5;
+  text-decoration-color: #8ff0b5;
 }
 
 .g {
@@ -244,6 +259,91 @@
 .btn.main {
   background: #ededec;
   color: #0b0b0c;
+}
+
+.hero-project-tabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  border-bottom: 1px solid #262628;
+  margin-top: 16px;
+}
+
+.hero-project-tab {
+  position: relative;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  color: #8c8c94;
+  background: none;
+  border: 0;
+  padding: 4px 0 9px;
+  cursor: pointer;
+  transition: color var(--t-duration-fast) var(--t-ease-out);
+}
+
+.hero-project-tab::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: #8ff0b5;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 200ms var(--t-ease-out);
+}
+
+.hero-project-tab:hover {
+  color: #ededec;
+}
+
+.hero-project-tab[aria-pressed='true'] {
+  color: #ededec;
+}
+
+.hero-project-tab[aria-pressed='true']::after {
+  transform: scaleX(1);
+}
+
+.hero-btn {
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-size: 13px;
+  font-weight: 500;
+  gap: 6px;
+  background: #111113;
+  border: 1px solid #262628;
+  color: #ededec;
+  transition:
+    border-color var(--t-duration-fast) var(--t-ease-out),
+    background-color var(--t-duration-fast) var(--t-ease-out),
+    color var(--t-duration-fast) var(--t-ease-out),
+    transform var(--t-duration-fast) var(--t-ease-out);
+}
+
+.hero-btn:hover {
+  border-color: #555558;
+  background: #18181b;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hero-btn:hover {
+    transform: translateY(-1px);
+  }
+}
+
+.hero-btn.main {
+  background: #ededec;
+  border-color: #ededec;
+  color: #0b0b0c;
+  font-weight: 600;
+}
+
+.hero-btn.main:hover {
+  background: #d8d8d6;
+  border-color: #d8d8d6;
 }
 
 #tool {
@@ -373,13 +473,13 @@
 
 @media (min-width: 821px) {
   .proj-links {
-    margin-top: 6px;
-    min-height: 1.4em;
-    line-height: 1.4;
+    margin: 12px 0 0;
+    min-height: 1.5em;
+    line-height: 1.5;
   }
 
   .proj-links + .g {
-    margin-top: 6px;
+    margin-top: 16px;
   }
 
   #tool {
@@ -1629,10 +1729,18 @@
 }
 
 @media (max-width: 400px) {
+  .hero-project-tabs {
+    gap: 14px;
+  }
+
+  .hero-project-tab {
+    font-size: 14px;
+  }
+
   .hero .g .btn {
     font-size: 14px;
-    padding-inline: 10px;
-    min-height: 42px;
+    padding-inline: 12px;
+    min-height: 40px;
   }
 
   .hero .proj-links {
@@ -1717,6 +1825,9 @@
   .process-tab,
   .process-autoplay-btn,
   .process-case-link,
+  .hero-project-tab,
+  .hero-project-tab::after,
+  .hero-btn,
   .about-year-tab,
   .proj-row,
   .proj-head,
