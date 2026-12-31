@@ -8,6 +8,7 @@ export const EMAIL = 'tharciosantos09@gmail.com';
 /** URLs públicas centralizadas para evitar divergências entre as superfícies do portfólio */
 export const SITE_URL = 'https://tharcio-portfolio.vercel.app';
 export const GITHUB_URL = 'https://github.com/tharciosantos';
+export const PORTFOLIO_REPO_URL = 'https://github.com/tharciosantos/meu-portfolio';
 export const LINKEDIN_URL = 'https://www.linkedin.com/in/tharcio-santos-dev';
 export const RESUME_URL = '/curriculo-tharcio-santos.pdf';
 

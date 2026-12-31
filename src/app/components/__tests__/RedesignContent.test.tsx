@@ -240,7 +240,9 @@ describe('conteúdo do portfólio compacto', () => {
     expect(screen.queryByRole('link', { name: /Case study \(PT\/EN\)/ })).not.toBeInTheDocument();
     expect(screen.getByText('Have an interesting problem to solve?')).toBeInTheDocument();
     expect(screen.getByRole('heading', { level: 3, name: "Let's talk." })).toBeInTheDocument();
-    expect(screen.getByRole('contentinfo')).toHaveTextContent('Tharcio Santos · Caeté, Brazil');
+    expect(screen.getByRole('contentinfo')).toHaveTextContent(
+      'Junior Full Stack Developer · Caeté, Brazil'
+    );
 
     // Restaura português para não interferir em testes subsequentes
     await user.click(screen.getByRole('button', { name: 'Mudar para português' }));
