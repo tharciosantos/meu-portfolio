@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import About from '../About';
 import { LanguageProvider } from '../../LanguageProvider';
@@ -37,9 +37,13 @@ describe('About (Linha do tempo interativa)', () => {
     expect(
       screen.getByRole('heading', { level: 3, name: 'Professional experience' })
     ).toBeInTheDocument();
-    expect(screen.getByRole('heading', { level: 3, name: 'Education' })).toBeInTheDocument();
+    const eduHeading = screen.getByRole('heading', { level: 3, name: 'Education' });
+    const eduCard = eduHeading.closest('.about-edu-card') as HTMLElement;
+    expect(within(eduCard).getByText('Jul 2027')).toBeInTheDocument();
+    expect(within(eduCard).getByText('2023')).toBeInTheDocument();
 
     expect(screen.getByRole('tabpanel')).toHaveTextContent('Hydraulic cylinder maintenance');
     await user.click(screen.getByRole('button', { name: 'Mudar para português' }));
+    expect(within(eduCard).getByText('jul/2027')).toBeInTheDocument();
   });
 });

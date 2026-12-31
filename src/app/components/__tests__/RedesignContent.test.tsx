@@ -184,14 +184,13 @@ describe('conteúdo do portfólio compacto', () => {
     ).toBeInTheDocument();
     const tabs = screen.getAllByRole('tab');
     expect(tabs).toHaveLength(3);
-    expect(tabs[0]).toHaveTextContent('2022 · jan–maiAuxiliar MecânicoKomaq');
-    expect(tabs[1]).toHaveTextContent('2023 · mai–outAuxiliar Administrativo / CCOEPOS');
-    expect(tabs[2]).toHaveTextContent('2024 · hojeSuporte e Manutenção de TIAutônomo');
+    expect(tabs.map((tab) => tab.textContent)).toEqual(['2022', '2023', '2024']);
 
     expect(screen.getByRole('tabpanel')).toHaveTextContent('HelpFlow');
 
     await user.click(tabs[1]);
     expect(tabs[1]).toHaveAttribute('aria-selected', 'true');
+    expect(screen.getByText('Auxiliar Administrativo / CCO · EPOS')).toBeInTheDocument();
     expect(screen.getByText('Ordens de serviço e controle de máquina parada.')).toBeInTheDocument();
 
     expect(
