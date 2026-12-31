@@ -92,35 +92,53 @@ const Contact = () => {
     <section className="list" id="contato">
       <h2>{t.contact.title}</h2>
       <div ref={ctaRef} className={cn('cta', showWait && 'wait')} data-ambient={ambientState}>
-        <p className="cta-eyebrow">{t.contact.eyebrow}</p>
-        <h3>{t.contact.heading}</h3>
-        <p>{t.contact.availability}</p>
-        <div className="g">
-          <button type="button" className="btn main" id="copy" onClick={handleCopy}>
-            {buttonCopied ? t.contact.copied : t.contact.copyEmail}
-          </button>
-          <a className="btn" href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">
-            {t.contact.linkedin}
-          </a>
-          <a className="btn" href={GITHUB_URL} target="_blank" rel="noopener noreferrer">
-            {t.contact.github}
-          </a>
-          <a className="btn" href={RESUME_URL} download>
-            {t.contact.resume}
-          </a>
+        <div className="cta-inner">
+          <p className="cta-eyebrow cta-stagger">{t.contact.eyebrow}</p>
+          <h3 className="cta-stagger">{t.contact.heading}</h3>
+          <p className="cta-availability cta-stagger">{t.contact.availability}</p>
+          <div className="cta-email-row cta-stagger">
+            <button
+              type="button"
+              className={cn('btn main', buttonCopied && 'is-copied')}
+              id="copy"
+              onClick={handleCopy}
+            >
+              {buttonCopied ? t.contact.copied : t.contact.copyEmail}
+            </button>
+            <p
+              key={copyState}
+              className={cn(
+                'cta-mail font-mono',
+                copyState !== 'idle' && 't-text',
+                copyState === 'copied' && 'cta-copied'
+              )}
+              id="mail"
+              aria-live="polite"
+            >
+              {mailMessage}
+            </p>
+          </div>
+          <div className="cta-links cta-stagger">
+            <a className="cta-link" href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">
+              {t.contact.linkedin}{' '}
+              <span className="cta-arrow cta-arrow-diag" aria-hidden="true">
+                ↗
+              </span>
+            </a>
+            <a className="cta-link" href={GITHUB_URL} target="_blank" rel="noopener noreferrer">
+              {t.contact.github}{' '}
+              <span className="cta-arrow cta-arrow-diag" aria-hidden="true">
+                ↗
+              </span>
+            </a>
+            <a className="cta-link" href={RESUME_URL} download>
+              {t.contact.resume}{' '}
+              <span className="cta-arrow cta-arrow-down" aria-hidden="true">
+                ↓
+              </span>
+            </a>
+          </div>
         </div>
-        <p
-          key={copyState}
-          className={cn(
-            'dim',
-            copyState !== 'idle' && 't-text',
-            copyState === 'copied' && 'cta-copied'
-          )}
-          id="mail"
-          aria-live="polite"
-        >
-          {mailMessage}
-        </p>
       </div>
       <Footer />
     </section>
