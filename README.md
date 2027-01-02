@@ -43,7 +43,7 @@ A interface segue um layout compacto em tema escuro único (`#0b0b0c`) com tipog
 - **Internacionalização PT/EN sem dependências:** `LanguageProvider`, `useLanguage` e dicionários em `src/data/i18n/` + `src/data/globe.ts` trocam todo o conteúdo, textos dinâmicos e `aria-label`s com persistência em `localStorage`.
 - **Estudos de caso estáticos:** `/projetos/helpflow` e `/projetos/manutflow` são pré-renderizados via `generateStaticParams`, com `ProjectScreenShowcase` (carrossel + lightbox acessível) e imagens Open Graph dinâmicas.
 - **Tema escuro único e tipografia nativa:** `#0b0b0c`, `#111113`, `#262628`, `#ededec` e `system-ui, sans-serif`, sem `next-themes` nem carregamento de fontes externas.
-- **Qualidade e CI:** Vitest, Testing Library (94 testes automatizados), ESLint, Prettier, TypeScript `strict`, Husky e GitHub Actions.
+- **Qualidade e CI:** Vitest, Testing Library (95 testes automatizados), ESLint, Prettier, TypeScript `strict`, Husky e GitHub Actions.
 
 ---
 
