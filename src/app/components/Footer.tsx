@@ -1,6 +1,6 @@
 'use client';
 
-import type { MouseEvent } from 'react';
+import { useSyncExternalStore, type MouseEvent } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { PORTFOLIO_REPO_URL, navLinks, sectionIdFromHref, type NavLink } from '@/data/constants';
@@ -8,11 +8,37 @@ import { useLanguage } from '@/app/hooks/useLanguage';
 import { useReducedMotion } from '@/app/hooks/useReducedMotion';
 import { resolveNavHref, scrollToSection } from '@/lib/utils';
 
+const FALLBACK_YEAR = 2027;
+
+function subscribeToYearChange(callback: () => void) {
+  const handleVisibilityChange = () => {
+    if (document.visibilityState === 'visible') {
+      callback();
+    }
+  };
+  document.addEventListener('visibilitychange', handleVisibilityChange);
+  return () => {
+    document.removeEventListener('visibilitychange', handleVisibilityChange);
+  };
+}
+
+function getCurrentYearSnapshot(): number {
+  return new Date().getFullYear();
+}
+
+function getServerYearSnapshot(): number {
+  return FALLBACK_YEAR;
+}
+
 const Footer = () => {
   const { t } = useLanguage();
   const pathname = usePathname();
   const prefersReducedMotion = useReducedMotion();
-  const year = new Date().getFullYear();
+  const year = useSyncExternalStore(
+    subscribeToYearChange,
+    getCurrentYearSnapshot,
+    getServerYearSnapshot
+  );
 
   const handleSectionClick = (href: string) => (event: MouseEvent<HTMLAnchorElement>) => {
     if (pathname && pathname !== '/') return;
@@ -80,11 +106,7 @@ const Footer = () => {
 
       <div className="site-footer-bottom">
         <p className="site-footer-copy">
-          ©{' '}
-          <span id="year" suppressHydrationWarning>
-            {year}
-          </span>{' '}
-          {t.footer.text}
+          © <span id="year">{year}</span> {t.footer.text}
         </p>
         <button
           type="button"

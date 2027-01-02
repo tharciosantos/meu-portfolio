@@ -1,4 +1,5 @@
-import { fireEvent, render, screen, within } from '@testing-library/react';
+import { act, fireEvent, render, screen, within } from '@testing-library/react';
+import { renderToString } from 'react-dom/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import Footer from '../Footer';
 import { LanguageProvider } from '../LanguageProvider';
@@ -51,6 +52,7 @@ describe('Footer', () => {
     Element.prototype.scrollIntoView = originalScrollIntoView;
     window.scrollTo = originalScrollTo;
     window.history.replaceState(null, '', '/');
+    vi.useRealTimers();
     vi.restoreAllMocks();
   });
 
@@ -189,5 +191,65 @@ describe('Footer', () => {
 
     fireEvent.click(screen.getByRole('button', { name: 'Voltar ao topo da página' }));
     expect(window.scrollTo).toHaveBeenLastCalledWith({ top: 0, behavior: 'auto' });
+  });
+
+  it('atualiza o ano após hidratação de HTML estático e ao reexibir a aba', () => {
+    const html = renderToString(
+      <LanguageProvider>
+        <Footer />
+      </LanguageProvider>
+    );
+    expect(html).toContain('<span id="year">2027</span>');
+
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(new Date('2028-01-01T12:00:00Z'));
+
+    const errorSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const originalVisibilityState = Object.getOwnPropertyDescriptor(document, 'visibilityState');
+
+    const container = document.createElement('div');
+    container.innerHTML = html;
+    document.body.appendChild(container);
+
+    try {
+      const { unmount } = render(
+        <LanguageProvider>
+          <Footer />
+        </LanguageProvider>,
+        { container, hydrate: true }
+      );
+
+      expect(errorSpy).not.toHaveBeenCalled();
+      expect(container.querySelector('#year')).toHaveTextContent('2028');
+
+      vi.setSystemTime(new Date('2029-01-01T12:00:00Z'));
+
+      Object.defineProperty(document, 'visibilityState', {
+        configurable: true,
+        get: () => 'hidden',
+      });
+      act(() => {
+        document.dispatchEvent(new Event('visibilitychange'));
+      });
+      expect(container.querySelector('#year')).toHaveTextContent('2028');
+
+      Object.defineProperty(document, 'visibilityState', {
+        configurable: true,
+        get: () => 'visible',
+      });
+      act(() => {
+        document.dispatchEvent(new Event('visibilitychange'));
+      });
+      expect(container.querySelector('#year')).toHaveTextContent('2029');
+
+      unmount();
+    } finally {
+      if (originalVisibilityState) {
+        Object.defineProperty(document, 'visibilityState', originalVisibilityState);
+      } else {
+        delete (document as unknown as Record<string, unknown>).visibilityState;
+      }
+      container.remove();
+    }
   });
 });
